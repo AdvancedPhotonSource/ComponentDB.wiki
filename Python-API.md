@@ -1,4 +1,22 @@
 The python API allows a user to programmatically interact with CDB using python. 
+# Creating a python client to the CDB API
+```python
+"""
+First `run pip install cdb_api`
+"""
+
+from cdb.cdb_web_service.api.itemRestApi import ItemRestApi
+from cdb.cdb_web_service.api.userRestApi import UserRestApi
+from cdb.cdb_web_service.api.logRestApi import LogRestApi
+from cdb.cdb_web_service.api.propertyRestApi import PropertyRestApi
+
+params = dict(protocol='https', host='cdb_host', port=10233, username='cdb_user', password='cdb_pass')
+
+itemRestApi = ItemRestApi(**params)
+userRestApi = UserRestApi(**params)
+logRestApi = LogRestApi(**params)
+propertyRestApi = PropertyRestApi(**params)
+```
 
 # Assigning Locations to inventory items 
 In order to assign a location to an inventory item you will first need to gather some information. First you need to know the ids of item and location item. Second will be using those ids to assign the location to an inventory item.
