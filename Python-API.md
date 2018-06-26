@@ -11,7 +11,11 @@ from cdb.cdb_web_service.api.logRestApi import LogRestApi
 from cdb.cdb_web_service.api.propertyRestApi import PropertyRestApi
 
 params = dict(
-protocol='https', host='cdb_host', port=10233, username='cdb_user', password='cdb_pass')
+    protocol='https', 
+    host='cdb_host', 
+    port=10232, 
+    username='cdb_user', 
+    password='cdb_pass')
 
 itemRestApi = ItemRestApi(**params)
 userRestApi = UserRestApi(**params)
