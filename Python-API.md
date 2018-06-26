@@ -9,7 +9,9 @@ In order to assign a location to an inventory item you will first need to gather
   * Expand extra information columns and select Display Id
   * You can now see the id of each location item
 * Second Way (API browse the hierarchy)
-  * ```python itemRestApi.getLocationTopLevelItems()```
+  * ```python 
+itemRestApi.getLocationTopLevelItems()
+```
     * This will give you all the location that do not have a parent
   * Now to go lower in the hierarchy
   * result = itemRestApi.getItemElementsForItem(3)
