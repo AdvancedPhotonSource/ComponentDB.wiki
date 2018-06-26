@@ -18,3 +18,14 @@ In order to assign a location to an inventory item you will first need to gather
     * result[1]['containedItem']
     * The contained item is the child location
   * You can keep going down the hierarchy as needed.
+* Third way (get all items):
+  * locationItems = itemRestApi.getLocationItems()
+  * The problem is that the hierarchy is unknown when fetching the complete list. Items with names such as shelf 3 may be to generic to know where shelf 3 actually is. However you can also get parent item of the item to get a better idea of its hierarchy
+    * Ex: itemRestApi.getParentItems(1114)
+
+## Adding the location relationship
+```python
+inventoryItemId=2242
+locationItemId=1114
+itemRestApi.addItemRelationship(inventoryItemId, locationItemId, 'Location', relationshipDetails='Optional Location details can be specified as well')
+```
