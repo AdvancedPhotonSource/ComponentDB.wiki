@@ -50,5 +50,9 @@ In order to assign a location to an inventory item you will first need to gather
 ```python
 inventoryItemId=2242
 locationItemId=1114
-itemRestApi.addItemRelationship(inventoryItemId, locationItemId, 'Location', relationshipDetails='Optional Location details can be specified as well')
+itemRestApi.addItemRelationship(
+    firstItemId = inventoryItemId, 
+    secondItemId = locationItemId, 
+    relationshipTypeName = 'Location', 
+    relationshipDetails='Optional Location details can be specified as well')
 ```
