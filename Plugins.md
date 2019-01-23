@@ -32,4 +32,5 @@ The ComponentDB can integrate with the traveler system by allowing the user to c
         4. Select handler for the corresponding traveler instance/binder/template, click save
         5. Click Return
         6. Repeat until all traveler properties are added 
-    
+7. [Optionally] for traveler template property, you can add traveler template ids as an 'allowed value' to allow any inventory item to create corresponding instance. 
+8. You should now find a section for traveler template on a catalog item details. You need to add some templates for its inventory items to have selection to create traveler instances from. 
