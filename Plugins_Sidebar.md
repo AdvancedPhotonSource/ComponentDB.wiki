@@ -1,0 +1,1 @@
+The purpose of this wiki is to show how some plugins are configured to work with CDB.
