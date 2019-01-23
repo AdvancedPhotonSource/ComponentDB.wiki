@@ -20,5 +20,16 @@ The ComponentDB can integrate with the traveler system by allowing the user to c
     1. use the default directory 
     2. type the number that corresponds to traveler plugin
     3. follow prompts to configure the plugin
-5. Add the property for traveler instance, traveler binder, and traveler template. 
-6. 
+5. run `make deploy-web-portal`
+6. Add the property for traveler instance, traveler binder, and traveler template. 
+    1. Navigate the the portal 
+    2. Log in as administrative account
+    3. On navigation bar expand administrative and click on Property Types
+    4. Create Traveler instance, traveler template, and traveler binder properties. 
+        1. Click Add
+        2. Fill in the property name, select internal, click save
+        3. Click Edit
+        4. Select handler for the corresponding traveler instance/binder/template, click save
+        5. Click Return
+        6. Repeat until all traveler properties are added 
+    
