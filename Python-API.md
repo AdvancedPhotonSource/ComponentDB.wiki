@@ -56,3 +56,8 @@ itemRestApi.addItemRelationship(
     relationshipTypeName = 'Location', 
     relationshipDetails='Optional Location details can be specified as well')
 ```
+
+
+# Assigning basic information to items 
+The generic schema that is implemented allows reusing the same column to mean different things. 
+
