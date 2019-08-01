@@ -1,7 +1,36 @@
 The purpose of this wiki is to show how some plugins are configured to work with ComponentDB.
 
-# Deploying a plugin
+# Useful Links for your organziation (orgLinks Plugin)
+The orgLinks plugin allows each facility to define a set of useful links to be displayed on about page, for example a link to the development deployment of the application and the production deployment, facility home page, etc. Please follow the steps below to define your orgLinks plugin. 
 
+1. cd into CDB distribution directory.
+2. run `source setup.sh`
+3. run `make deploy-cdb-plugin`
+    1. use the default directory 
+    2. type the number that corresponds to orgLinks plugin
+    3. follow prompts to configure the plugin
+4. The utility will prompt you for configuration of your links. This is json format. Example is provided with plugin (default value).
+    1. Format is: [{ name: text, href[optional]: text, children[optional]: [links] }]
+```
+# JSON example in pretty print. Use single line for configuration. 
+  [
+    {
+      "name": "Help Tools",
+      "children": [
+        {
+          "name": "CDB User Manual",
+          "href": "https://confluence.aps.anl.gov/x/fYB3AQ"
+        }
+      ]
+    },
+    {
+      "name": "CDB Development",
+      "href": "https://cdb-dev.aps.anl.gov/"
+    }
+  ]
+```
+5. run `make deploy-web-portal`
+6. Navigate to about page and you should see the configured links.
 
 # The Traveler Plugin
 The ComponentDB can integrate with the traveler system by allowing the user to create and link traveler forms, instances, and binders to components. This section will outline the steps needed for connecting the two applications together. 
