@@ -1,5 +1,8 @@
 The purpose of this wiki is to show how some plugins are configured to work with ComponentDB.
 
+# Deploying a plugin
+
+
 # The Traveler Plugin
 The ComponentDB can integrate with the traveler system by allowing the user to create and link traveler forms, instances, and binders to components. This section will outline the steps needed for connecting the two applications together. 
 
@@ -27,10 +30,9 @@ The ComponentDB can integrate with the traveler system by allowing the user to c
     3. On navigation bar expand administrative and click on Property Types
     4. Create Traveler instance, traveler template, and traveler binder properties. 
         1. Click Add
-        2. Fill in the property name, select internal, click save
-        3. Click Edit
-        4. Select handler for the corresponding traveler instance/binder/template, click save
-        5. Click Return
-        6. Repeat until all traveler properties are added 
+        2. Fill in the property name, select internal
+        3. Select handler for the corresponding traveler instance/binder/template
+        4. Click Save
+        5. Repeat until all traveler properties are added 
 7. [Optionally] for traveler template property, you can add traveler template ids as an 'allowed value' to allow any inventory item to create corresponding instance. 
 8. You should now find a section for traveler template on a catalog item details. You need to add some templates for its inventory items to have selection to create traveler instances from. 
