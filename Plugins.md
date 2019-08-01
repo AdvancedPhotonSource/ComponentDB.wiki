@@ -9,7 +9,7 @@ The orgLinks plugin allows each facility to define a set of useful links to be d
     1. use the default directory 
     2. type the number that corresponds to orgLinks plugin
     3. follow prompts to configure the plugin
-4. The utility will prompt you for configuration of your links. This is json format. Example is provided with plugin (default value).
+4. The utility will prompt you for configuration of your links. They are defined in json format. Example is provided with plugin (default value).
     1. Format is: [{ name: text, href[optional]: text, children[optional]: [links] }]
 ```
 # JSON example in pretty print. Use single line for configuration. 
