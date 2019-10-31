@@ -1,6 +1,9 @@
 The purpose of this wiki is to show how some plugins are configured to work with ComponentDB.
+# Plugins:
+- [Org Links](#user-content-org-links)
+- [Traveler](#user-content-the-traveler-plugin)
 
-# Useful Links for your organziation (orgLinks Plugin)
+# Org Links
 The orgLinks plugin allows each facility to define a set of useful links to be displayed on about page, for example a link to the development deployment of the application and the production deployment, facility home page, etc. Please follow the steps below to define your orgLinks plugin. 
 
 1. cd into CDB distribution directory.
@@ -32,7 +35,7 @@ The orgLinks plugin allows each facility to define a set of useful links to be d
 5. run `make deploy-web-portal`
 6. Navigate to about page and you should see the configured links.
 
-# The Traveler Plugin
+# The Traveler Plugin 
 The ComponentDB can integrate with the traveler system by allowing the user to create and link traveler forms, instances, and binders to components. This section will outline the steps needed for connecting the two applications together. 
 
 1. Deploy the traveler system: https://github.com/AdvancedPhotonSource/traveler (follow instructions in the readme or utilize docker configurations)
