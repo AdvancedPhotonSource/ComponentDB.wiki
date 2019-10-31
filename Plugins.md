@@ -32,9 +32,7 @@ The orgLinks plugin allows each facility to define a set of useful links to be d
     }
   ]
 ```
-5. run `make deploy-web-portal`
-  - Prompt descriptions
-    - WebService.url: can be found in the 
+5. run `make deploy-web-portal` 
 6. Navigate to about page and you should see the configured links.
 
 # The Traveler Plugin 
@@ -58,6 +56,15 @@ The ComponentDB can integrate with the traveler system by allowing the user to c
     1. use the default directory 
     2. type the number that corresponds to traveler plugin
     3. follow prompts to configure the plugin
+        - Prompt descriptions
+          1. WebService.url: api port was configured in the api.json file
+          2. webService.basicAuth.username: (keep default - api_write implies permission in traveler app)
+          3. webService.basicAuth.password: configured in the api.json file the value of api_write
+          4. webApp.url: Used for generating URL to the traveler, enter URL that you would use to access traveler. 
+          5. webApp.TemplatePath: Likely keep default
+          6. webApp.TravelerPath: Likely keep default
+          7. webApp.BinderPath: Likely keep default
+          8. webApp.TravelerConfigPath: Likely keep default
 5. run `make deploy-web-portal`
 6. Add the property for traveler instance, traveler binder, and traveler template. 
     1. Navigate the the portal 
