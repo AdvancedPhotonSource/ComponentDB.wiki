@@ -33,6 +33,8 @@ The orgLinks plugin allows each facility to define a set of useful links to be d
   ]
 ```
 5. run `make deploy-web-portal`
+  - Prompt descriptions
+    - WebService.url: can be found in the 
 6. Navigate to about page and you should see the configured links.
 
 # The Traveler Plugin 
@@ -49,6 +51,7 @@ The ComponentDB can integrate with the traveler system by allowing the user to c
   }
 }
 ```
+  - NOTE: Traveler configuration directory is: travelerInstallDir/etc/traveler-config
 3. cd into CDB distribution directory.
 5. run `source setup.sh`
 4. run `make deploy-cdb-plugin`
