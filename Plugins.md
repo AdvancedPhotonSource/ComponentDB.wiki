@@ -3,6 +3,21 @@ The purpose of this wiki is to show how some plugins are configured to work with
 - [Org Links](#user-content-org-links)
 - [Traveler](#user-content-the-traveler-plugin)
 
+# Updating Plugin Configuration
+1. cd into CDB installation directory.
+2. cd into etc/plugins-(deployment-name)
+3. Two approaches
+    1. `rm -rf (plugin-name)`
+    2. `cd (plugin-name)` and edit configuration files.
+4. Redeploy the plugin
+    1. cd into CDB distribution directory.
+    2. run `source setup.sh`
+    3. run `make deploy-cdb-plugin`
+         1. If the plugin config was removed you will be prompted to configure it again. 
+         2. Otherwise the new configuration will be applied. 
+5. redeploy the cdb
+    1. make deploy-web-portal
+
 # Org Links
 The orgLinks plugin allows each facility to define a set of useful links to be displayed on about page, for example a link to the development deployment of the application and the production deployment, facility home page, etc. Please follow the steps below to define your orgLinks plugin. 
 
