@@ -17,3 +17,19 @@ docker run -p 3306:3306 --name mariadb -e MYSQL_ROOT_PASSWORD=cdb -d mariadb:5.5
 
 # Next time you just need to run this command  `docker container start mariadb` to start up the same database.
 ```
+
+You also need to edit a create db file to include an additional host.
+```bash
+diff --git a/sbin/cdb_create_db.sh b/sbin/cdb_create_db.sh
+index 3172f972..600ca067 100755
+--- a/sbin/cdb_create_db.sh
++++ b/sbin/cdb_create_db.sh
+@@ -19,7 +19,7 @@ CDB_DB_PASSWORD=cdb
+ CDB_DB_HOST=127.0.0.1
+ CDB_DB_PORT=3306
+ CDB_DB_ADMIN_USER=root
+-CDB_DB_ADMIN_HOSTS="127.0.0.1 bluegill1.aps.anl.gov gaeaimac.aps.anl.gov visa%.aps.anl.gov"
++CDB_DB_ADMIN_HOSTS="% 127.0.0.1 bluegill1.aps.anl.gov gaeaimac.aps.anl.gov visa%.aps.anl.gov"
+```
+I added the % symbol under the CDB_DB_ADMIN_HOSTS in the sbin/create_db.sh file. It may be a part of the distribution in the future but currently its a step to get this working. 
+
