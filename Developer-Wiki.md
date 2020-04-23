@@ -4,9 +4,9 @@ Here is where you will find useful developer information.
 Currently the CDB is know to run well with 5.5.x as it is the same version that is installed with Redhat linux distribution. If you are using a debian based linux system you may want to deploy the correct version of mysql using docker instead of forcing install of this older package. Below you will find the instructions for setting this up: 
 
 ```bash
-sudo apt-get install mysql-client-5.7 docker docker.io docker
+sudo apt-get install mysql-client-5.7 docker docker.io
 sudo groupadd docker
-sudo usermod -aG docker darek
+sudo usermod -aG docker $USER
 # You may need to reboot after this... Logging out and in didn't work for me.
 
 # make sure docker is running
