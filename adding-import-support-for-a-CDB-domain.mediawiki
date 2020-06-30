@@ -30,3 +30,13 @@ This will create an item named "PS-SR-S{nn}-CAB11" that contains two children, "
 * Location: (optional) The CDB ID of the location object that describes the location of the new item.  The word "parent" is an allowed value used for documentation and is ignored in parsing.
 * Project ID: (required) The CDB ID of the project object for the new item (e.g., "APS-U Production" is a project).  Used to establish object reference.
 * Is Template: (required) Specifies whether the new item is a template item (value = true) or regular item or template instantiation (value = false).
+
+==import framework==
+
+The CDB import framework includes the following components:
+
+ItemDomainImportWizard.java: The controller class for a generic import wizard view that supports all CDB domains.
+
+ImportHelperBase.java: Contains the core functionality for parsing the xlsx file and mapping it to the properties of a particular domain.  A helper subclass is defined for each domain with the specifics to accomplish that mapping.
+
+item/private/importWizard: Contains xhtml view elements for the generic wizard GUI.
