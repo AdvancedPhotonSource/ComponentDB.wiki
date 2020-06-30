@@ -17,16 +17,13 @@ The script code:
 
 The corresponding xhtml code includes the ajax event handler nested inside the tree component tag, and the corresponding datatable tag.  The listener for the ajax event sets the selection in the datatable:
 <pre>
-                            <p:tree ...>
+                            <p:tree>
                                 
                                 <p:ajax event="select" 
                                         listener="#{wizardController.treeSelectionChanged}" 
                                         update="@form:#{rootViewId}ValidatePanel"
                                         oncomplete="scrollToSelectedNode();"/>
 
-                                <p:treeNode>
-                                    ...
-                                </p:treeNode>
                             </p:tree>
 
                             <p:dataTable id="dataTableId"
