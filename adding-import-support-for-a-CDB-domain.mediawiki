@@ -1,10 +1,14 @@
 This page describes the process of adding import support for a CDB domain.  These notes cover a couple of different examples to cover a simple case (CDB "Soures") and then one that's more complex (CDB "Machine Design").  The basic steps include establishing an input spreadsheet format, and then creating an "import helper" to parse the input spreadsheet, and map the column values to domain object attributes.  These steps are described in more detail below.
 
-==Import Spreadsheet Format==
+==import spreadsheet format==
 
 The first step is to establish the official import spreadsheet format for the particular domain.  This would probably include columns for the attributes that uniquely identify instances of the domain (e.g., name, itemIdentifier1, itemIdentifier2 etc) plus any other significant attributes for describing instances of the domain.
 
+===source domain import spreadsheet format===
+
 For the "Source" domain (well, not really a domain, but), the format is simple.  It includes a column for each of the four attributes of domain instances: name, description, contact info, and URL.
+
+===machine design import spreadsheet format===
 
 For the "Machine Design" domain, the format is more complex.  The columns included in the import format are:
 * Parent ID: (optional) The CDB id of the machine design item that contains the specified item (used to establish relationship between specified parent and new child item).
