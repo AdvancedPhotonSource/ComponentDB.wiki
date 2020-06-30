@@ -1,0 +1,28 @@
+This page describes the process of adding import support for a CDB domain.  These notes cover a couple of different examples to cover a simple case (CDB "Soures") and then one that's more complex (CDB "Machine Design").  The basic steps include establishing an input spreadsheet format, and then creating an "import helper" to parse the input spreadsheet, and map the column values to domain object attributes.  These steps are described in more detail below.
+
+==Import Spreadsheet Format==
+
+The first step is to establish the official import spreadsheet format for the particular domain.  This would probably include columns for the attributes that uniquely identify instances of the domain (e.g., name, itemIdentifier1, itemIdentifier2 etc) plus any other significant attributes for describing instances of the domain.
+
+For the "Source" domain (well, not really a domain, but), the format is simple.  It includes a column for each of the four attributes of domain instances: name, description, contact info, and URL.
+
+For the "Machine Design" domain, the format is more complex.  The columns included in the import format are:
+* Parent ID: (optional) The CDB id of the machine design item that contains the specified item (used to establish relationship between specified parent and new child item).
+* Level 0-n: (required for non-template instantiation) A variable number of columns is used to specify the desired machine design hierarchy, each named "Level 0", "Level 1", etc.  The name for the new item is specified in ONE of these columns.  The nesting is used to establish parent-child relationships. E.g., for a given row, the value "Rack 1" is specified in the "Level 0" column.  The subsequent row contains "Valve Controller 1" in the "Level 1" column.  This will create an item named "Rack 1", with a child called "Valve Controller 1".  Here is an example from the spreadsheet:
+<pre>
+Level 0	Level 1	Level 2
+PS-SR-S{nn}-CAB11		
+	S{nn}A:S2:PS	
+		S{nn}A:S2:PS:DCCT1
+	S{nn}A:Q3:PS	
+		S{nn}A:Q3:PS:DCCT1
+</pre>
+This will create an item named "PS-SR-S{nn}-CAB11" that contains two children, "S{nn}A:S2:PS" and "S{nn}A:Q3:PS".  The item "S{nn}A:S2:PS" contains child "S{nn}A:S2:PS:DCCT1", while item "S{nn}A:Q3:PS" includes child "S{nn}A:Q3:PS:DCCT1".
+* Template Instantiation: (optional, not used when creating regular items using "Level" columns) Specifies that a machine design template should be instantiated to create new items using specified name and parameters.  E.g., "S{nn}IDFE:XPM1 Assembly(nn=24, p=1, q=2, r=3, t=4)" specifies to instantiate the template named "S{nn}IDFE:XPM1 Assembly" with the parameters nn, p, q, r, and t.
+* Machine Design Alternate Name: (optional) the alternate name for the new machine design item
+* Machine Design Item Description: (optional) textual description for the new machine design item
+* Assigned Catalog/Inventory Item: (optional) this is to document the name of the assigned item, but is only for documentation purposes, it is ignored during parsing.
+* Assigned Catalog/Inventory Item: (optional) The CDB ID of the assigned catalog or inventory item (used to establish object reference).
+* Location: (optional) The CDB ID of the location object that describes the location of the new item.  The word "parent" is an allowed value used for documentation and is ignored in parsing.
+* Project ID: (required) The CDB ID of the project object for the new item (e.g., "APS-U Production" is a project).  Used to establish object reference.
+* Is Template: (required) Specifies whether the new item is a template item (value = true) or regular item or template instantiation (value = false).
