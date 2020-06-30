@@ -1,1 +1,2 @@
-This page describes the process of adding import support for a CDB domain.
+This page describes the process of adding import support for a CDB domain.  These notes cover a couple of different examples to cover a simple case (CDB "Soures") and then one that's more complex (CDB "Machine Design").  The basic steps include establishing an input spreadsheet format, and then creating an "import helper" to parse the input spreadsheet, and map the column values to domain object attributes.  These steps are described in more detail below.
+
