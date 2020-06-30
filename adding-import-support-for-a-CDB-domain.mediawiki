@@ -104,3 +104,14 @@ public class ImportHelperSource extends ImportHelperBase<Source, SourceControlle
     }
 }
 </pre>
+
+====subclass type parameters/variables====
+
+Because the ImportHelperBase class is generic, the domain class and domain controller class are specified as template parameters.  In the example above for the "Source" domain, the class definition looks like this:
+<pre>
+public class ImportHelperSource extends ImportHelperBase<Source, SourceController>
+</pre>
+This allows the framework to treat the domain class and controller in a generic way, but the subclass to deal with them at the domain-specific level.
+
+====basic ColumnSpec feature====
+
