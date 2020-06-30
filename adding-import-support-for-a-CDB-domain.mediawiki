@@ -35,8 +35,72 @@ This will create an item named "PS-SR-S{nn}-CAB11" that contains two children, "
 
 The CDB import framework includes the following components:
 
-ItemDomainImportWizard.java: The controller class for a generic import wizard view that supports all CDB domains.
+* ItemDomainImportWizard.java: The controller class for a generic import wizard view that supports all CDB domains.
 
-ImportHelperBase.java: Contains the core functionality for parsing the xlsx file and mapping it to the properties of a particular domain.  A helper subclass is defined for each domain with the specifics to accomplish that mapping.
+* ImportHelperBase.java: Contains the core functionality for parsing the xlsx file and mapping it to the properties of a particular domain.  A helper subclass is defined for each domain with the specifics to accomplish that mapping.
 
-item/private/importWizard: Contains xhtml view elements for the generic wizard GUI.
+* item/private/importWizard/*.xhtml: Contains xhtml view elements for the generic wizard GUI.
+
+I'm going to focus on how to extend the framework to support a new domain, as opposed to covering the framework or wizard view and controller themselves.
+
+===import helper subclass===
+
+The key step is to create a subclass of ImportHelperBase for the new domain you wish to add support for.  I'll start with the required overrides for any subclass adequate for a simple case like the "Source" domain, and then try to cover some of the more "advanced" topics used for the "Machine Design" domain.
+
+====required overrides====
+
+The class ImportHelperSource is a good example of the minimum required overrides for a helper subclass.  Required methods include:
+* getColumnSpecs(): returns a list of column specs that specify how to handle the columns of the input spreadsheet.  This will be described in more detail below.
+* getCompletionUrlValue(): returns URL for redirect in the browser after the import wizard is dismissed.
+* getEntityController(): returns the controller instance for creating domain instances and performing transactions to add them
+* getTemplateFilename(): returns the filename to use when downloading an empty spreadsheet template.
+* createEntityInstance(): returns a new instance of the domain class.
+* ignoreDuplicates(): tells framework to ignore duplicate values in the input spreadsheet.
+
+Here is the example code from ImportHelperSource.java:
+
+<pre>
+public class ImportHelperSource extends ImportHelperBase<Source, SourceController> {
+
+
+    protected static String completionUrlValue = "/views/source/list?faces-redirect=true";
+    
+    @Override
+    protected List<ColumnSpec> getColumnSpecs() {
+        
+        List<ColumnSpec> specs = new ArrayList<>();
+        
+        specs.add(new StringColumnSpec(0, "Name", "name", "setName", true, "Name of vendor/manufacturer", 64));
+        specs.add(new StringColumnSpec(1, "Description", "description", "setDescription", false, "Description of vendor/manufacturer", 256));
+        specs.add(new StringColumnSpec(2, "Contact Info", "contactInfo", "setContactInfo", false, "Contact name and phone number etc", 64));
+        specs.add(new StringColumnSpec(3, "URL", "url", "setUrl", false, "URL for vendor/manufacturer", 256));
+        
+        return specs;
+    } 
+   
+    @Override
+    protected String getCompletionUrlValue() {
+        return completionUrlValue;
+    }
+    
+    @Override
+    public SourceController getEntityController() {
+        return SourceController.getInstance();
+    }
+
+    @Override
+    public String getTemplateFilename() {
+        return "Source Template";
+    }
+
+    @Override
+    protected CreateInfo createEntityInstance(Map<String, Object> rowMap) {
+        Source entity = getEntityController().createEntityInstance();
+        return new CreateInfo(entity, true, "");
+    }  
+
+    protected boolean ignoreDuplicates() {
+        return true;
+    }
+}
+</pre>
