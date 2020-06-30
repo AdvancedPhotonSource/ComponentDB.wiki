@@ -2,4 +2,8 @@
 
 [python api](https://github.com/AdvancedPhotonSource/ComponentDB/wiki/Python-API)
 
-[[adding import support for a CDB domain]]
+[[javascript notes and snippets]]
+
+[[primefaces notes and snippets]]
+
+[[cdb framework notes]]
