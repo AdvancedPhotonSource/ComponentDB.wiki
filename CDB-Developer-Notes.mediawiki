@@ -1,6 +1,6 @@
-[plugins](https://github.com/AdvancedPhotonSource/ComponentDB/wiki/Plugins)
+[[Plugins]]
 
-[python api](https://github.com/AdvancedPhotonSource/ComponentDB/wiki/Python-API)
+[[Python-API]]
 
 [[javascript notes and snippets]]
 
