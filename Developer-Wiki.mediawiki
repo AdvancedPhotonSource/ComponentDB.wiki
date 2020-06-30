@@ -1,5 +1,6 @@
-[CDB Developer Notes]
-[CDB Operations Notes]
+[[CDB Developer Notes]]
+
+[[CDB Operations Notes]]
 
 Here is where you will find useful developer information.
 
