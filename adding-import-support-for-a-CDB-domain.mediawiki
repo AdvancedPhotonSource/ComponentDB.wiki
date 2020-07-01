@@ -132,15 +132,32 @@ For the simple import case, where we want to map the values from input spreadshe
 The framework provides column spec classes that map a column from the input spreadsheet to a property of the domain object, as well as to a column of the output validation table used to review the import data before completing the import process.  The ColumnSpec base class constructor includes the column index, column header, property name (domain property to display in the validation table), entity setter method (domain method to use for storing the column value), a flag indicating if the column value is required, and a column description.  Reflection is used to invoke the entity setter method so that domain-specific code is not required in the helper subclass.  The property name for displaying the column value in the validation table is used as the "value" attribute for that cell in the output datatable component.  The description is used as a column comment in the empty spreadsheet template that can be downloaded from the wizard.
 
 Specialized ColumnSpec subclasses handle the value parsed from each column with treatment for the particular data type of the column.  The getColumnSpecs() method returns a list of these objects, one for each column in the input format.  The subclasses include StringColumnSpec, BooleanColumnSpec, IdRefColumnSpec, and IdOrNameColumnSpec().  Each is described in more detail below:
+
 * StringColumnSpec: This class treats the cell value as a String.  It adds a single constructor parameter, the maximum length of the value (typically the column width in the corresponding database table).  A value of zero means the length is unchecked.  The example below specifies that the string value in column 0 is required, limited to 64 characters, the "setName()" method of the domain class will be used to store the value, and the "name" property of the domain class is the model for the corresponding column in the output validation table.
-<pre>specs.add(new StringColumnSpec(0, "Name", "name", "setName", true, "Name of vendor/manufacturer", 64));</pre>
-* BooleanColumnSpec: This class treats the cell value as a Boolean value.  The values "true" (case insensitive) and 1 are mapped to boolean true, and "false" and 0 are mapped to false.  In the example below, the boolean value in column 10 is optional, stored by the "setIsTemplate()" moethod of the domain class, and "isTemplate" is the property for the corresponding column in the validation table.
-<pre>specs.add(new BooleanColumnSpec(10, "Is Template?", "isTemplate", "setIsTemplate", false, "Indicates whether item is a template"));</pre>
+<pre>
+specs.add(new StringColumnSpec(0, "Name", "name", "setName", true, "Name of vendor/manufacturer", 64));
+</pre>
+
+* BooleanColumnSpec: This class treats the cell value as a Boolean value.  The values "true" (case insensitive) and 1 are mapped to boolean true, and "false" and 0 are mapped to false.  In the example below, the boolean value in column 10 is optional, stored by the "setIsTemplate()" method of the domain class, and "isTemplate" is the property for the corresponding column in the validation table.
+<pre>
+specs.add(new BooleanColumnSpec(10, "Is Template?", "isTemplate", "setIsTemplate", false, "Indicates whether item is a template"));
+</pre>
+
+* IntegerColumnSpec: This class treats the cell value as an Integer.  It fails validation if the value is not a valid integer.  In the example below, the integer value in column 2 is required, stored by the setQrID() method, and the "qrId" domain property is the model for the corresponding column in the output validation table.
+<pre>
+specs.add(new IntegerColumnSpec(2, "QR ID", "qrId", "setQrId", true, "Integer QR id of inventory unit."));
+</pre>
+
 * IdRefColumnSpec: This class treats the cell value as an CDB ID reference to some other object.  Additional constructor parameters include the controller class for retrieving the appropriate object by ID, and the class of the corresponding domain object.  In the example below, the value in column 0 is required, and treated as a CDB object ID that is used to retrieve an instance of ItemDomainCableCatalog using the ItemDomainCableCatalogController, which is then saved using setCableCatalogItem(), and the domain property "cableCatalogItem" is the model for the corresponding column in the validation table.
-<pre>specs.add(new IdRefColumnSpec(0, "Cable Catalog Item", "cableCatalogItem", "setCableCatalogItem", true, "ID or name of cable catalog item for inventory unit", ItemDomainCableCatalogController.getInstance(), ItemDomainCableCatalog.class));</pre>
+<pre>
+specs.add(new IdRefColumnSpec(0, "Cable Catalog Item", "cableCatalogItem", "setCableCatalogItem", true, "ID or name of cable catalog item for inventory unit", ItemDomainCableCatalogController.getInstance(), ItemDomainCableCatalog.class));
+</pre>
+
 * IdOrNameColumnSpec: This class is similar to the IdRefColumnSpec, but it also allows an object name reference to be used, in cases where name can uniquely identify instances of the referenced object class.  To indicate that the value is a name, it must be preceded by a '#' hash character. 
  This is to allow items to have names that are all numeric characters.  An additional constructor parameter, domainNameFilter, can be used in cases where we need to filter objects retrieved from the controller to a particular domain.  For example, ItemCategory objects (used for CDB technical systems) must be filtered by the particular domain of interest (e.g., ItemDomainCableCatalog).  The example is the same as above, except that the column allows an object id or name to be used as the reference.
-<pre>specs.add(new IdOrNameRefColumnSpec(0, "Cable Catalog Item", "cableCatalogItem", "setCableCatalogItem", true, "ID or name of cable catalog item for inventory unit", ItemDomainCableCatalogController.getInstance(), ItemDomainCableCatalog.class, null));</pre>
+<pre>
+specs.add(new IdOrNameRefColumnSpec(0, "Cable Catalog Item", "cableCatalogItem", "setCableCatalogItem", true, "ID or name of cable catalog item for inventory unit", ItemDomainCableCatalogController.getInstance(), ItemDomainCableCatalog.class, null));
+</pre>
 
 ===custom column handling===
 
