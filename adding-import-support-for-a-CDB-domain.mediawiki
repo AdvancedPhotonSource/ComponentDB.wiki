@@ -1,6 +1,7 @@
 This page describes the process of adding import support for a CDB domain.  These notes cover a couple of different examples to cover a simple case (CDB "Soures") and then one that's more complex (CDB "Machine Design").  The following steps are necessary to add import support for a CDB domain class.
 
 1. establish "official" import spreadsheet format
+
 2. create import helper subclass
 
 Each step is described in more detail below.
@@ -36,7 +37,7 @@ This will create an item named "PS-SR-S{nn}-CAB11" that contains two children, "
 * Project ID: (required) The CDB ID of the project object for the new item (e.g., "APS-U Production" is a project).  Used to establish object reference.
 * Is Template: (required) Specifies whether the new item is a template item (value = true) or regular item or template instantiation (value = false).
 
-===2. create import helper subclass===
+==2. create import helper subclass==
 
 The CDB import framework includes the following components:
 
@@ -50,7 +51,7 @@ I'm going to focus on how to extend the framework to support a new domain, as op
 
 The key step is to create a subclass of ImportHelperBase for the new domain you wish to add support for.  I'll start with the required overrides for any subclass adequate for a simple case like the "Source" domain, and then try to cover some of the more "advanced" topics used for the "Machine Design" domain.
 
-====required overrides====
+===required overrides===
 
 The class ImportHelperSource is a good example of the minimum required overrides for a helper subclass.  Required methods include:
 * getColumnSpecs(): returns a list of column specs that specify how to handle the columns of the input spreadsheet.  This will be described in more detail below.
@@ -108,7 +109,7 @@ public class ImportHelperSource extends ImportHelperBase<Source, SourceControlle
 }
 </pre>
 
-====subclass type parameters/variables====
+===subclass type parameters/variables===
 
 Because the ImportHelperBase class is generic, the domain class and domain controller class are specified as template parameters.  In the example above for the "Source" domain, the class definition looks like this:
 <pre>
@@ -116,7 +117,7 @@ public class ImportHelperSource extends ImportHelperBase<Source, SourceControlle
 </pre>
 This allows the framework to treat the domain class and controller in a generic way, but the subclass to deal with them at the domain-specific level.
 
-====standard column handling using column specs====
+===standard column handling using column specs===
 
 For the simple import case, where we want to map the values from input spreadsheet columns to properties of the domain object, without any special transformation or processing, the standard column spec handling can be used.
 
@@ -132,4 +133,4 @@ Specialized ColumnSpec subclasses handle the value parsed from each column with 
 * IdOrNameColumnSpec: This class is similar to the IdRefColumnSpec, but it also allows an object name reference to be used, in cases where name can uniquely identify instances of the referenced object class.  An additional constructor parameter, domainNameFilter, can be used in cases where we need to filter objects retrieved from the controller to a particular domain.  For example, ItemCategory objects (used for CDB technical systems) must be filtered by the particular domain of interest (e.g., ItemDomainCableCatalog).  The example is the same as above, except that the column allows an object id or name to be used as the reference.
 <pre>specs.add(new IdOrNameRefColumnSpec(0, "Cable Catalog Item", "cableCatalogItem", "setCableCatalogItem", true, "ID or name of cable catalog item for inventory unit", ItemDomainCableCatalogController.getInstance(), ItemDomainCableCatalog.class, null));</pre>
 
-====custom column handling====
+===custom column handling===
