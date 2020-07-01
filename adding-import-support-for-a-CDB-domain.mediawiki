@@ -120,9 +120,9 @@ For the simple import case, where we want to map the values from input spreadshe
 The framework provides column spec classes that map a column from the input spreadsheet to a property of the domain object, as well as to a column of the output validation table used to review the import data before completing the import process.  The ColumnSpec base class constructor includes the column index, column header, property name (domain property to display in the validation table), entity setter method (domain method to use for storing the column value), a flag indicating if the column value is required, and a column description.  Reflection is used to invoke the entity setter method so that domain-specific code is not required in the helper subclass.  The property name for displaying the column value in the validation table is used as the "value" attribute for that cell in the output datatable component.
 
 Specialized ColumnSpec subclasses handle the value parsed from each column with treatment for the particular data type of the column.  The getColumnSpecs() method returns a list of these objects, one for each column in the input format.  The subclasses include StringColumnSpec, BooleanColumnSpec, IdRefColumnSpec, and IdOrNameColumnSpec().  Each is described in more detail below:
-* StringColumnSpec: 
-* BooleanColumnSpec:
-* IdRefColumnSpec:
-* IdOrNameColumnSpec:
+* StringColumnSpec: This class treats the cell value as a String.  It adds a single constructor parameter, the maximum length of the value (typically the column width in the corresponding database table).  A value of zero means the length is unchecked.
+* BooleanColumnSpec: This class treats the cell value as a Boolean value.  The values "true" (case insensitive) and 1 are mapped to boolean true, and "false" and 0 are mapped to false.
+* IdRefColumnSpec: This class treats the cell value as an CDB ID reference to some other object.  Additional constructor parameters include the controller class for retrieving the appropriate object by ID, and the class of the corresponding domain object.
+* IdOrNameColumnSpec: This class is similar to the IdRefColumnSpec, but it also allows an object name reference to be used, in cases where name can uniquely identify instances of the referenced object class.  An additional constructor parameter, domainNameFilter, can be used in cases where we need to filter objects retrieved from the controller to a particular domain.  For example, ItemCategory objects (used for CDB technical systems) must be filtered by the particular domain of interest (e.g., ItemDomainCableCatalog).
 
 ====custom column handling====
