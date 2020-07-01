@@ -6,9 +6,11 @@ This page describes the process of adding import support for a CDB domain.  Thes
 
 3. enable import framework in domain controller
 
-4. add domain setter methods for saving column values
+4. add an import view page for the domain
 
-5. add domain property with getter method for output validation table
+5. add domain setter methods for saving column values
+
+6. add domain property with getter method for output validation table
 
 Each step is described in more detail below.
 
@@ -158,13 +160,58 @@ To add the "Import" button at the top of the domain's list view, and enable the 
 </pre>
 The first, getEntityDisplayImportButton(), tells the list view framework to add the Import button for this domain.  The second, createImportHelperInstance(), returns an instance of the import helper to use for the domain.
 
-==4. add domain setter methods for saving column values==
+==4. add an import view page for the domain==
+
+You need to an an import.xhtml file under the domain for which you are adding import support.  This simple file includes a title and identifies the appropriate type of entityController, and then includes the importWizard view.  I recommend making a copy of an existing file and changing it for the new domain.  Here is an example from ItemDomainCableDesign:
+<pre>
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+Copyright (c) UChicago Argonne, LLC. All rights reserved.
+See LICENSE file.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="http://java.sun.com/jsf/facelets"
+                xmlns:f="http://java.sun.com/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                template="../item/private/templates/itemCreateTemplate.xhtml">
+
+    <f:metadata>
+        <f:viewAction action="#{settingController.updateGlobalSettings()}" />
+        <f:viewAction action="#{itemDomainCableDesignController.processCreateRequestParams}"/>
+        <f:viewAction action="#{logController.processPreRender()}"/>
+    </f:metadata>
+
+    <ui:param name="entityController" value="#{itemDomainCableDesignController}"/>    
+
+    <ui:define name="middleCenter">
+
+        <h:form id="importCableDesignForm" 
+                rendered="#{loginController.loggedInAsAdmin and pageRendered}">
+
+            <div class="pageTitle">
+                <h1>Import Cable Designs</h1>
+            </div>
+
+            <ui:include src="../item/private/importWizard/importWizard.xhtml">
+                <ui:param name="entityController" value="#{entityController}" />
+            </ui:include>
+
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>
+</pre>
+
+==5. add domain setter methods for saving column values==
 
 You must ensure that the setter methods exist for each column spec defined by your import helper. Some of the setter methods exist by default, for example, setName() and setDescription() are defined for all domain objects.  But you will likely need to add setter methods for "non-core" properties.
 
 If there is not an existing property for the column value you wish to save (e.g., it is not one of the core item attributes), you might need to add a metadata field to hold the property.  See [[adding core metadata support for a CDB domain]] for more details.
 
-==5. add domain property with getter method for output validation table==
+==6. add domain property with getter method for output validation table==
 
 Similarly, make sure that the domain property for each column spec exists and has at least a getter method.  This is required to display the column value in the output validation table of the import wizard.
 
