@@ -1,6 +1,11 @@
-This page describes the process of adding import support for a CDB domain.  These notes cover a couple of different examples to cover a simple case (CDB "Soures") and then one that's more complex (CDB "Machine Design").  The basic steps include establishing an input spreadsheet format, and then creating an "import helper" to parse the input spreadsheet, and map the column values to domain object attributes.  These steps are described in more detail below.
+This page describes the process of adding import support for a CDB domain.  These notes cover a couple of different examples to cover a simple case (CDB "Soures") and then one that's more complex (CDB "Machine Design").  The following steps are necessary to add import support for a CDB domain class.
 
-==import spreadsheet format==
+1. establish "official" import spreadsheet format
+2. create import helper subclass
+
+Each step is described in more detail below.
+
+==1. establish "official" import spreadsheet format==
 
 The first step is to establish the official import spreadsheet format for the particular domain.  This would probably include columns for the attributes that uniquely identify instances of the domain (e.g., name, itemIdentifier1, itemIdentifier2 etc) plus any other significant attributes for describing instances of the domain.
 
@@ -31,7 +36,7 @@ This will create an item named "PS-SR-S{nn}-CAB11" that contains two children, "
 * Project ID: (required) The CDB ID of the project object for the new item (e.g., "APS-U Production" is a project).  Used to establish object reference.
 * Is Template: (required) Specifies whether the new item is a template item (value = true) or regular item or template instantiation (value = false).
 
-==import framework==
+===2. create import helper subclass===
 
 The CDB import framework includes the following components:
 
@@ -42,8 +47,6 @@ The CDB import framework includes the following components:
 * item/private/importWizard/*.xhtml: Contains xhtml view elements for the generic wizard GUI.
 
 I'm going to focus on how to extend the framework to support a new domain, as opposed to covering the framework or wizard view and controller themselves.
-
-===import helper subclass===
 
 The key step is to create a subclass of ImportHelperBase for the new domain you wish to add support for.  I'll start with the required overrides for any subclass adequate for a simple case like the "Source" domain, and then try to cover some of the more "advanced" topics used for the "Machine Design" domain.
 
