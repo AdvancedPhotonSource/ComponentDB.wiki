@@ -161,6 +161,10 @@ The first, getEntityDisplayImportButton(), tells the list view framework to add 
 
 You must ensure that the setter methods exist for each column spec defined by your import helper. Some of the setter methods exist by default, for example, setName() and setDescription() are defined for all domain objects.  But you will likely need to add setter methods for "non-core" properties.
 
+If there is not an existing property for the column value you wish to save (e.g., it is not one of the core item attributes), you might need to add a metadata field to hold the property.  See [[adding core metadata support for a CDB domain]] for more details.
+
 ==5. add domain property with getter method for output validation table==
 
 Similarly, make sure that the domain property for each column spec exists and has at least a getter method.  This is required to display the column value in the output validation table of the import wizard.
+
+If there is not an existing property for the column value you wish to save (e.g., it is not one of the core item attributes), you might need to add a metadata field to hold the property.  See [[adding core metadata support for a CDB domain]] for more details.
