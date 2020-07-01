@@ -113,5 +113,6 @@ public class ImportHelperSource extends ImportHelperBase<Source, SourceControlle
 </pre>
 This allows the framework to treat the domain class and controller in a generic way, but the subclass to deal with them at the domain-specific level.
 
-====basic ColumnSpec feature====
+====basic column handling with core ColumnSpec feature====
 
+====custom column handling====
