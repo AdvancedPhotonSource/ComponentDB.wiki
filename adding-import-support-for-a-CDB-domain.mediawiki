@@ -113,6 +113,16 @@ public class ImportHelperSource extends ImportHelperBase<Source, SourceControlle
 </pre>
 This allows the framework to treat the domain class and controller in a generic way, but the subclass to deal with them at the domain-specific level.
 
-====basic column handling with core ColumnSpec feature====
+====standard column handling using column specs====
+
+For the simple import case, where we want to map the values from input spreadsheet columns to properties of the domain object, without any special transformation or processing, the standard column spec handling can be used.
+
+The framework provides column spec classes that map a column from the input spreadsheet to a property of the domain object, as well as to a column of the output validation table used to review the import data before completing the import process.  The ColumnSpec base class constructor includes the column index, column header, property name (domain property to display in the validation table), entity setter method (domain method to use for storing the column value), a flag indicating if the column value is required, and a column description.  Reflection is used to invoke the entity setter method so that domain-specific code is not required in the helper subclass.  The property name for displaying the column value in the validation table is used as the "value" attribute for that cell in the output datatable component.
+
+Specialized ColumnSpec subclasses handle the value parsed from each column with treatment for the particular data type of the column.  The getColumnSpecs() method returns a list of these objects, one for each column in the input format.  The subclasses include StringColumnSpec, BooleanColumnSpec, IdRefColumnSpec, and IdOrNameColumnSpec().  Each is described in more detail below:
+* StringColumnSpec: 
+* BooleanColumnSpec:
+* IdRefColumnSpec:
+* IdOrNameColumnSpec:
 
 ====custom column handling====
