@@ -120,4 +120,16 @@ settingEntity.setSettingValue(FilterLayingSettingTypeKey, layingFilter);
 
 ==4. modify static sql to add display and filter settings keys to setting_type database table==
 
+You must modify the static sql file "db/sql/static/populate_setting_type.sql" to add the new settings keys.  There should be two for each new field.  Continuing the example above:
+<pre>
+(23014,'ItemDomainCableDesign.List.Display.Laying','Display column for laying in cable design list.','false'),
+(23018,'ItemDomainCableDesign.List.FilterBy.Laying','Filter for components by laying.',NULL),
+</pre>
+
 ==5. add new settings keys to setting_type database table==
+Manually insert the new rows into the table.  Make sure to replace the final comma with a semi-colon:
+<pre>
+INSERT INTO `setting_type` VALUES
+    -> (23046,'ItemDomainCableInventory.List.Display.Length','Display column for length in cable inventory list.','false'),
+    -> (23047,'ItemDomainCableInventory.List.FilterBy.Length','Filter for components by length.',NULL);
+</pre>
