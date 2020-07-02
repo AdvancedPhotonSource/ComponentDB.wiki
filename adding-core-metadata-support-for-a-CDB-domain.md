@@ -23,6 +23,9 @@ To add a core metadata property for a domain class, simply override the method i
     }
 </pre>
 
+
+For each key, the key name, key field label, field description, and field type are specified in the constructor.  Supported fidld types include STRING, NUMERIC, and URL.  These are used for displaying and editing the field value.
+
 Then, you can set and get the field values using set/getCoreMetadataPropertyFieldValue() in the domain class's accessor methods.  Here is an example from ItemDomainCableDesign:
 <pre>
     public String getLaying() throws CdbException {
@@ -37,4 +40,3 @@ Then, you can set and get the field values using set/getCoreMetadataPropertyFiel
         setCoreMetadataPropertyFieldValue(CABLE_DESIGN_PROPERTY_LAYING_KEY, l);
     }
 </pre>
-
