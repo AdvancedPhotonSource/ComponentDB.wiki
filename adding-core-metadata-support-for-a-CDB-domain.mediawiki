@@ -11,9 +11,14 @@ Most of the framework is provided in the ItemController class.
 Here are the steps necessary to add core metadata support for a CDB domain:
 
 1. Override initializeCoreMetadataPropertyInfo() in the controller class
+
 2. set/get core metadata field value from domain object
+
 3. add display and filter settings for field to domain settings class
-4. add new settings keys to setting_type database table
+
+4. modify static sql to add display and filter settings keys to setting_type database table
+
+5. add new settings keys to setting_type database table
 
 ==1. Override initializeCoreMetadataPropertyInfo() in the controller class==
 
@@ -113,4 +118,6 @@ settingEntity.setSettingValue(DisplayLayingSettingTypeKey, layingDisplay);
 settingEntity.setSettingValue(FilterLayingSettingTypeKey, layingFilter);
 </pre>
 
-==4. add new settings keys to setting_type database table==
+==4. modify static sql to add display and filter settings keys to setting_type database table==
+
+==5. add new settings keys to setting_type database table==
