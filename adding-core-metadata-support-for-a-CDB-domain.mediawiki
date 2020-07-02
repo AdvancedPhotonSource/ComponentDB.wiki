@@ -1,3 +1,5 @@
+=Overview=
+
 The core metadata framework allows a metadata property type to be defined for a particular CDB domain class.  The idea is that the metadata property will contain common fields for that domain object, beyond the core attributes managed for CDB items like name, description, identifiers, etc.
 
 For example, the core metadata property for the cable catalog domain includes fields like documentation URL, image URL, weight, diameter, heat limit, bend radius, etc.  We use the fields to capture information during the import process to further describe the cable catalog items.
@@ -5,6 +7,15 @@ For example, the core metadata property for the cable catalog domain includes fi
 The framework displays the core metadata fields and their values on the detailed item view page, and also allows the fields to be displayed as columns in the domain's list view.  
 
 Most of the framework is provided in the ItemController class.
+
+Here are the steps necessary to add core metadata support for a CDB domain:
+
+1. Override initializeCoreMetadataPropertyInfo() in the controller class
+2. set/get core metadata field value from domain object
+3. add display and filter settings for field to domain settings class
+4. add new settings keys to setting_type database table
+
+==1. Override initializeCoreMetadataPropertyInfo() in the controller class==
 
 To add a core metadata property for a domain class, simply override the method initializeCoreMetadataPropertyInfo() in the controller class.  Here is an example from ItemDomainCableDesignController:
 <pre>
@@ -23,8 +34,9 @@ To add a core metadata property for a domain class, simply override the method i
     }
 </pre>
 
-
 For each key, the key name, key field label, field description, and field type are specified in the constructor.  Supported fidld types include STRING, NUMERIC, and URL.  These are used for displaying and editing the field value.
+
+==2. set/get core metadata field value from domain object==
 
 Then, you can set and get the field values using set/getCoreMetadataPropertyFieldValue() in the domain class's accessor methods.  Here is an example from ItemDomainCableDesign:
 <pre>
@@ -40,6 +52,8 @@ Then, you can set and get the field values using set/getCoreMetadataPropertyFiel
         setCoreMetadataPropertyFieldValue(CABLE_DESIGN_PROPERTY_LAYING_KEY, l);
     }
 </pre>
+
+==3. add display and filter settings for field to domain settings class==
 
 Each core metadata field that you define MUST have settings keys added to the domain settings class and the corresponding settings database table.  This is unfortunately a messy, copy-paste endeavor.  Here are the individual items that must be added to the settings class for a given core metadata key.  This is an example from ItemDomainCableDesignSettings:
 
@@ -98,3 +112,5 @@ layingFilter = settingEntity.getSettingValueAsString(FilterLayingSettingTypeKey,
 settingEntity.setSettingValue(DisplayLayingSettingTypeKey, layingDisplay);
 settingEntity.setSettingValue(FilterLayingSettingTypeKey, layingFilter);
 </pre>
+
+==4. add new settings keys to setting_type database table==
