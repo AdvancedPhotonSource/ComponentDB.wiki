@@ -40,3 +40,61 @@ Then, you can set and get the field values using set/getCoreMetadataPropertyFiel
         setCoreMetadataPropertyFieldValue(CABLE_DESIGN_PROPERTY_LAYING_KEY, l);
     }
 </pre>
+
+Each core metadata field that you define MUST have settings keys added to the domain settings class and the corresponding settings database table.  This is unfortunately a messy, copy-paste endeavor.  Here are the individual items that must be added to the settings class for a given core metadata key.  This is an example from ItemDomainCableDesignSettings:
+
+===display setting key constant===
+This is the key for the display setting in the "setting_type" database table.
+<pre>
+private static final String DisplayLayingSettingTypeKey = "ItemDomainCableDesign.List.Display.Laying";
+</pre>
+
+===filter setting key constant===
+This is the key for the filter setting in the "setting_type" database table.
+<pre>
+private static final String FilterLayingSettingTypeKey = "ItemDomainCableDesign.List.FilterBy.Laying";
+</pre>
+
+===instance variables to hold setting value===
+These variables hold the display and filter settings selection for the key.
+<pre>
+protected Boolean layingDisplay = null;
+protected String layingFilter = null;
+</pre>
+
+===accessor methods for each instance variable===
+<pre>
+    public boolean isLayingDisplay() {
+        return layingDisplay;
+    }
+
+    public void setLayingDisplay(boolean layingDisplay) {
+        this.layingDisplay = layingDisplay;
+    }
+
+    public String getLayingFilter() {
+        return layingFilter;
+    }
+
+    public void setLayingFilter(String layingFilter) {
+        this.layingFilter = layingFilter;
+    }
+</pre>
+
+===handle display and filter keys in updateSettingsFromSettingTypeDefaults()===
+<pre>
+layingDisplay = Boolean.parseBoolean(settingTypeMap.get(DisplayLayingSettingTypeKey).getDefaultValue());
+layingFilter = settingTypeMap.get(FilterLayingSettingTypeKey).getDefaultValue();
+</pre>
+
+===handle display and filter keys in updateSettingsFromSessionSettingEntity()===
+<pre>
+layingDisplay = settingEntity.getSettingValueAsBoolean(DisplayLayingSettingTypeKey, layingDisplay);
+layingFilter = settingEntity.getSettingValueAsString(FilterLayingSettingTypeKey, layingFilter);
+</pre>
+
+===handle display and filter keys in saveSettingsForSessionSettingEntity()===
+<pre>
+settingEntity.setSettingValue(DisplayLayingSettingTypeKey, layingDisplay);
+settingEntity.setSettingValue(FilterLayingSettingTypeKey, layingFilter);
+</pre>
