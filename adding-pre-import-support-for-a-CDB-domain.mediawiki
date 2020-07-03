@@ -101,6 +101,35 @@ In the following example, each row specifies a manufacturer.  If we've already e
 ===optional method overrides===
 
 ====add_parser_args()====
+Allows the subclass to specify additional domain-specific command line arguments.
+<pre>
+    @staticmethod
+    def add_parser_args(parser):
+        parser.add_argument("--ownerId", help="CDB technical system ID for owner", required=True)
+</pre>
+
+====set_args()====
+Allows subclass to print information about domain-specific command line arguments, and capture their values to local helper instance variables.
+<pre>
+    def set_args(self, args):
+        super().set_args(args)
+        print("top-level parent machine design node name: %s" % args.mdRoot)
+        print("debugging info xlsx file: %s" % args.infoFile)
+        self.md_root = args.mdRoot
+        self.info_file = args.infoFile
+</pre>
+
+====input_row_is_empty_custom()====
+Allows subclass to determine if a row can be treated as blank in a domain-specific way.  By default, a row is blank if all the cells are empty.  But in some cases, we want to allow a blank row to contain a value in a single column that contains a sequential row identifier as shown below:
+<pre>
+    # Treat a row that contains a single non-empty value in the "import id" column as an empty row.
+    def input_row_is_empty_custom(self, input_dict, row_num):
+        non_empty_count = sum([1 for val in input_dict.values() if len(str(val)) > 0])
+        if non_empty_count == 1 and len(str(input_dict[CABLE_DESIGN_IMPORT_ID_KEY])) > 0:
+            logging.debug("skipping empty row with non-empty import id: %s row: %d" %
+                          (input_dict[CABLE_DESIGN_IMPORT_ID_KEY], row_num))
+            return True
+</pre>
 
 ====close()====
 
