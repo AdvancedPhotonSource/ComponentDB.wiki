@@ -36,7 +36,7 @@ Returns the number of input columns expected in the spreadsheet.  This is used f
 
 ====input_column_list()====
 
-Returns a list of InputColumnModel objects, each specifying a column index and a dictionary key name.  In parsing the input spreadsheet, a row value dictionary is created with keys and values for each InputColumnModel in this list.
+Returns a list of InputColumnModel objects, each specifying a column index, dictionary key name, and optionally a flag indicating whether or not the column is required.  In parsing the input spreadsheet, a row value dictionary is created with keys and values for each InputColumnModel in this list.
 <pre>
     @classmethod
     def input_column_list(cls):
@@ -132,6 +132,9 @@ Allows subclass to determine if a row can be treated as blank in a domain-specif
                           (input_dict[CABLE_DESIGN_IMPORT_ID_KEY], row_num))
             return True
 </pre>
+
+====input_row_is_valid_custom()====
+Allows a subclass to perform custom validation on the input row dictionary.  By default, a row is valid if it contains values for all InputColumnModel objects that are marked as required.
 
 ====close()====
 Allows a subclass to take action at the end of the pre-import process, such as to write a specialized log file as shown below.
