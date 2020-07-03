@@ -164,3 +164,56 @@ Allows a subclass to take action at the end of the pre-import process, such as t
 </pre>
 
 ==2. create OutputObject subclass==
+
+As described above, an instance of the domain-specific OutputObject subclass is created for each row in the input spreadsheet.  It's main purpose is to provide getter methods for each column in the output spreadsheet, as determined by the output_column_list() method (discussed previously).  Each OutputColumnModel object in the list returned by that method specifies a getter method name that must be implemented by the domain-specific OutputObject subclass.
+
+The row dictionary created by the parser is a parameter of the OutputObject constructor, and saved as an instance variable.  In some cases, the getter methods just return values from that dictionary to simply pass them through from the input spreadsheet to the output spreadsheet.  In other cases, a CDB API query is performed using the input value to produce an output value.  For example, we might need to lookup the CDB internal object ID for an item from its name.
+
+There are no required abstract methods or optional overrides for OutputObject subclasses.  They are purely domain-specific.
+
+Here is an example of a simple, pass-through getter method that returns a value from the input row dictionary:
+<pre>
+    def get_voltage(self):
+        return self.input_dict[CABLE_DESIGN_VOLTAGE_KEY]
+</pre>
+
+The second example is a more complex case where we perform a CDB API query using the cable type name to find the ID of the corresponding cable catalog object.  If no object with that name is found, we want to mark the row as invalid but continue processing so that we can produce a log file that identifies all the problems in the spreadsheet instead of failing for an individual row.  It sets the global flag "isValid" to False and adds the name to a list of missing cable types for use in the log file.
+<pre>
+    def get_cable_type_id(self):
+
+        global isValid
+
+        cable_type_name = self.input_dict[CABLE_DESIGN_TYPE_KEY]
+
+        if cable_type_name == "" or cable_type_name is None:
+            return ""
+        
+        if self.helper.has_cable_type(cable_type_name):
+            return self.helper.get_id_for_cable_type(cable_type_name)
+        else:
+            # check to see if cable type exists in CDB by name
+            cable_type_object = None
+            try:
+                cable_type_object = self.helper.api.getCableCatalogItemApi().get_cable_catalog_item_by_name(cable_type_name)
+            except ApiException as ex:
+                if "ObjectNotFound" not in ex.body:
+                    error_msg = "exception retrieving cable catalog item: %s - %s" % (cable_type_name, ex.body)
+                    logging.error(error_msg)
+                    sys.exit(msg)
+                else:
+                    isValid = False
+                    self.helper.add_missing_cable_type(cable_type_name)
+                    logging.error("ObjectNotFound exception for cable type with name: %s" % cable_type_name)
+                    return None
+
+            if cable_type_object:
+                cable_type_id = cable_type_object.id
+                logging.debug("found cable type with name: %s, id: %s" % (cable_type_name, cable_type_id))
+                self.helper.set_id_for_cable_type(cable_type_name, cable_type_id)
+                return cable_type_id
+            else:
+                isValid = False
+                self.helper.add_missing_cable_type(cable_type_name)
+                logging.error("cable_type_object from API result is None for name: %s" % cable_type_name)
+                return None
+</pre>
