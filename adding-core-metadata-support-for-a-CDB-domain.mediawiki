@@ -1,4 +1,4 @@
-=Overview=
+==Overview==
 
 The core metadata framework allows a metadata property type to be defined for a particular CDB domain class.  The idea is that the metadata property will contain common fields for that domain object, beyond the core attributes managed for CDB items like name, description, identifiers, etc.
 
