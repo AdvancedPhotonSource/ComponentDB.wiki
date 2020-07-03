@@ -36,7 +36,7 @@ Returns the number of input columns expected in the spreadsheet.  This is used f
 
 ====input_column_list()====
 
-Returns a list of InputColumnModel objects, each specifying a column index, dictionary key name, and optionally a flag indicating whether or not the column is required.  In parsing the input spreadsheet, a row value dictionary is created with keys and values for each InputColumnModel in this list.
+Returns a list of InputColumnModel objects, each specifying a column index, dictionary key name, and optionally a flag indicating whether or not the column is required.  In parsing the input spreadsheet, a row value dictionary is created with keys and values for each InputColumnModel in this list.  The list should include an InputColumnModel for each column of interest from the custom input spreadsheet format.
 <pre>
     @classmethod
     def input_column_list(cls):
@@ -50,7 +50,8 @@ Returns a list of InputColumnModel objects, each specifying a column index, dict
 </pre>
 
 ====output_column_list()====
-Returns a list of OutputColumnModel objects, each specifying a column index, method, and label.  As the input spreadsheet is parsed, an instance of the OutputObject (described in more detail below) is created for each row of the input and added to a list.  To produce the output spreadsheet, the OutputColumnModel list is used to process each item in the OutputObject list, invoking the specified method on the OutputObject to obtain a value that is written to the column with specified index.  The specified label is used in the header row to label that column.
+Returns a list of OutputColumnModel objects, each specifying a column index, method, and label.  As the input spreadsheet is parsed, an instance of the OutputObject (described in more detail below) is created for each row of the input and added to a list.  The list should contain an OutputColumnModel for each column in the corresponding official CDB import format for the domain. 
+ To produce the output spreadsheet, the OutputColumnModel list is used to process each item in the OutputObject list, invoking the specified method on the OutputObject to obtain a value that is written to the column with specified index.  The specified label is used in the header row to label that column.
 <pre>
     @staticmethod
     def output_column_list():
