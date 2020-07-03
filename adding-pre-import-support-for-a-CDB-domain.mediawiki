@@ -12,4 +12,10 @@ Each is described in more detail below.
 
 ==1. create PreImportHelper subclass==
 
+You must create a subclass of PreImportHelper.  This is the key framework class for handling a domain object.  There are required abstract methods whose implementation is required, and optional methods that can be overridden to customize behavior.  This will be discussed further below.
+
+===required abstract method overrides===
+
+===optional method overrides===
+
 ==2. create OutputObject subclass==
