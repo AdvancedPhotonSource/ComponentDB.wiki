@@ -7,3 +7,5 @@
 [[primefaces notes and snippets]]
 
 [[cdb framework notes]]
+
+[[plugin notes]]
