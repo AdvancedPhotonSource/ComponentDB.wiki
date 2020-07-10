@@ -1,5 +1,5 @@
 This works better than a web-gui initiated pull request when there are conflicts that must be resolved manually.  From <a href="https://stackoverflow.com/questions/38949951/how-to-solve-merge-conflicts-across-forks/38955036">this link</a>:
-<blockquote>
+<pre>
 # First add the upstream remote:
 
 git remote add upstream https://repoA
@@ -15,4 +15,4 @@ git merge upstream/master
 git push origin master
 
 # Your pull request should automatically update
-</blockquote>
+</pre>
