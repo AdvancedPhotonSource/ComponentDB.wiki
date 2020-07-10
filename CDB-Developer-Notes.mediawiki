@@ -9,3 +9,5 @@
 [[cdb framework notes]]
 
 [[plugin notes]]
+
+[[git notes]]
