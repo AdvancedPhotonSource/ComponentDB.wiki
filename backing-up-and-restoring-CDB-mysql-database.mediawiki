@@ -1,0 +1,14 @@
+<pre>
+# back up the database (from ComponentDB directory):
+
+make backup
+
+# copy backup to staging directory
+
+mkdir -p ../db/cdb/
+cp ../backup/cdb/`date +%Y%m%d`/populate* ../db/cdb
+
+# build the database
+
+make db
+</pre>
