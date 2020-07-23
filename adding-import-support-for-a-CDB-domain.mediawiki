@@ -169,6 +169,24 @@ Sometimes you'll want to do more than simply mapping columns from the input spre
 
 ====tailored instance creation====
 
+The helper subclass can tailor the instance returned by the override createEntityInstance().  In the simple case, that method just returns a new instance of the domain class.  But in more complex cases, it uses the dictionary of values read for the corresponding row from the input spreadsheet to initialize the domain object before returning it.
+
+One example is ImportHelperCableInventory.java, which supports automatic generation of inventory unit names, instead of requiring them to be explicitly specified in the import spreadsheet.  A value of "auto" in the name column triggers this behavior.  In the example below, we check the value of the name column from the rowMap value dictionary and generate the name if specified to do so:
+<pre>
+        String itemName = (String) rowMap.get(KEY_NAME);
+        if (itemName.equals(AUTO_VALUE)) {
+            String autoName = generateItemName(item, rowMap);
+            item.setName(autoName);
+        } else {
+            item.setName(itemName);
+        }
+</pre>
+
+Because we are setting the domain object's "name" property directly, we define the column spec for the "Name" column in getColumnSpecs() to specify an empty string for "propertyName" in the StringColumnSpec constructor invocation, so that the name value is not overwritten by the framework after createEntityInstance() is called:
+<pre>
+specs.add(new StringColumnSpec(1, "Name", KEY_NAME, "", true, "Name for inventory unit.", 64));
+</pre>
+
 ====variable number of columns in input spreadsheet====
 
 ==3. enable import framework in domain controller==
