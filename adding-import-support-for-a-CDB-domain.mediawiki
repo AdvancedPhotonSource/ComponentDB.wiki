@@ -167,11 +167,86 @@ Sometimes you'll want to do more than simply mapping columns from the input spre
 
 ====custom column handlers====
 
+A custom column handler is used by the helper subclass to provide specialized handling for one or more columns from the input spreadsheet.
+
+For example, the ImportHelperCableDesign class defines a NameHandler nested class that replaces the value "#cdbid#" in the name column with the numeric CDB object identifier for the domain object.
+
+There are several custom column handlers defined in ImportHelperMachineDesign.  A simple example, LocationHandler, ignores the value "parent" in the location column, which otherwise expects the column values to be identifiers for CDB location objects.  A more complex example, NameHandler, is defined to handle a range of columns from the input spreadsheet.  It is described in more detail in the section below "variable number of columns in input spreadsheet".  The "assigned item" column in the machine design import spreadsheet can contain either catalog or inventory item id's.  The AssignedItemHandler provides handling for that column, looking up the CDB object for the specified numeric identifier and storing it in the rowMap dictionary for the spreadsheet row.
+
+A custom column handler is derived from one of the handler base classes in ImportHelperBase, typically either SingleColumnInputHandler or ColumnRangeInputHandler.  In either case, the primary method override is handleInput(), which does the work of the handler, raking the value(s) for the cell(s) of interest, and adding one or more entries the rowMap dictionary for the spreadsheet row.  Overriding the method updateEntity() is optional.  After the framework calls createEntityInstance() to generate an instance of the domain class for the spreadsheet row, it calls updateEntity() for each handler to modify the domain instance in a handler-specific way.  If updateEntity() is not implemented, the domain instance is not modified by the handler after creating the instance.
+
+For example, ImportHelperMachineDesign.AssignedItemHandler overrides handleInput to look up the CDB item by numeric object identifier and adds the corresponding object to the rowMap dictionary:
+<pre>
+    private class AssignedItemHandler extends SingleColumnInputHandler {
+        
+        public AssignedItemHandler(int columnIndex) {
+            super(columnIndex);
+        }
+        
+        @Override
+        public ValidInfo handleInput(
+                Row row,
+                Map<Integer, String> cellValueMap,
+                Map<String, Object> rowMap) {
+            
+            boolean isValid = true;
+            String validString = "";
+            
+            String parsedValue = cellValueMap.get(columnIndex);
+            
+            Item assignedItem = null;
+            if ((parsedValue != null) && (!parsedValue.isEmpty())) {
+                // assigned item is specified
+                
+                assignedItem = ItemFacade.getInstance().findById(Integer.valueOf(parsedValue));
+                
+                if (assignedItem == null) {
+                    String msg = "Unable to find object for: " + columnNameForIndex(columnIndex)
+                            + " with id: " + parsedValue;
+                    isValid = false;
+                    validString = msg;
+                    LOGGER.info("AssignedItemHandler.handleInput() " + msg);                    
+                }
+                
+                rowMap.put(KEY_ASSIGNED_ITEM, assignedItem);
+            }
+
+            return new ValidInfo(isValid, validString);
+        }
+    }
+</pre>
+
+To use the custom handler, the helper class must override initialize_() to create the handler instance and associate it with a spreadsheet column, as well as creating InputColumnModel and OutputColumnModel objects for the column.  
+
+The InputColumnModel specifies a column in the input spreadsheet, including column index, column label, a flag indicating if the column value is required, and a column description.  This information is used for parsing the input spreadsheet row, and creating the empty spreadsheet template.
+
+The OutputColumnModel defines a column to be displayed in the data table on the import wizard view's validation tab, including the column index, label, and property from the domain object to display in the column.
+
+Here is an example from ImportHelperCableDesign for the "name" column:
+<pre>
+    @Override
+    protected ValidInfo initialize_(
+            int actualColumnCount,
+            Map<Integer, String> headerValueMap,
+            List<InputColumnModel> inputColumns,
+            List<InputHandler> inputHandlers,
+            List<OutputColumnModel> outputColumns) {
+        
+        inputColumns.add(new InputColumnModel(0, "Name", true, "Cable name, uniquely identifies cable in CDB. Embedded '#cdbid# tag will be replaced with the internal CDB identifier (integer)."));
+        inputHandlers.add(new NameHandler(0, 128));
+        outputColumns.add(new OutputColumnModel(0, "Name", "name"));
+        
+        return new ValidInfo(true, "");
+    }
+</pre>
+
+It defines an input column model for index 0 in the import spreadsheet, adds a NameHandler for that column (specifying the max length allowed for the column value), and specifies a column for the output validation table.
+
 ====tailored instance creation====
 
 The helper subclass can tailor the instance returned by the override createEntityInstance().  In the simple case, that method just returns a new instance of the domain class.  But in more complex cases, it uses the dictionary of values read for the corresponding row from the input spreadsheet to initialize the domain object before returning it.
 
-One example is ImportHelperCableInventory.java, which supports automatic generation of inventory unit names, instead of requiring them to be explicitly specified in the import spreadsheet.  A value of "auto" in the name column triggers this behavior.  In the example below, we check the value of the name column from the rowMap value dictionary and generate the name if specified to do so:
+One example is ImportHelperCableInventory, which supports automatic generation of inventory unit names, instead of requiring them to be explicitly specified in the import spreadsheet.  A value of "auto" in the name column triggers this behavior.  In the example below, we check the value of the name column from the rowMap value dictionary and generate the name if specified to do so:
 <pre>
         String itemName = (String) rowMap.get(KEY_NAME);
         if (itemName.equals(AUTO_VALUE)) {
