@@ -6,6 +6,8 @@
 
 [[primefaces notes and snippets]]
 
+[[payara and glassfish notes]]
+
 [[cdb framework notes]]
 
 [[plugin notes]]
