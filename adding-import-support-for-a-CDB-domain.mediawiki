@@ -163,7 +163,7 @@ specs.add(new IdOrNameRefColumnSpec(0, "Cable Catalog Item", "cableCatalogItem",
 
 ===custom column handling===
 
-Sometimes you'll want to do more than simply mapping columns from the input spreadsheet to fields of the domain object.  The import helper framework supports custom column handlers, tailored instance creation from the input values, and handling a variable number of columns in the input spreadsheet.  Each of these topics is discussed in more detail below.
+Sometimes you'll want to do more than simply mapping columns from the input spreadsheet to fields of the domain object.  The import helper framework supports custom column handlers, tailored instance creation from the input values, handling a variable number of columns in the input spreadsheet, and supports post-import processing.  Each of these topics is discussed in more detail below.
 
 ====custom column handlers====
 
@@ -264,6 +264,187 @@ specs.add(new StringColumnSpec(1, "Name", KEY_NAME, "", true, "Name for inventor
 
 ====variable number of columns in input spreadsheet====
 
+One tricky requirement was posed after the initial implementation of the import framework, to support a variable number of columns in the input spreadsheet.  This lead to the separation of the InputColumnModel, InputHandler, and OutputColumnModel classes described in the section above.
+
+The values from the spreadsheet's header row are passed to the initialize_() method (discussed above).  The initialize method can use the header row to dynamically generate InputColumnModel, InputHandler, and OutputColumnModel objects.
+
+For example, the machine design import spreadsheet format allows a variable number of "Level" columns (e.g., "Level 1", "Level 2", ...) to capture the relationship between parents and children in the machine design hierarchy.  E.g., the parent for an item whose name appears in the "Level 2" column was the last row that had a name in the "Level 1" column.  ImportHelperMachineDesign.initialize_() iterates over the header row values, looking for "Level" columns, and adding an InputColumnModel for each column.  A single NameHandler, derived from ColumnRangeInputHandler, is defined for the range of "Level" columns.  Here is a snippet from the initialize_() method:
+<pre>
+    @Override
+    protected ValidInfo initialize_(
+            int actualColumnCount,
+            Map<Integer, String> headerValueMap,
+            List<InputColumnModel> inputColumns,
+            List<InputHandler> inputHandlers,
+            List<OutputColumnModel> outputColumns) {
+        
+        //<snip various variable declarations>>
+        
+        for (Entry<Integer, String> entry : headerValueMap.entrySet()) {
+            
+            int columnIndex = entry.getKey();
+            String columnHeader = entry.getValue();
+            
+            // check to see if this is a "level" column
+            if (columnHeader.startsWith(HEADER_BASE_LEVEL)) {
+                colInfo = getColumnInfoMap().get(HEADER_BASE_LEVEL);
+                inputColumns.add(new InputColumnModel(columnIndex, columnHeader, false, colInfo.description));
+                foundLevel = true;
+                if (firstLevelIndex == -1) {
+                    firstLevelIndex = columnIndex;
+                }
+                lastLevelIndex = columnIndex;
+                
+            } else {
+            
+                switch (columnHeader) {
+
+                    case HEADER_PARENT:
+                        colInfo = getColumnInfoMap().get(HEADER_PARENT);
+                        inputColumns.add(new InputColumnModel(columnIndex, columnHeader, colInfo.isRequired, colInfo.description));
+                        inputHandlers.add(new IdOrNameRefInputHandler(columnIndex, KEY_CONTAINER, "setImportContainerItem", ItemDomainMachineDesignController.getInstance(), ItemDomainMachineDesign.class, ""));
+                        break;
+
+                    // <snip other static column definitions>
+
+                    default:
+                        // unexpected column found, so fail
+                        isValid = false;
+                        String msg = "found unexpected column header: " + columnHeader;
+                        validString = msg;
+                        LOGGER.info(methodLogName + msg);
+                }
+            }
+        }
+        
+        if (!foundLevel) {
+            // didn't find any "Level" columns, so fail
+            isValid = false;
+            String msg = "one or more 'Level' columns is required";
+            validString = msg;
+            LOGGER.info(methodLogName + msg);
+            
+        } else {
+            // add handler for multiple "level" columns
+            inputHandlers.add(new NameHandler(firstLevelIndex, lastLevelIndex, 128));
+        }
+        
+        // output columns are fixed
+        outputColumns.add(new OutputColumnModel(0, "Parent Item", "importContainerString"));
+        // <snip, skip other static output column definitions>
+        
+        return new ValidInfo(isValid, validString);
+    }
+</pre>
+
+ImportHelperMachineDesign.NameHandler is a single ColumnRangeInputHandler subclass that handles the range of "Level" columns.  Its handleInput() method iterates through the range of column values, checking for a value in one of the columns.  If a single column value is found, the value and indent level are added as entries to the rowMap dictionary for the spreadsheet row.  If values are found in multiple "Level" columns, the row is flagged as invalid:
+<pre>
+    private class NameHandler extends ColumnRangeInputHandler {
+        
+        protected int maxLength = 0;
+        
+        public NameHandler(int firstIndex, int lastIndex, int maxLength) {
+            super(firstIndex, lastIndex);
+            this.maxLength = maxLength;
+        }
+        
+        public int getMaxLength() {
+            return maxLength;
+        }
+
+        @Override
+        public ValidInfo handleInput(
+                Row row,
+                Map<Integer, String> cellValueMap,
+                Map<String, Object> rowMap) {
+            
+            boolean isValid = true;
+            String validString = "";
+            
+            int currentIndentLevel = 1;
+            int itemIndentLevel = 0;
+            String itemName = null;
+            for (int colIndex = getFirstColumnIndex();
+                    colIndex <= getLastColumnIndex();
+                    colIndex++) {
+                
+                String parsedValue = cellValueMap.get(colIndex);
+                if ((parsedValue != null) && (!parsedValue.isEmpty())) {
+                    if (itemName != null) {
+                        // invalid, we have a value in 2 columns
+                        isValid = false;
+                        validString = "Found value in multiple 'Level' columns, only one allowed";
+                    } else {
+                        itemName = parsedValue;
+                        itemIndentLevel = currentIndentLevel;
+                    }
+                }
+                
+                currentIndentLevel = currentIndentLevel + 1;                
+            }
+            
+            if (itemName != null) {
+                
+                // check column length is valid
+                if ((getMaxLength() > 0) && (itemName.length() > getMaxLength())) {
+                    isValid = false;
+                    validString = appendToString(validString, 
+                            "Invalid name, length exceeds " + getMaxLength());
+                }
+                
+                // set item info
+                rowMap.put(KEY_NAME, itemName);
+                rowMap.put(KEY_INDENT, itemIndentLevel);                
+            }
+            
+            return new ValidInfo(isValid, validString);
+        }
+    }
+</pre>
+
+The rowMap dictionary entries for KEY_NAME and KEY_INDENT are used in ImportHelperMachineDesign.createEntityInstance() to set the new machine design item's name and find its parent.  Here are snippets:
+<pre>
+        // set name for this item
+        item.setName((String) rowMap.get(KEY_NAME));
+        if ((item.getName() == null) || (item.getName().isEmpty())) {
+            // didn't find a non-empty name column for this row
+            isValid = false;
+            validString = "name columns are all empty";
+            LOGGER.info(methodLogName + validString);
+            return new CreateInfo(item, isValid, validString);
+        }
+
+        // find parent for this item
+        if (!rowMap.containsKey(KEY_INDENT)) {
+            // return because we need this value to continue
+            isValid = false;
+            validString = "missing indent level map entry";
+            LOGGER.info(methodLogName + validString);
+            return new CreateInfo(item, isValid, validString);
+        }        
+        int itemIndentLevel = (int) rowMap.get(KEY_INDENT);
+
+            // find parent at previous indent level
+            itemParent = parentIndentMap.get(itemIndentLevel - 1);
+            if (itemParent == null) {
+                // should have a parent for this item in map
+                String msg = "Unable to determine parent for item";
+                LOGGER.info(methodLogName + msg);
+                validString = appendToString(validString, msg);
+                isValid = false;
+            }
+
+            // create "parent path" to display item hierarchy in validation table
+            String path = "";
+            for (int i = 1; i < itemIndentLevel; i++) {
+                ItemDomainMachineDesign pathItem = parentIndentMap.get(i);
+                path = path + pathItem.getName() + "/ ";
+            }
+            item.setImportPath(path);
+</pre>
+
+====post import processing====
+
 ==3. enable import framework in domain controller==
 
 To add the "Import" button at the top of the domain's list view, and enable the import framework for the domain, two methods must be overridden in the domain controller:
@@ -278,6 +459,7 @@ To add the "Import" button at the top of the domain's list view, and enable the 
         return new ImportHelperCableCatalog();
     }
 </pre>
+
 The first, getEntityDisplayImportButton(), tells the list view framework to add the Import button for this domain.  The second, createImportHelperInstance(), returns an instance of the import helper to use for the domain.
 
 ==4. add an import view page for the domain==
