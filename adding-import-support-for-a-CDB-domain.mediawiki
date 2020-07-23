@@ -163,6 +163,14 @@ specs.add(new IdOrNameRefColumnSpec(0, "Cable Catalog Item", "cableCatalogItem",
 
 ===custom column handling===
 
+Sometimes you'll want to do more than simply mapping columns from the input spreadsheet to fields of the domain object.  The import helper framework supports custom column handlers, tailored instance creation from the input values, and handling a variable number of columns in the input spreadsheet.  Each of these topics is discussed in more detail below.
+
+====custom column handlers====
+
+====tailored instance creation====
+
+====variable number of columns in input spreadsheet====
+
 ==3. enable import framework in domain controller==
 
 To add the "Import" button at the top of the domain's list view, and enable the import framework for the domain, two methods must be overridden in the domain controller:
