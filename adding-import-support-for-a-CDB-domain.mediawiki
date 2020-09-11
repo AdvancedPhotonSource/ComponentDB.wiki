@@ -65,11 +65,13 @@ The key step is to create a subclass of ImportHelperBase for the new domain you 
 
 The class ImportHelperSource is a good example of the minimum required overrides for a helper subclass.  Required methods include:
 * getColumnSpecs(): returns a list of column specs that specify how to handle the columns of the input spreadsheet.  This will be described in more detail below.
-* getCompletionUrlValue(): returns URL for redirect in the browser after the import wizard is dismissed.
 * getEntityController(): returns the controller instance for creating domain instances and performing transactions to add them
 * getTemplateFilename(): returns the filename to use when downloading an empty spreadsheet template.
 * createEntityInstance(): returns a new instance of the domain class.
-* ignoreDuplicates(): tells framework to ignore duplicate values in the input spreadsheet.
+
+===optional overrides===
+
+* ignoreDuplicates(): tells framework to ignore duplicate values in the input spreadsheet (defaults to false).
 
 Here is the example code from ImportHelperSource.java:
 
@@ -92,11 +94,6 @@ public class ImportHelperSource extends ImportHelperBase<Source, SourceControlle
         return specs;
     } 
    
-    @Override
-    protected String getCompletionUrlValue() {
-        return completionUrlValue;
-    }
-    
     @Override
     public SourceController getEntityController() {
         return SourceController.getInstance();
