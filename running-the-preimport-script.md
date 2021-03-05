@@ -1,19 +1,18 @@
-# Command Line Options
+# Command Line Parameters
+
+## required parameters
 
 The "configDir", "type", "groupId", and "deploymentName" command line parameters control the operation of the preimport script. 
+* --configDir - Parameter points to the directory containing the script's configuration files.  See "Configuration Files", below, for more information.
+* --type - Parameter specifies whether we are importing Source, CableType, CableDesign, or CableInventory objects, and controls the execution of the script accordingly.
+* --groupId - Determines the config file to open in the specified configDir, which specifies details such as input Excel file and processing options.  See "Configuration Files", below, for more information.
 
-The "configDir" parameter points to the directory containing the script's configuration files.  See "Configuration Files", below, for more information.
- 
-The "type" parameter specifies whether we are importing Source, CableType, CableDesign, or CableInventory objects, and controls the execution of the script accordingly.
- 
-The "groupId" determines the config file to open in the specified configDir, which specifies details such as input Excel file and processing options.  See "Configuration Files", below, for more information.
+## optional parameters
 
-The "deploymentName" option specifies the CDB system to use for API processing.  The value for this parameter must map to a section in the cdb-deployment-info.conf file, discussed below.
-
-Optional parameters:
-* cdbUrl
-* cdbUser
-* cdbPassword
+* --deploymentName - Specifies the CDB system to use for API processing.  The value for this parameter must map to a section in the cdb-deployment-info.conf file, discussed below.  In lieu of (or in addition to) this parameter, the url, user, and password may be specified explicitly as discussed below.  Explicit command-line values for those parameters override config file values if both options are used.
+* --cdbUrl - URL for the CDB system, e.g., "http://kabelbox.aps.anl.gov:8080/cdb".
+* --cdbUser - CDB user, e.g., "nda".
+* --cdbPassword - CDB password for specified user, e.g., "Ch@ngeMe".
 
 # Configuration Files
 
