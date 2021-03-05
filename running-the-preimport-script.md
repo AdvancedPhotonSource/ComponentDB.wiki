@@ -1,3 +1,5 @@
+# Command Line Options
+
 The "configDir", "type", "groupId", and "deploymentName" command line parameters control the operation of the preimport script. 
  
 The "type" parameter specifies whether we are importing Source, CableType, CableDesign, or CableInventory objects, and controls the execution of the script accordingly.  The "preimport.conf" file in the configDir has some [DEFAULT] options used for all the types.  There is also a section for each type e.g., [CableDesign] that has options specific to that type.
