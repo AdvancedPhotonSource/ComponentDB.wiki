@@ -1,3 +1,27 @@
+# Script Overview
+
+The preimport script reads a Kabel workbook, an Excel file containing the cable types and cables for a particular subsystem, performs validation, and creates an output Excel file intended to be used as input to the CDB web portal's import mechanism.  It supports four CDB "domains" including source, cable catalog/type, cable design, and cable inventory.
+
+# Workflow
+
+The script is run for a single domain and subsystem at a time, so the workflow for processing a particular subsystem looks like this:
+* run preimport script for Sources (only necessary if cable types include values in manufacturer column)
+* manually import group.Source.xlsx file to CDB Sources from portal
+* run preimport script for Cable Types
+* manually import group.CableType.xlsx to CDB
+* run preimport script for Cable Designs
+* manually import group.CableDesign.xlsx to CDB
+* run preimport script for Cable Inventory
+* manually import group.CableInventory.xlsx to CDB
+
+# Script Location
+
+The preimport script is called preImport.py, and lives in the following directory of the CDB installation: "tools/developer_tools/utilities/cable_import/".  In the github repository, it is found here: https://github.com/AdvancedPhotonSource/ComponentDB/tree/master/tools/developer_tools/utilities/cable_import
+
+# Running Script
+
+To run the script, create a pycharm project or set up a conda environment with the requisite dependencies.
+
 # Command Line Parameters
 
 ## required parameters
