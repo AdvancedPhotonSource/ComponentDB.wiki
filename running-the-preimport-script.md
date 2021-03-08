@@ -74,6 +74,14 @@ sheetNumber = 3
 sheetNumber = 1
 mdRoot = APS-U Facility Design - May 2022
 ```
+
+* inputDir - directory containing input Excel workbook files
+* outputDir - directory in which to write output files
+* projectId - default CDB project id for each item
+* ownerUserId - default cdb owner user id for each item
+* ownerGroupId - default cdb owner group id for each item
+* sheetNumber - for all types of items, the workbook sheet that will be read by the script (3 for cable types and source, 1 for cable design items)
+* mdRoot - root of the CDB machine item hierarchy where cable endpoint items are located
  
 ## group configuration files
 
@@ -105,7 +113,17 @@ headerRow = 19
 firstDataRow = 20
 lastDataRow = 70
 ```
- 
+
+* inputExcelFile - Excel workbook file containing the group's cable types and cables
+* techSystemId - default CDB tech system identifier for each item
+* validateOnly - if True, runs the script in a mode to validate the spreadsheet contents only, doesn't invoke any CDB API's to retrieve data
+* ignoreExisting - if True, runs the script in a mode that ignores existing items with the same ID in CDB, and only generates rows in the output spreadsheet for new items.  This mode should not be used in production, but is probably more appropriate for working with a test system.
+* headerRow - for each data type, specifies the header row number in the input Excel file
+* firstDataRow - for each data type, specifies the first data row number in the input Excel file
+* lastDataRow - for each data type, specifies the last data row number in the input Excel file
+* excelCableTypeRangeName - for type=CableType, specifies the Excel named range to use for validating ownership of cable types for a particular technical system
+
+
 ## cdb-deployment-info.conf
 
 Maps a symbolic name for each deployment to url/user/password settings for that deployment.  So if we specify "--deploymentName KABELBOX" on the command line, the script looks for a section [KABELBOX] in the deployment config file and uses the specified url/user/password.  There is a [DEFAULT] section that applies to all deployments.  If you want to explicitly specify a cdb url/user/password (or override what's in the deployment config file), you can specify cdbUrl, cdbUser, and cdbPassword on the command line.
@@ -122,6 +140,10 @@ cdbUrl = http://kabelbox.aps.anl.gov:8080/cdb
 [LOCAL]
 cdbUrl = http://localhost:8080/cdb
 ```
+
+* cdbUrl - the URL for the CDB system to connect to
+* cdbUser - CDB userid to use for connection
+* cdbPassword - CDB password to use for connection
 
 # Script Outputs
 
