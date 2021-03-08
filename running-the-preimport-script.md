@@ -14,15 +14,24 @@ The script is run for a single domain and subsystem at a time, so the workflow f
 * run preimport script for Cable Inventory
 * manually import group.CableInventory.xlsx to CDB
 
-# Script Location
+# File locations
 
 The preimport script is called preImport.py, and lives in the following directory of the CDB installation: "tools/developer_tools/utilities/cable_import/".  In the github repository, it is found here: https://github.com/AdvancedPhotonSource/ComponentDB/tree/master/tools/developer_tools/utilities/cable_import
+
+The latest input workbook files are maintained in Box at the following location:
+https://anl.app.box.com/folder/93474654693?s=ss5xelagosenuzs5ttaaai752a1u2tdd
+
+For convenience, the config files and latest input files are checked into github within the directory linked above for the script itself.
 
 # Running Script
 
 To run the script, create a pycharm project or set up a conda environment with the requisite dependencies.
 
 # Command Line Parameters
+
+A sample command line looks like the following:
+
+preImport.py --configDir ./configDir --type CableType --groupId IT --deploymentName LOCAL
 
 ## required parameters
 
@@ -42,11 +51,77 @@ The "configDir", "type", "groupId", and "deploymentName" command line parameters
 
 The script configuration files live in the directory specified in the "configDir" command line parameter.
 
-* preimport.conf - Contains options for each supported domain/type. It includes a [DEFAULT] section whose options apply to all types.  There is also a section for each type e.g., [CableDesign] that has options specific to that type.  The file contains a section for each supported value of the "type" command line parameter.  Values specified in the section for a specific type override the default values.  It is anticipated that this file will not change often.
+## preimport.conf
+
+Contains options for each supported domain/type. It includes a [DEFAULT] section whose options apply to all types.  There is also a section for each type e.g., [CableDesign] that has options specific to that type.  The file contains a section for each supported value of the "type" command line parameter.  Values specified in the section for a specific type override the default values.  It is anticipated that this file will not change often.  
+
+Here is a sample "preimport.conf" file:
+```
+[DEFAULT]
+inputDir = ./inputDir
+outputDir = ./outputDir
+projectId = #APS-U Production
+ownerUserId = #cdb
+ownerGroupId = #APSU_CABLE_CONFIG
+
+[Source]
+sheetNumber = 3
+
+[CableType]
+sheetNumber = 3
+
+[CableDesign]
+sheetNumber = 1
+mdRoot = APS-U Facility Design - May 2022
+```
  
-* group.conf - Running the script with "groupId = IT" means we look for the file "IT.conf" in the configDir.  That file specifies the inputExcelFile, which is the workbook file to open.  The group options file also includes a section for each import type, that specifies things like the start/end data rows of the corresponding sheet for that type.  The group config files like IT.conf can be renamed if you don't like the naming convention, it is just a symbolic name for the corresponding excel file and settings for reading that file.  The only requirement is that there is a file for each "groupId" command line parameter value.  When a new workbook file is generated, you create a new group.conf file for it.  Or if an existing xlsx file is updated, you need to update the corresponding start/end data rows in the existing group.conf file.  The thinking is that the preimport.conf file should be fairly static, where as the group.conf files will change as the data changes.
+## group configuration files
+
+Running the script with "groupId = IT" means we look for the file "IT.conf" in the configDir.  That file specifies the inputExcelFile, which is the workbook file to open.  The group options file also includes a section for each import type, that specifies things like the start/end data rows of the corresponding sheet for that type.  The group config files like IT.conf can be renamed if you don't like the naming convention, it is just a symbolic name for the corresponding excel file and settings for reading that file.  The only requirement is that there is a file for each "groupId" command line parameter value.  
+
+When a new workbook file is generated, you create a new group.conf file for it.  Or if an existing xlsx file is updated, you need to update the corresponding start/end data rows in the existing group.conf file.  The thinking is that the preimport.conf file should be fairly static, where as the group.conf files will change as the data changes.
+
+Here is a sample file group config file, "IT.conf":
+```
+[DEFAULT]
+inputExcelFile = MBA Kabel Information_Tech.xlsx
+techSystemId = #IT
+validateOnly = False
+ignoreExisting = False
+
+[Source]
+headerRow = 80
+firstDataRow = 81
+lastDataRow = 101
+
+[CableType]
+headerRow = 80
+firstDataRow = 81
+lastDataRow = 101
+excelCableTypeRangeName = Information_Tech
+
+[CableDesign]
+headerRow = 19
+firstDataRow = 20
+lastDataRow = 70
+```
  
-* cdb-deployment-info.conf - Maps a symbolic name for each deployment to url/user/password settings for that deployment.  So if we specify "--deploymentName KABELBOX" on the command line, the script looks for a section [KABELBOX] in the deployment config file and uses the specified url/user/password.  There is a [DEFAULT] section that applies to all deployments.  If you want to explicitly specify a cdb url/user/password (or override what's in the deployment config file), you can specify cdbUrl, cdbUser, and cdbPassword on the command line.
+## cdb-deployment-info.conf
+
+Maps a symbolic name for each deployment to url/user/password settings for that deployment.  So if we specify "--deploymentName KABELBOX" on the command line, the script looks for a section [KABELBOX] in the deployment config file and uses the specified url/user/password.  There is a [DEFAULT] section that applies to all deployments.  If you want to explicitly specify a cdb url/user/password (or override what's in the deployment config file), you can specify cdbUrl, cdbUser, and cdbPassword on the command line.
+
+Here is a sample deployment info file, "cdb-deployment-info.conf":
+```
+[DEFAULT]
+cdbUser = cdb
+cdbPassword = cdb
+
+[KABELBOX]
+cdbUrl = http://kabelbox.aps.anl.gov:8080/cdb
+
+[LOCAL]
+cdbUrl = http://localhost:8080/cdb
+```
 
 # Script Outputs
 
