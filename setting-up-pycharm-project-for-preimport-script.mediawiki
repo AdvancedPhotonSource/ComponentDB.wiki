@@ -41,6 +41,5 @@
 ** click the run button (green right-pointing arrow in toolbar)
 * script output should be displayed in "Run" console at bottom of pycharm window
 
-<br/>
 ===updating project from git===
 To update the project when I make changes, you'll simply click the down-left pointing blue arrow in the pycharm toolbar. The first time you do that, you'll see a dialog.  Click the first radio button (Merge the incoming....), and click "Don't show again".  Click "OK".  You'll see a message displayed in the lower right part of the pycharm window that file(s) were updated.  You can click the "Version Control" tab on the bottom of the pycharm window (or click "View Commits" in the update message) to see the details of what was updated.  In the future, clicking the blue arrow will not open the dialog, it will just update the files and display the update message in the lower right.
