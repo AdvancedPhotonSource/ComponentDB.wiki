@@ -94,3 +94,21 @@
         return null;
     }
 </pre>
+
+= Enabling update/compare support for a CDB domain =
+
+* override supportsModeUpdate() in import helper subclass e.g.,
+<pre>
+    @Override
+    public boolean supportsModeUpdate() {
+        return true;
+    }
+</pre>
+
+* override newInvalidUpdateInstance() in import helper subclass.  It looks weird, but since the entities for the model behind the import wizard validation table are domain objects, we need to have an item even for an invalid request, so that we can display the various fields of the item.  This method returns an object for use in that way, e.g.,
+<pre>
+    @Override
+    protected ItemDomainCableCatalog newInvalidUpdateInstance() {
+        return getEntityController().createEntityInstance();
+    }
+</pre>
