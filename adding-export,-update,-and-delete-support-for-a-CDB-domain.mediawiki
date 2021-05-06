@@ -78,3 +78,19 @@
                 128));
 <snip>
 </pre>
+
+* add domain support for the export feature as needed.  For example, to get the value for the "Manufacturer" column in the cable catalog export, a method is needed to find the Source item marked as manufacturer for the item and return its name, e.g.,:
+<pre>
+    @JsonIgnore
+    public Source getExportManufacturer() {
+        List<ItemSource> itemSourceList = getItemSourceList();
+        if (itemSourceList != null) {
+            for (ItemSource source : itemSourceList) {
+                if (source.getIsManufacturer()) {
+                    return source.getSource();
+                }
+            }
+        }
+        return null;
+    }
+</pre>
