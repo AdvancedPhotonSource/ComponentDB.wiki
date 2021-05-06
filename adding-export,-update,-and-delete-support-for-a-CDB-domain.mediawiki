@@ -60,3 +60,21 @@
 
 </ui:composition>
 </pre>
+
+* modify import helper subclass for domain/format to support export.  Mostly this involves adding export getter methods to the ColumnSpec constructor invocations in getColumnSpecs(), e.g., "getName" in the following snippet:
+<pre>
+    @Override
+    protected List<ColumnSpec> getColumnSpecs() {
+        
+        List<ColumnSpec> specs = new ArrayList<>();
+        
+        specs.add(new StringColumnSpec(
+                "Name", 
+                "name", 
+                "setName", 
+                "Cable type name, uniquely identifies cable type.", 
+                "getName",
+                ColumnModeOptions.rCREATErUPDATE(),
+                128));
+<snip>
+</pre>
