@@ -1,1 +1,27 @@
 = Adding Export Support for a CDB Domain =
+
+* override getEntityDisplayExportButton() to return true, e.g.,
+<pre>
+    @Override
+    public boolean getEntityDisplayExportButton() {
+        return true;
+    }
+    
+</pre>
+
+* override initializeDomainExportInfo() in domain controller class, e.g.,
+<pre>
+    @Override
+    protected DomainImportExportInfo initializeDomainExportInfo() {
+        
+        List<ImportExportFormatInfo> formatInfo = new ArrayList<>();
+        
+        formatInfo.add(
+                new ImportExportFormatInfo("Basic Cable Catalog Create/Update Format", 
+                        ImportHelperCableCatalog.class));
+        
+        String completionUrl = "/views/itemDomainCableCatalog/list?faces-redirect=true";
+        
+        return new DomainImportExportInfo(formatInfo, completionUrl);
+    }
+</pre>
