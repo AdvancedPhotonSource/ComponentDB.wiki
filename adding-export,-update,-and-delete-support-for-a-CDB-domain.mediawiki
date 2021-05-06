@@ -112,3 +112,14 @@
         return getEntityController().createEntityInstance();
     }
 </pre>
+
+* modify getColumnSpecs() in import helper subclass to add existing item id column (probably as first column) e.g.,
+<pre>
+    @Override
+    protected List<ColumnSpec> getColumnSpecs() {
+        
+        List<ColumnSpec> specs = new ArrayList<>();
+        
+        specs.add(existingItemIdColumnSpec());
+<snip>
+</pre>
