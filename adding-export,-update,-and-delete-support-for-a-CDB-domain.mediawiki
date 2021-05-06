@@ -113,7 +113,7 @@
     }
 </pre>
 
-* modify getColumnSpecs() in import helper subclass to add existing item id column (probably as first column) e.g.,
+* modify getColumnSpecs() in import helper subclass to add existing item id column (probably as first column). This will include a new column for the item's cdb id in the export spreadsheet, and expect it in the import/update spreadsheet, e.g.,
 <pre>
     @Override
     protected List<ColumnSpec> getColumnSpecs() {
@@ -123,3 +123,7 @@
         specs.add(existingItemIdColumnSpec());
 <snip>
 </pre>
+
+* modify the domain object setter methods as needed to handle updating the item properties from the spreadsheet.  The initial implementation of those methods is geared towards creating new items, and may not be appropriate for updating existing items.
+
+* modify existing import spreadsheets to include new "Existing Item ID" column
