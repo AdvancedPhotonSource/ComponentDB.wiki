@@ -124,14 +124,61 @@
 <snip>
 </pre>
 
-* modify the domain object setter methods as needed to handle updating the item properties from the spreadsheet.  The initial implementation of those methods is geared towards creating new items, and may not be appropriate for updating existing items.
-
 * modify existing import spreadsheets to include new "Existing Item ID" column
 
 * add override of updateEntityInstance() to customize the entity update process, if desired, e.g.,
 <pre>
     @Override
-    protected ValidInfo updateEntityInstance(CatalogEntityType entity, Map<String, Object> rowMap) {        
-        return createUpdateEntityCommon(entity, rowMap);
+    protected ValidInfo updateEntityInstance(CatalogEntityType entity, Map<String, Object> rowMap) {
+        
+        boolean isValid = true;
+        String validString = "";
+        
+        // update or delete ItemSource if manufacturer is updated
+        Source itemSource = (Source) rowMap.get(KEY_MFR);
+        String itemPartNum = (String) rowMap.get(KEY_PART_NUM);
+        
+        if (itemSource != null) {
+            entity.updateManufacturerInfo(itemSource, itemPartNum);
+        } else {
+            entity.removeManufactuterInfo();
+        }
+        
+        return new ValidInfo(isValid, validString);
+    }
+</pre>
+
+* modify the domain object setter methods as needed to handle updating the item properties from the spreadsheet.  The initial implementation of those methods is geared towards creating new items, and may not be appropriate for updating existing items.  E.g., 
+<pre>
+    public void removeManufactuterInfo() {
+        List<ItemSource> itemSourceList = getItemSourceList();
+        if (itemSourceList != null) {
+            for (ItemSource itemSource : itemSourceList) {
+                if (itemSource.getIsManufacturer()) {
+                    getImportDeletedItemSources().add(itemSource);
+                }
+            }
+        }
+    }
+</pre>
+
+* add support in controller, utility, and facade as needed to implement domain operations e.g., in the facade:
+<pre>
+    /**
+     * Updates catalog item.  Overridden here because, if we edit a catalog item
+     * to remove ItemSource objects for manufacturer change, they are not removed from the database
+     * by updating the database for that cable type.  Thus they are removed explicitly
+     * here.
+     */
+    public ItemDomainCableCatalog edit(ItemDomainCableCatalog entity) {
+        
+        ItemDomainCableCatalog result = super.edit(entity);
+        
+        for (ItemSource itemSource : entity.getImportDeletedItemSources()) {
+            ItemSourceFacade.getInstance().remove(itemSource);
+        }
+        entity.clearImportDeletedItemSources();
+        
+        return result;
     }
 </pre>
