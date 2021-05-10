@@ -30,6 +30,61 @@ public class ImportHelperCableCatalogConnectors extends ImportHelperBase<ItemCon
 
 * override getColumnSpecs() with a column spec for each column of the import spreadsheet format e.g.,
 <pre>
+    @Override
+    protected List<ColumnSpec> getColumnSpecs() {
+        
+        List<ColumnSpec> specs = new ArrayList<>();
+        
+        specs.add(new IdOrNameRefColumnSpec(
+                "Cable Catalog Item", 
+                KEY_PARENT_ITEM, 
+                "", 
+                "ID or name of parent cable catalog item. Name must be unique and prefixed with '#'.", 
+                null,
+                ColumnModeOptions.rCREATE(), 
+                ItemDomainCableCatalogController.getInstance(), 
+                Item.class, 
+                null));   
+        
+        specs.add(new StringColumnSpec(
+                "Connector Name", 
+                "connectorName", 
+                "setConnectorName", 
+                "Name for cable connector.", 
+                null,
+                ColumnModeOptions.rCREATE(), 
+                128));
+        
+        specs.add(new StringColumnSpec(
+                "Description", 
+                "connectorDescription", 
+                "setConnectorDescription", 
+                "Connector description.", 
+                null,
+                ColumnModeOptions.rCREATE(), 
+                128));
+        
+        specs.add(new IdOrNameRefColumnSpec(
+                "Connector Type", 
+                "connectorType", 
+                "setConnectorType", 
+                "ID or name of connector type. Name must be unique and prefixed with '#'.", 
+                null,
+                ColumnModeOptions.rCREATE(), 
+                ConnectorTypeController.getInstance(), 
+                Item.class, 
+                null));   
+        
+        specs.add(new BooleanColumnSpec(
+                "Is Male", 
+                "connectorGender", 
+                "setConnectorGender", 
+                "True/yes/1 if connector gender is male.", 
+                null,
+                ColumnModeOptions.oCREATE()));
+        
+        return specs;
+    }
 </pre>
 
 = add entry for new helper subclass to domain import info in controller =
