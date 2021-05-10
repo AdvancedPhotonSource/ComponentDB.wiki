@@ -48,7 +48,7 @@ public class ImportHelperCableCatalogConnectors extends ImportHelperBase<ItemCon
         
         specs.add(new StringColumnSpec(
                 "Connector Name", 
-                "importConnectorName", 
+                KEY_NAME, 
                 "setImportConnectorName", 
                 "Name for cable connector.", 
                 null,
@@ -57,27 +57,27 @@ public class ImportHelperCableCatalogConnectors extends ImportHelperBase<ItemCon
         
         specs.add(new StringColumnSpec(
                 "Description", 
-                "importConnectorDescription", 
+                KEY_DESCRIPTION, 
                 "setImportConnectorDescription", 
                 "Connector description.", 
                 null,
-                ColumnModeOptions.rCREATE(), 
+                ColumnModeOptions.oCREATE(), 
                 128));
         
         specs.add(new IdOrNameRefColumnSpec(
                 "Connector Type", 
-                "importConnectorType", 
+                KEY_TYPE, 
                 "setImportConnectorType", 
                 "ID or name of connector type. Name must be unique and prefixed with '#'.", 
                 null,
-                ColumnModeOptions.rCREATE(), 
+                ColumnModeOptions.oCREATE(), 
                 ConnectorTypeController.getInstance(), 
                 Item.class, 
                 null));   
         
         specs.add(new BooleanColumnSpec(
                 "Is Male", 
-                "importConnectorGender", 
+                KEY_GENDER, 
                 "setImportConnectorGender", 
                 "True/yes/1 if connector gender is male.", 
                 null,
@@ -85,6 +85,10 @@ public class ImportHelperCableCatalogConnectors extends ImportHelperBase<ItemCon
         
         return specs;
     }
+</pre>
+
+* add override of createEntityInstance() to helper subclass to perform custom actions while creating entities from the spreadsheet e.g.,
+<pre>
 </pre>
 
 = add support as needed to model/controller classes =
