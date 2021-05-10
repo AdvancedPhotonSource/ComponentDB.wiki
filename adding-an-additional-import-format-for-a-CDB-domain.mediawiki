@@ -1,0 +1,35 @@
+= define import spreadsheet columns and create test spreadsheet =
+<pre>
+Cable Catalog Item	Connector Name	Description	                Connector Type	Is Male
+91795	                S-F-1	        female safeconn connector	#SAFECONN	FALSE
+</pre>
+
+= create ImportHelperBase subclass to handle =
+
+* subclass extends ImportHelperBase (or a class derived from it) and specifies type parameters for the domain object the import process will create and the controller to use for creating them, e.g.,
+<pre>
+public class ImportHelperCableCatalogConnectors extends ImportHelperBase<ItemConnector, ItemConnectorController> {
+<snip>
+</pre>
+
+* override getEntityController() e.g.,
+<pre>
+    @Override
+    public ItemConnectorController getEntityController() {
+        return ItemConnectorController.getInstance();
+    }
+</pre>
+
+* override getFilenameBase() e.g.,
+<pre>
+    @Override
+    public String getFilenameBase() {
+        return "Cable Catalog Connectors";
+    }
+</pre>
+
+* override getColumnSpecs() with a column spec for each column of the import spreadsheet format e.g.,
+<pre>
+</pre>
+
+= add entry for new helper subclass to domain import info in controller =
