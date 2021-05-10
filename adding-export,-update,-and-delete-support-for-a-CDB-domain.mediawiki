@@ -182,3 +182,25 @@
         return result;
     }
 </pre>
+
+= Enabling delete support for a CDB domain =
+
+* modify the helper subclass's getColumnSpecs() method to add a "delete existing item" column, e.g.,
+<pre>
+    @Override
+    protected List<ColumnSpec> getColumnSpecs() {
+        
+        List<ColumnSpec> specs = new ArrayList<>();
+        
+        specs.add(existingItemIdColumnSpec());
+        specs.add(deleteExistingItemColumnSpec());
+<snip>
+</pre>
+
+* override supportsDeleteMode() to return true in the helper subclass, e.g.,
+<pre>
+    @Override
+    public boolean supportsModeDelete() {
+        return true;
+    }
+</pre>
