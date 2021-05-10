@@ -4,7 +4,7 @@ Cable Catalog Item	Connector Name	Description	                Connector Type	Is 
 91795	                S-F-1	        female safeconn connector	#SAFECONN	FALSE
 </pre>
 
-= create ImportHelperBase subclass to handle =
+= create ImportHelperBase subclass to handle spreadsheet format=
 
 * subclass extends ImportHelperBase (or a class derived from it) and specifies type parameters for the domain object the import process will create and the controller to use for creating them, e.g.,
 <pre>
@@ -37,8 +37,8 @@ public class ImportHelperCableCatalogConnectors extends ImportHelperBase<ItemCon
         
         specs.add(new IdOrNameRefColumnSpec(
                 "Cable Catalog Item", 
-                KEY_PARENT_ITEM, 
-                "", 
+                "item", 
+                "setItem", 
                 "ID or name of parent cable catalog item. Name must be unique and prefixed with '#'.", 
                 null,
                 ColumnModeOptions.rCREATE(), 
@@ -48,8 +48,8 @@ public class ImportHelperCableCatalogConnectors extends ImportHelperBase<ItemCon
         
         specs.add(new StringColumnSpec(
                 "Connector Name", 
-                "connectorName", 
-                "setConnectorName", 
+                "importConnectorName", 
+                "setImportConnectorName", 
                 "Name for cable connector.", 
                 null,
                 ColumnModeOptions.rCREATE(), 
@@ -57,8 +57,8 @@ public class ImportHelperCableCatalogConnectors extends ImportHelperBase<ItemCon
         
         specs.add(new StringColumnSpec(
                 "Description", 
-                "connectorDescription", 
-                "setConnectorDescription", 
+                "importConnectorDescription", 
+                "setImportConnectorDescription", 
                 "Connector description.", 
                 null,
                 ColumnModeOptions.rCREATE(), 
@@ -66,8 +66,8 @@ public class ImportHelperCableCatalogConnectors extends ImportHelperBase<ItemCon
         
         specs.add(new IdOrNameRefColumnSpec(
                 "Connector Type", 
-                "connectorType", 
-                "setConnectorType", 
+                "importConnectorType", 
+                "setImportConnectorType", 
                 "ID or name of connector type. Name must be unique and prefixed with '#'.", 
                 null,
                 ColumnModeOptions.rCREATE(), 
@@ -77,14 +77,20 @@ public class ImportHelperCableCatalogConnectors extends ImportHelperBase<ItemCon
         
         specs.add(new BooleanColumnSpec(
                 "Is Male", 
-                "connectorGender", 
-                "setConnectorGender", 
+                "importConnectorGender", 
+                "setImportConnectorGender", 
                 "True/yes/1 if connector gender is male.", 
                 null,
                 ColumnModeOptions.oCREATE()));
         
         return specs;
     }
+</pre>
+
+= add support as needed to model/controller classes =
+
+* add methods if needed to handle column specs, e.g., for the "Connector Name" column above, need methods ItemConnector.set/getImportConnectorName().  In this case, they just access a transient instance variable for display in the import validation table.  The work to actually retrieve the specified ConnectorType and create the corresponding Connector is triggered by createEntityInstance() as described above. e.g.,
+<pre>
 </pre>
 
 = add entry for new helper subclass to domain import info in controller =
