@@ -89,12 +89,48 @@ public class ImportHelperCableCatalogConnectors extends ImportHelperBase<ItemCon
 
 * add override of createEntityInstance() to helper subclass to perform custom actions while creating entities from the spreadsheet e.g.,
 <pre>
+    @Override
+    protected CreateInfo createEntityInstance(Map<String, Object> rowMap) {
+        
+        boolean isValid = true;
+        String validString = "";
+        
+        ItemConnector itemConnector = new ItemConnector();
+        
+        // create Connector
+        String connectorName = (String) rowMap.get(KEY_NAME);
+        String connectorDesc = (String) rowMap.get(KEY_DESCRIPTION);
+        Boolean connectorIsMale = (Boolean) rowMap.get(KEY_GENDER);
+        ConnectorType connectorType = (ConnectorType) rowMap.get(KEY_TYPE);
+
+        itemConnector.setImportConnectorDetails(connectorName, connectorDesc, connectorIsMale, connectorType);
+            
+        return new CreateInfo(itemConnector, isValid, validString);
+    }
 </pre>
 
 = add support as needed to model/controller classes =
 
 * add methods if needed to handle column specs, e.g., for the "Connector Name" column above, need methods ItemConnector.set/getImportConnectorName().  In this case, they just access a transient instance variable for display in the import validation table.  The work to actually retrieve the specified ConnectorType and create the corresponding Connector is triggered by createEntityInstance() as described above. e.g.,
 <pre>
+</pre>
+
+* add methods as needed to support createEntityInstance() in creating and initializing the new entity instance, e.g.,
+<pre>
+    public void setImportConnectorDetails(
+            String connectorName,
+            String connectorDesc,
+            Boolean isMale,
+            ConnectorType connectorType) {
+        
+        Connector connector = new Connector();
+        connector.setName(connectorName);
+        connector.setDescription(connectorDesc);
+        connector.setIsMale(isMale);
+        connector.setConnectorType(connectorType);
+        
+        this.setConnector(connector);        
+    }
 </pre>
 
 = add entry for new helper subclass to domain import info in controller =
