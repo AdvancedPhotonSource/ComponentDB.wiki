@@ -1,6 +1,6 @@
 = Adding Export Support for a CDB Domain =
 
-* override getEntityDisplayExportButton() to return true, e.g.,
+* override getEntityDisplayExportButton() in domain controller class to return true, e.g.,
 <pre>
     @Override
     public boolean getEntityDisplayExportButton() {
