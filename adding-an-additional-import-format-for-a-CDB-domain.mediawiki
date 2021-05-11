@@ -134,3 +134,22 @@ public class ImportHelperCableCatalogConnectors extends ImportHelperBase<ItemCon
 </pre>
 
 = add entry for new helper subclass to domain import info in controller =
+
+* modify initializeDomainImportInfo() in the controller to add an entry for the new helper e.g.,
+<pre>
+    @Override
+    protected DomainImportExportInfo initializeDomainImportInfo() {
+        
+        List<ImportExportFormatInfo> formatInfo = new ArrayList<>();
+        
+        formatInfo.add(new ImportExportFormatInfo(
+                "Basic Cable Catalog Format", ImportHelperCableCatalog.class));
+        
+        formatInfo.add(new ImportExportFormatInfo(
+                "Cable Catalog Connector Creation Format", ImportHelperCableCatalogConnectors.class));
+        
+        String completionUrl = "/views/itemDomainCableCatalog/list?faces-redirect=true";
+        
+        return new DomainImportExportInfo(formatInfo, completionUrl);
+    }
+</pre>
