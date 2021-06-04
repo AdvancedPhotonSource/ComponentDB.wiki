@@ -95,6 +95,30 @@
     }
 </pre>
 
+= Adding Transfer Support for a CDB Domain =
+
+* override supportsModeTransfer() in import helper class to return true, e.g.,
+<pre>
+    public boolean supportsModeTransfer() {
+        return true;
+    }
+</pre>
+
+* add "exportTransferGetterMethod" parameter to column spec constructor invocations in helper class's getColumnSpecs() method (or the shared column specs that it utilizes).  This is NOT necessary if you want the output spreadsheet for transfer mode to contain the same value as for regular export mode (e.g., an item's description would be the same in both cases).  But it IS necessary when you want a different value, or no value, in the output spreadsheet for transfer mode.  For example, the machine hierarchy format regular export output includes the id of the assigned catalog/inventory item, but in the transfer mode output, we want a multi-attribute json map string, so the regular exportGetterMethod parameter is "getAssignedItem", but the exportTransferGetterMethod is "getCatalogItemAttributeMap".  In the case where the regular export output contains a value but we don't want a value in the transfer mode output (e.g., for existing item id), we use a special exportTransferGetterMethod of "ColumnSpec.BLANK_COLUMN_EXPORT_METHOD", e.g, this example shows the id column with "getId" as the exportGetterMethod for regular export mode, and BLANK_COLUMN_EXPORT_METHOD for transfer mode:
+<pre>
+    public IntegerColumnSpec existingItemIdColumnSpec() {
+        return new IntegerColumnSpec(
+                "Existing Item ID", 
+                KEY_EXISTING_ITEM_ID, 
+                "setImportExistingItemId", 
+                "CDB ID of existing item to update.", 
+                "getId",
+                ColumnSpec.BLANK_COLUMN_EXPORT_METHOD,
+                ColumnModeOptions.rUPDATErDELETErCOMPARE());
+    }
+</pre>
+
+
 = Enabling update/compare support for a CDB domain =
 
 * override supportsModeUpdate() in import helper subclass e.g.,
