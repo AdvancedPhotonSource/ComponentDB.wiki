@@ -110,6 +110,7 @@ excelCableTypeRangeName = Information_Tech
 headerRow = 19
 firstDataRow = 20
 lastDataRow = 70
+ignorePortColumns = True
 ```
 
 * inputExcelFile - Excel workbook file containing the group's cable types and cables
@@ -120,6 +121,7 @@ lastDataRow = 70
 * firstDataRow - for each data type, specifies the first data row number in the input Excel file
 * lastDataRow - for each data type, specifies the last data row number in the input Excel file
 * excelCableTypeRangeName - for type=CableType, specifies the Excel named range to use for validating ownership of cable types for a particular technical system
+* ignorePortColumns - for type=CableDesign, specifies that values in the "from port" and "to port" columns of the kabel workbook's Cables tab should be ignored.  This option is provided for use on a test system where the device ports may not yet be defined in CDB, but the port names are specified in the kabel workbook.  Not for use in production.
 
 
 ## cdb-deployment-info.conf
