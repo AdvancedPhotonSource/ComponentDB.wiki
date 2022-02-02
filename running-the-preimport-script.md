@@ -23,7 +23,7 @@ https://anl.app.box.com/folder/93474654693?s=ss5xelagosenuzs5ttaaai752a1u2tdd
 
 # Running Script
 
-To run the script, create a pycharm project or set up a conda environment with the requisite dependencies.
+To run the script, [create a pycharm project](https://github.com/AdvancedPhotonSource/ComponentDB/wiki/setting-up-pycharm-project-for-preimport-script) or set up a conda environment with the requisite dependencies.
 
 # Command Line Parameters
 
