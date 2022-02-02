@@ -5,13 +5,13 @@ The preimport script reads a Kabel workbook, an Excel file containing the cable 
 # Workflow
 
 The script is run for a single domain and subsystem at a time, so the workflow for processing a particular subsystem looks like this:
-* run preimport script for Sources (only necessary if cable types include values in manufacturer column)
+* run preimport script for Sources (only necessary if cable types on CableSpecs tab include values in manufacturer column)
 * manually import group.Source.xlsx file to CDB Sources from portal
-* run preimport script for Cable Types
+* run preimport script for Cable Types on CableSpecs tab
 * manually import group.CableType.xlsx to CDB
-* run preimport script for Cable Designs
+* run preimport script for Cable Designs on Cables tab
 * manually import group.CableDesign.xlsx to CDB
-* run preimport script for Cable Inventory
+* run preimport script for Cable Inventory for cables listed on Cables tab (still under development)
 * manually import group.CableInventory.xlsx to CDB
 
 # File locations
@@ -20,8 +20,6 @@ The preimport script is called preImport.py, and lives in the following director
 
 The latest input workbook files are maintained in Box at the following location:
 https://anl.app.box.com/folder/93474654693?s=ss5xelagosenuzs5ttaaai752a1u2tdd
-
-For convenience, the config files and latest input files are checked into github within the directory linked above for the script itself.
 
 # Running Script
 
