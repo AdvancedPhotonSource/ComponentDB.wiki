@@ -1,0 +1,1 @@
+[[recursive query in stored function for filtering cable designs]]
