@@ -117,7 +117,7 @@ Here is an example override of processAdvancedFilter() from ItemDomainCableDesgi
     }
 </pre>
 
-The method parameters include filter name and a map of parameter name/value pairs.  In the example above, we simply use a switch statement based on the name of the filter to invoke a facade method that executes an SQL statement with the specified parameters.
+The method parameters include filter name and a map of parameter name/value pairs.  In the example above, we simply use a switch statement based on the name of the filter to invoke a facade method that executes an SQL statement with the specified parameters.  The facade methods and underlying SQL filter implementation are described in more detail below.
 
 ==filter query implementation tips==
 
@@ -224,3 +224,31 @@ The stored function above is exposed using named queries on the ItemDomainCableD
 These named queries invoke the stored function shown above using a JPA function called "FUNCTION()" which accepts the stored function name and parameters as its parameters.
 
 ====facade query methods====
+
+As described above, the facade override of processAdvancedFilter() maps a filter name and parameter values to a facade method that executes the filter query and returns the filtered list of items.  The ItemDomainCableDesignFacade defines two such methods which invoke named queries on the ItemDomainCableDesign class.  The methods look like this:
+<pre>
+    public List<ItemDomainCableDesign> processAdvancedFilterAncestorAny(String ancestorName) {
+        try {
+            return (List<ItemDomainCableDesign>) em.createNamedQuery("ItemDomainCableDesign.filterAncestorAny")
+                    .setParameter("domainName", getDomainName())
+                    .setParameter("nameFilterValue", ancestorName)
+                    .getResultList();
+        } catch (NoResultException ex) {
+        }
+        return null;
+    }
+    
+    public List<ItemDomainCableDesign> processAdvancedFilterAncestorByEnd(
+            String end1AncestorName, String end2AncestorName) {
+        
+        try {
+            return (List<ItemDomainCableDesign>) em.createNamedQuery("ItemDomainCableDesign.filterAncestorByEnd")
+                    .setParameter("domainName", getDomainName())
+                    .setParameter("end1Value", end1AncestorName)
+                    .setParameter("end2Value", end2AncestorName)
+                    .getResultList();
+        } catch (NoResultException ex) {
+        }
+        return null;
+    }
+</pre>
