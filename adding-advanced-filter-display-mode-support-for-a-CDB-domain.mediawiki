@@ -9,3 +9,33 @@ https://drive.google.com/file/d/1YHjtIX64hn7_Z81aTdWtgmQzYvph9xz2/view?usp=shari
 
 Clicking the dialog's "Done" button processes the filter displays the results in the normal list view.  The list view's "Display Mode" button label is updated with the filter name and parameter values when using "Advanced Filter" mode, as shown in the screenshot below:
 https://drive.google.com/file/d/1YpzFrECYwGFPKAH-YK3JQx-1obmyVqAG/view?usp=sharing
+
+==framework support==
+
+Framework support is provided by the display mode dialog views, and java classes AdvancedFilter, AdvancedFilterParameter, ItemController, and ItemFacadeBase.
+
+====AdvancedFilter.java====
+* contains the information for a domain-specific filter including name, description, and list of AdvancedFilterParameter objects
+* includes reference to ItemController so that it can be notified when a parameter value changes
+
+====AdvancedFilterParameter.java====
+* contains the information about a filter parameter including name, description, and value
+* includes reference to its parent filter object so that it can be notified when a parameter value changes
+
+====ItemFacadeBase.java====
+* initializeAdvancedFilterInfo(controller) - returns list of AdvancedFilter objects for domain, initialized with reference to ItemController object
+* processAdvancedFilter(name, parameterValueMap) - processes the specified filter and returns list of ItemDomainEntity (e.g., the contents of the list view)
+
+====ItemController.java====
+* getAdvancedFilters() - returns list of filters obtained by ItemFacadeBase.initializeAdvancedFilterInfo, saved in variable advancedFilters
+* getAdvancedFilterName() - serves as model for filter name selected in display mode dialog's advanced filter menu
+* getSelectedFilter() - returns the AdvancedFilter object corresponding to the name selected in the dialog's advanced filter menu
+* advancedFilterChanged() - callback method for notification from an AdvancedFilter object that a parameter value changed
+* createAdvancedFilterDataModel() - called by getScopedListDataModel(), creates ListDataModel by applying the filter with details captured in the display mode dialog; creates map of parameter name/value and calls createAdvancedFilterDataModel_()
+* createAdvancedFilterDataModel_() - allows controller subclasses to customize the generation of the ListDataModel for the specified filter, default delegates to facade framework ItemFacadeBase.processAdvancedFilter()
+
+====itemListDataTableDsiplayModeOptions.xhtml====
+* includes panel with menu for selecting filter name from domain's list of AdvancedFilter objects
+* includes panel for capturing filter parameter values via input fields, using forEach loop over selected AdvancedFilter object's list of parameters
+* controller.advancedFilterName is model for filter name menu
+* value variable of AdvancedFilterParameter object for the selected AdvancedFilter is the value model for the corresponding inputText component
