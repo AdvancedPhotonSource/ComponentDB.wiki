@@ -1,0 +1,8 @@
+We recently added a new "advanced filter" display mode feature that allows the user to filter the CDB list view for a domain by dimensions that are not direct attributes of that domain (e.g., the regular list view columns).  For example, in the cable design domain, there is a requirement to filter the cable list by the names of the parents of the endpoint machine devices.
+
+Advanced filter display mode allows a domain to specify one or more filters.  Each filter includes one or more parameters.  When the domain specifies filter information, a new "advanced filter" menu item is included in the "display mode" dialog menu.  Selecting "advanced filter" from the menu displays a list of filters available for the domain.  Selecting a specific filter displays a panel with input text fields for the filter parameters.
+
+The cable design domain includes two filters, "Endpoint Ancestor Name" and "End1/2 Endpoint Ancestor Name".  The first matches includes a single parameter "Ancestor Name Contains" whose value is matched against the names of parent machine design items of all endpoint machine design devices connected to either end of the cable.  The second filter includes two parameters "End1 Ancestor Name Contains" and "End2 Ancestor Name Contains".  It matches the parents of the devices connected to the specified cable end.
+
+Here is an example of the display mode dialog for the cable design domain's "End1/2 Endpont Ancestor Name" filter:
+![](https://anl.box.com/s/dt4a3lxeggkzykaxhbutogotg4rd4cdy)
