@@ -125,7 +125,7 @@ It is useful to think of each domain-specific filter as an SQL statement that re
 
 ====MySQL stored function====
 
-I wanted to implement the machine design ancestor name filter in a way that could be used in other contexts by arbitrary SQL in addition to executing the query for the advanced filter mechanism.  I created a stored SQL function cable_design_ancestor_filter() that executes the recursive SQL query over the machine design hierarchy as implemented in the item_element database table.  This function is used by the named query and facade methods described below, but can also be used in arbitrary SQL e.g., "select * from item where domain_id = 9 and cable_design_ancestor_filter(id, 'DLMA', '');".  The full stored function looks like this:
+I wanted to implement the machine design ancestor name filter in a way that could be used in other contexts by arbitrary SQL in addition to executing the query for the advanced filter mechanism.  I created a stored SQL function cable_design_ancestor_filter() that executes the recursive SQL query over the machine design hierarchy as implemented in the item_element database table.  This function is used by the named query and facade methods described below, but can also be used in arbitrary SQL e.g., "select * from item where domain_id = 9 and cable_design_ancestor_filter(id, 'DLMA', '1');".  The full stored function is described in [[recursive query in stored function for filtering cable designs | more detail here]], and looks like this:
 <pre>
 DROP FUNCTION IF EXISTS cable_design_ancestor_filter// 
 CREATE FUNCTION cable_design_ancestor_filter 
@@ -208,4 +208,3 @@ BEGIN
 	RETURN row_count > 0; 
 END//
 </pre>
-And is described in [[recursive query in stored function for filtering cable designs | more detail here]]
