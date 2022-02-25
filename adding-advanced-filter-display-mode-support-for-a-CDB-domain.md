@@ -5,4 +5,4 @@ Advanced filter display mode allows a domain to specify one or more filters.  Ea
 The cable design domain includes two filters, "Endpoint Ancestor Name" and "End1/2 Endpoint Ancestor Name".  The first matches includes a single parameter "Ancestor Name Contains" whose value is matched against the names of parent machine design items of all endpoint machine design devices connected to either end of the cable.  The second filter includes two parameters "End1 Ancestor Name Contains" and "End2 Ancestor Name Contains".  It matches the parents of the devices connected to the specified cable end.
 
 Here is an example of the display mode dialog for the cable design domain's "End1/2 Endpont Ancestor Name" filter:
-![cable design end1/2 ancestor name filter](https://drive.google.com/file/d/1YHjtIX64hn7_Z81aTdWtgmQzYvph9xz2/view?usp=sharing)
+![cable design end1/2 ancestor name filter](https://drive.google.com/file/d/1YHjtIX64hn7_Z81aTdWtgmQzYvph9xz2)
