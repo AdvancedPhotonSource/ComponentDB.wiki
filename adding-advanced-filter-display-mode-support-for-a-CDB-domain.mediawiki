@@ -45,3 +45,74 @@ Framework support is provided by the display mode dialog views, and java classes
 ==adding advanced filter support to a new domain==
 
 The requirements to enable advanced filter display mode support for a new domain are fairly simple:
+* override ItemFacadeBase.initializeAdvancedFilterInfo() to return list of AdvancedFilter objects for domain
+* override ItemFacadeBase.processAdvancedFilter() (or createAdvancedFilterDataModel_()) to process specified filter and return list of items to display in list view
+
+Each step is described in more detail below.
+
+====override ItemFacadeBase.initializeAdvancedFilterInfo()====
+
+This method simply returns a list of AdvancedFilter objects for the corresponding domain.  Here is an example from ItemDomainCableDesignFacade:
+
+<pre>
+    @Override
+    public List<AdvancedFilter> initializeAdvancedFilterInfo(ItemController controller) {
+        List<AdvancedFilter> filters = new ArrayList<>();
+        
+        AdvancedFilter filter = new AdvancedFilter(
+                FILTER_NAME_ANCESTOR_ANY, 
+                "Machine design parents of cable endpoints",
+                controller);
+        filter.addParameter(
+                FILTER_PARAM_ANCESTOR_NAME, 
+                "Substring to match in machine hierarchy for endpoint devices");
+        filters.add(filter);
+        
+        filter = new AdvancedFilter(
+                FILTER_NAME_ANCESTOR_BY_END, 
+                "Machine design parents of cable endpoints constrained to cable end",
+                controller);
+        filter.addParameter(
+                FILTER_PARAM_ANCESTOR_NAME_END1, 
+                "Substring to match in machine hierarchy for endpoint devices on end 1");
+        filter.addParameter(
+                FILTER_PARAM_ANCESTOR_NAME_END2, 
+                "Substring to match in machine hierarchy for endpoint devices on end 2");
+        filters.add(filter);
+        
+        return filters;
+    }
+</pre>
+
+The list includes two filters, each of which specifies the parameters it supports.  Filter and parameter names are defined as class constants so that they can be shared with processAdvancedFilter(), which applies the specified filter.
+
+====override ItemFacadeBase.processAdvancedFilter()====
+
+The primary mechanism for applying the filter specified in the display mode dialog is via an override of ItemFacadeBase.processAdvancedFilter() in the domain's facade class.  This approach assumes that an SQL query will be used to retrieve the filtered list of items.  A secondary approach is to override ItemController.createAdvancedFilterDataModel_(), when some approach other than SQL will be used to retrieve the filtered list of items to display in the domain's list view.
+
+Here is an example override of processAdvancedFilter() from ItemDomainCableDesginFacade:
+<pre>
+    public List<ItemDomainCableDesign> processAdvancedFilter(String name, Map<String, String> parameterValueMap) {
+        
+        if (name == null || name.isEmpty()) {
+            return null;
+        }
+        
+        List<ItemDomainCableDesign> result = null;
+        switch (name) {
+            
+            case FILTER_NAME_ANCESTOR_ANY:
+                result = processAdvancedFilterAncestorAny(parameterValueMap.get(FILTER_PARAM_ANCESTOR_NAME));
+                break;
+                
+            case FILTER_NAME_ANCESTOR_BY_END:
+                result = processAdvancedFilterAncestorByEnd(
+                        parameterValueMap.get(FILTER_PARAM_ANCESTOR_NAME_END1),
+                        parameterValueMap.get(FILTER_PARAM_ANCESTOR_NAME_END2));
+                break;
+                
+        }
+        
+        return result;
+    }
+</pre>
