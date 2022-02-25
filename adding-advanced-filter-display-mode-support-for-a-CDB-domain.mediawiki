@@ -208,3 +208,19 @@ BEGIN
 	RETURN row_count > 0; 
 END//
 </pre>
+
+====domain class named queries====
+
+The stored function above is exposed using named queries on the ItemDomainCableDesign class.  Here is the named query annotation for the class:
+<pre>
+@NamedQueries({
+    @NamedQuery(name = "ItemDomainCableDesign.filterAncestorAny",
+            query = "SELECT i FROM Item i WHERE i.domain.name = :domainName AND FUNCTION('cable_design_ancestor_filter', i.id, :nameFilterValue, '')"),
+    @NamedQuery(name = "ItemDomainCableDesign.filterAncestorByEnd",
+            query = "SELECT i FROM Item i WHERE i.domain.name = :domainName AND FUNCTION('cable_design_ancestor_filter', i.id, :end1Value, '1') AND FUNCTION('cable_design_ancestor_filter', i.id, :end2Value, '2')")
+})
+</pre>
+
+These named queries invoke the stored function shown above using a JPA function called "FUNCTION()" which accepts the stored function name and parameters as its parameters.
+
+====facade query methods====
