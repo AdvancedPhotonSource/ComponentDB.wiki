@@ -36,7 +36,7 @@
 ** expand "cable_import" top-level item in left sidebar, expand child "cable_import", and select script "preImport.py"
 ** right click on "preImport.py" and select "Create preImport.py" with blue and yellow "+" shaped icon to its left to create a new "run configuration"
 ** in "Name" enter something like "IT CableType - Kabelbox"
-** in "Parameters", enter "--configDir /home/craig/cable-import/run/configDir --type CableType --groupId IT --deploymentName KABELBOX"
+** in "Parameters", enter "--configDir /home/craig/cable-import/run/configDir --groupId IT --deploymentName KABELBOX"
 ** click "OK"
 ** click the run button (green right-pointing arrow in toolbar)
 * script output should be displayed in "Run" console at bottom of pycharm window
