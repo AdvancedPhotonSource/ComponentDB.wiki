@@ -1,6 +1,23 @@
 # Script Overview
 
-The preimport script reads a Kabel workbook, an Excel file containing the cable types and cables for a particular subsystem, performs validation, and creates an output Excel file intended to be used as input to the CDB web portal's import mechanism.  It creates a single output workbook with an import sheet for each type of item that needs to be added to cdb that is intended to be input to the cdb import process.
+The preimport script reads a Kabel workbook, an Excel file containing the cable types and cables for a particular subsystem, performs validation, and creates an output Excel file intended to be used as input to the CDB web portal's import mechanism.  It creates a single output workbook whose content depends on whether the script succeeded or failed.
+
+## successful execution
+
+On a successful run, the output workbook contains two summary sheets and several "import sheets".  The summary sheets describe processing of the input sheets.  The non-empty import sheets should be imported to CDB.  Empty import sheets indicate that no new items of that type were encountered for import, but the empty sheets are added to the output workbook for consistency. The output workbook contains the following sheets:
+
+* Cable Catalog Summary: Summarizes processing of the "CableSpecs" input sheet. The first column "summary messages" includes number of rows in input sheet, number of connector types that exist in CDB or are newly encountered, number of existing/new source items, and number of existing/new cable types.  There are additional detail columns with the names of the existing/new items when non-zero.
+* Connector Type Import: Contains the connector type items that need to be imported to CDB, if any.
+* Source Item Import: Contains the source items that need to be imported to CDB, if any.
+* Cable Catalog Import: Contains the cable catalog items that need to be imported to CDB, if any.
+* Cable Design Summary: Summarizes processing of the "Cables" input sheet. First column "summary messages" includes number of rows in input sheet, number of new cable design items for import to CDB, cable types not defined in CDB (and included in the import sheet above), and warnings about port values ignored in input processing.
+* Cable Design Item Import: Contains the cable design items that need to be imported to CDB if any.
+
+## execution with errors
+
+When the script encounters errors in the input sheet, the output workbook only includes sheets describing the errors.  I chose not to add partial import sheets to the output workbook in this case to avoid confusion as to whether the script succeeded or failed.  The content depends on the scenario:
+* Processing CableSpecs sheet failed: Output workbook includes a "Cable Type Sheet Errors" sheet with an "error messages" column with summary data about the errors, and then extra columns with additional detail about the specific errors where appropriate. The "Cable Type Row Errors" sheet lists the validation errors encountered for each row in the CableSpecs sheet.
+* Processing CableSpecs succeeded but Cables failed: Output workbook includes "Cable Design Sheet Errors" and "Cable Design Row Errors" as described above.
 
 # File locations
 
