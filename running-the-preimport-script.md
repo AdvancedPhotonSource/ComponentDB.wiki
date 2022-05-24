@@ -2,23 +2,6 @@
 
 The preimport script reads a Kabel workbook, an Excel file containing the cable types and cables for a particular subsystem, performs validation, and creates an output Excel file intended to be used as input to the CDB web portal's import mechanism.  It creates a single output workbook whose content depends on whether the script succeeded or failed.
 
-## successful execution
-
-On a successful run, the output workbook contains two summary sheets and several "import sheets".  The summary sheets describe processing of the input sheets.  The non-empty import sheets should be imported to CDB.  Empty import sheets indicate that no new items of that type were encountered for import, but the empty sheets are added to the output workbook for consistency. The output workbook contains the following sheets:
-
-* Cable Catalog Summary: Summarizes processing of the "CableSpecs" input sheet. The first column "summary messages" includes number of rows in input sheet, number of connector types that exist in CDB or are newly encountered, number of existing/new source items, and number of existing/new cable types.  There are additional detail columns with the names of the existing/new items when non-zero.
-* Connector Type Import: Contains the connector type items that need to be imported to CDB, if any.
-* Source Item Import: Contains the source items that need to be imported to CDB, if any.
-* Cable Catalog Import: Contains the cable catalog items that need to be imported to CDB, if any.
-* Cable Design Summary: Summarizes processing of the "Cables" input sheet. First column "summary messages" includes number of rows in input sheet, number of new cable design items for import to CDB, cable types not defined in CDB (and included in the import sheet above), and warnings about port values ignored in input processing.
-* Cable Design Item Import: Contains the cable design items that need to be imported to CDB if any.
-
-## execution with errors
-
-When the script encounters errors in the input sheet, the output workbook only includes sheets describing the errors.  I chose not to add partial import sheets to the output workbook in this case to avoid confusion as to whether the script succeeded or failed.  The content depends on the scenario:
-* Processing CableSpecs sheet failed: Output workbook includes a "Cable Type Sheet Errors" sheet with an "error messages" column with summary data about the errors, and then extra columns with additional detail about the specific errors where appropriate. The "Cable Type Row Errors" sheet lists the validation errors encountered for each row in the CableSpecs sheet.
-* Processing CableSpecs succeeded but Cables failed: Output workbook includes "Cable Design Sheet Errors" and "Cable Design Row Errors" as described above.
-
 # File locations
 
 The preimport script is called preImport.py, and lives in the following directory of the CDB installation: "tools/developer_tools/utilities/cable_import/".  In the github repository, it is found here: https://github.com/AdvancedPhotonSource/ComponentDB/tree/master/tools/developer_tools/utilities/cable_import
@@ -34,13 +17,13 @@ To run the script, [create a pycharm project](https://github.com/AdvancedPhotonS
 
 A sample command line looks like the following:
 
-preImport.py --configDir ./configDir --groupId IT --deploymentName LOCAL
+preImport.py --configDir ./configDir --kabelWorkbookId "IT 90 PRUITT" --deploymentName LOCAL
 
 ## required parameters
 
 The "configDir", "groupId", and "deploymentName" command line parameters control the operation of the preimport script. 
 * --configDir - Parameter points to the directory containing the script's configuration files.  See "Configuration Files", below, for more information.
-* --groupId - Determines the config file to open in the specified configDir, which specifies details such as input Excel file and processing options.  The groupId has no meaning, other than to identify the correct config file.  See "Configuration Files", below, for more information.
+* --kabelWorkbookId - Used to identify the name of the workbook-specific config file in the specified configDir, which includes details such as input Excel file and processing options.  The kabelWorkbookId has no meaning, other than to identify the correct config file.  The output workbook and log files are generated using the same name.  See "Configuration Files", below, for more information.
 
 ## optional parameters
 
@@ -55,69 +38,56 @@ The script configuration files live in the directory specified in the "configDir
 
 ## preimport.conf
 
-Contains options for each supported domain/type. It includes a [DEFAULT] section whose options apply to all types.  There is also a section for each type e.g., [CableDesign] that has options specific to that type.  The file contains a section for each supported value of the "type" command line parameter.  Values specified in the section for a specific type override the default values.  It is anticipated that this file will not change often.  
+Contains options for each supported domain/type. It includes a [DEFAULT] section whose options apply to all types.  There is also a section for each of the two supported types, "CableType" and CableDesign" that have options specific to that type.  Values specified in the section for a specific type override the default values.  It is anticipated that this file will not change often.  
 
 Here is a sample "preimport.conf" file:
 ```
 [DEFAULT]
-inputDir = ./inputDir
-outputDir = ./outputDir
-projectId = #APS-U Production
-ownerUserId = #cdb
-ownerGroupId = #APSU_CABLE_CONFIG
+inputDir = /home/craig/cable-import/run/inputDir
+outputDir = /home/craig/cable-import/run/outputDir 
+cdbProjectId = #APS-U Production
+cdbOwnerUserId = #cdb
+cdbOwnerGroupId = #APSU_CABLE_CONFIG
 
 [CableType]
 sheetNumber = 3
 
 [CableDesign]
 sheetNumber = 1
-mdRoot = APS-U Facility Design - May 2022
+cdbMachineDesignRoot = APS-U Facility Design - April 2023
 ```
 
 * inputDir - directory containing input Excel workbook files
 * outputDir - directory in which to write output files
-* projectId - default CDB project id for each item
-* ownerUserId - default cdb owner user id for each item
-* ownerGroupId - default cdb owner group id for each item
-* sheetNumber - for all types of items, the workbook sheet that will be read by the script (3 for cable types and source, 1 for cable design items)
-* mdRoot - root of the CDB machine item hierarchy where cable endpoint items are located
+* cdbProjectId - default CDB project id for each item
+* cdbOwnerUserId - default cdb owner user id for each item
+* cdbOwnerGroupId - default cdb owner group id for each item
+* sheetNumber - for all types of items, the workbook sheet that will be read by the script (3 for cable types, 1 for cable design items)
+* cdbMachineDesignRoot - name of the root CDB machine item whose hierarchy will be searched for rack and device names specified in input workbook
  
-## group configuration files
+## workbook-specific configuration files
 
-Running the script with "groupId = IT" means we look for the file "IT.conf" in the configDir.  That file specifies the inputExcelFile, which is the workbook file to open.  The group options file also includes a section for each import type, that specifies things like the start/end data rows of the corresponding sheet for that type.  The group config files like IT.conf can be renamed if you don't like the naming convention, it is just a symbolic name for the corresponding excel file and settings for reading that file.  The only requirement is that there is a file for each "groupId" command line parameter value.  
+Running the script with --kabelWorkbookId "IT 90 PRUITT" means we look for the file "IT 90 PRUITT.conf" in the configDir.  That file specifies the inputExcelFile, which is the workbook file to open.  The group options file also includes sections "CableType" and "CableDesign" that includes options specific to those types.  The kabelWorkbookId is just a symbolic name for the corresponding excel file and settings for reading that file.  The only requirement is that there is a config file for each "kabelWorkbookId" command line parameter value.  When a new input workbook file is generated, you create a new workbook.conf file for it.
 
-When a new workbook file is generated, you create a new group.conf file for it.  Or if an existing xlsx file is updated, you need to update the corresponding start/end data rows in the existing group.conf file.  The thinking is that the preimport.conf file should be fairly static, where as the group.conf files will change as the data changes.
-
-Here is a sample file group config file, "IT.conf":
+Here is a sample file group config file, "IT 90 PRUITT.conf":
 ```
 [DEFAULT]
-inputExcelFile = MBA Kabel Information_Tech.xlsx
-techSystemId = #IT
+inputExcelFile = Kabel Information_Tech 90 PRUITT craigmcc.xlsx
+cdbTechSystemId = #IT
 validateOnly = False
-ignoreExisting = False
 
 [CableType]
-headerRow = 80
-firstDataRow = 81
-lastDataRow = 101
-excelCableTypeRangeName = Information_Tech
+kabelWorkbookTechGroup = Information_Tech
 
 [CableDesign]
-headerRow = 19
-firstDataRow = 20
-lastDataRow = 70
-ignorePortColumns = True
+ignorePortColumns = False
 ```
 
 * inputExcelFile - Excel workbook file containing the group's cable types and cables
-* techSystemId - default CDB tech system identifier for each item
+* cdbTechSystemId - default CDB tech system identifier for each item
 * validateOnly - if True, runs the script in a mode to validate the spreadsheet contents only, doesn't invoke any CDB API's to retrieve data
-* ignoreExisting - if True, runs the script in a mode that ignores existing items with the same ID in CDB, and only generates rows in the output spreadsheet for new items.  This mode should not be used in production, but is probably more appropriate for working with a test system.
-* headerRow - for each data type, specifies the header row number in the input Excel file
-* firstDataRow - for each data type, specifies the first data row number in the input Excel file
-* lastDataRow - for each data type, specifies the last data row number in the input Excel file
-* excelCableTypeRangeName - for type=CableType, specifies the Excel named range to use for validating ownership of cable types for a particular technical system
-* ignorePortColumns - for type=CableDesign, specifies that values in the "from port" and "to port" columns of the kabel workbook's Cables tab should be ignored.  This option is provided for use on a test system where the device ports may not yet be defined in CDB, but the port names are specified in the kabel workbook.  Not for use in production.
+* kabelWorkbookTechGroup - for type=CableType, specifies the name of the kabel workbook's technical system owner which is used to find the column of the workbook's "CableTypes" sheet that includes the cable types for the technical system, and the section of the "CableSpecs" that includes details for those cables.
+* ignorePortColumns - for type=CableDesign, specifies that values in the "from port" and "to port" columns of the kabel workbook's Cables tab should not be included in the cable design import tab of the output workbook.  This option is provided for use on a test system where the device ports may not yet be defined in CDB, but the port names are specified in the kabel workbook. Note that the output workbook now includes a "Catalog Port Import" tab for creating the catalog item ports used in the kabel workbook.
 
 
 ## cdb-deployment-info.conf
@@ -143,6 +113,26 @@ cdbUrl = http://localhost:8080/cdb
 
 # Script Outputs
 
-Files created by the script are written to the directory specified by the "outputDir" resource in preimport.conf.  Depending on processing options and issues detected, the following files are generated by the script (the names assume that we ran the script with command line option "--groupId IT"):
-* IT.xlsx - This is the primary output of the script and its contents are described at the top of this document.
-* IT.log - a detailed log file detailing the row-by-row processing of the input file.  This is a good place to look when there are inexplicable errors.
+Files created by the script are written to the directory specified by the "outputDir" resource in preimport.conf.  The script generates an Excel workbook and a log file, both of which are named using the value of the "kabelWorkbookId" command line option. For example, if we run the script with --kabelWorkbookId "IT 90 PRUITT", the following output files are created:
+* IT 90 PRUITT.xlsx - This is the primary output of the script and its contents are described in more detail below.
+* IT 90 PRUITT.log - a detailed log file detailing the row-by-row processing of the input file.  This is a good place to look when there are inexplicable errors.
+
+## successful execution
+
+On a successful run, the output workbook contains two summary sheets and several "import sheets".  The summary sheets describe processing of the input sheets.  The non-empty import sheets should be imported to CDB.  Empty import sheets indicate that no new items of that type were encountered for import, but the empty sheets are added to the output workbook for consistency. The output workbook contains the following sheets:
+
+* Cable Catalog Summary: Summarizes processing of the "CableSpecs" input sheet. The first column "summary messages" includes number of rows in input sheet, number of connector types that exist in CDB or are newly encountered, number of existing/new source items, and number of existing/new cable types.  There are additional detail columns with the names of the existing/new items when non-zero.
+* Connector Type Import: Contains the connector type items that need to be imported to CDB, if any.
+* Source Item Import: Contains the source items that need to be imported to CDB, if any.
+* Cable Catalog Import: Contains the cable catalog items that need to be imported to CDB, if any.
+* Cable Design Summary: Summarizes processing of the "Cables" input sheet. First column "summary messages" includes number of rows in input sheet, number of new cable design items for import to CDB, cable types not defined in CDB (and included in the import sheet above), and warnings about port values ignored in input processing.
+* Catalog Port Import: Contains the catalog item ports that need to be imported to CDB, if any.
+* Cable Inventory Item Import: Contains cable inventory items, one per cable design item in the cable design import sheet. Cable inventory items are named using the corresponding cable design item's name.  If cable inventory items will be imported, it would be a good idea to fill in the cable design item import sheet's "Assigned Inventory Tag" column with the inventory unit names, which should be a simple matter of copying the values in the "Name" column to the "Assigned Inventory Tag" column.
+* Cable Design Item Compare: This sheet contains one row for each cable design item name from the input sheet that is found to exist in CDB. This sheet can be imported to CDB using "compare" mode to see differences between the kabel workbook and CDB items.
+* Cable Design Item Import: Contains the cable design items that need to be imported to CDB if any.
+
+## execution with errors
+
+When the script encounters errors in the input sheet, the output workbook only includes sheets describing the errors.  I chose not to add partial import sheets to the output workbook in this case to avoid confusion as to whether the script succeeded or failed.  The content depends on the scenario:
+* Processing CableSpecs sheet failed: Output workbook includes a "Cable Type Sheet Errors" sheet with an "error messages" column with summary data about the errors, and then extra columns with additional detail about the specific errors where appropriate. The "Cable Type Row Errors" sheet lists the validation errors encountered for each row in the CableSpecs sheet.
+* Processing CableSpecs succeeded but Cables failed: Output workbook includes "Cable Design Sheet Errors" and "Cable Design Row Errors" as described above.
