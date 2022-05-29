@@ -57,6 +57,8 @@ cdbOwnerGroupId = #APSU_CABLE_CONFIG
 cdbMachineDesignRoot = APS-U Facility Design - April 2023
 ```
 
+Note that the [CableSpecs] section is provided even though it is empty.  This is due to a quirk in the operation of the Python config parser and the fact that we are only using the default values for this section.
+
 * inputDir - directory containing input Excel workbook files
 * outputDir - directory in which to write output workbook and log files
 * cdbProjectId - default CDB project id for each item
