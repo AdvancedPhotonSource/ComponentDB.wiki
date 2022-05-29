@@ -17,7 +17,7 @@ To run the script, [create a pycharm project](https://github.com/AdvancedPhotonS
 
 A sample command line looks like the following:
 
-preImport.py --configDir ./configDir --kabelWorkbookId "IT 90 PRUITT" --deploymentName LOCAL
+preImport.py --configDir /home/craig/cable-import/run/configDir --kabelWorkbookId "IT 90 PRUITT" --deploymentName LOCAL
 
 ## required parameters
 
@@ -40,7 +40,7 @@ The script configuration files live in the directory specified in the "configDir
 
 ## preimport.conf
 
-Contains options that apply to processing of all kabel workbook input files. It includes a [DEFAULT] section whose options apply to both supported data types: "CableType" and "CableDesign".  There is also a section for each of the two supported types that have options specific to that type.  Values specified in the section for a specific type override the default values.  It is anticipated that this file will not change often.  
+Contains options that apply to processing of all kabel workbook input files. It includes three sections: "CableSpecs" and "Cables" (corresponding to the kabel workbook tabs of the same names), and "DEFAULT" which provides default values that apply to both of the other sections.  Values specified in the section for a specific sheet override the default values.  It is anticipated that this file will not change often.  
 
 Here is a sample "preimport.conf" file:
 ```
@@ -51,11 +51,9 @@ cdbProjectId = #APS-U Production
 cdbOwnerUserId = #cdb
 cdbOwnerGroupId = #APSU_CABLE_CONFIG
 
-[CableType]
-sheetNumber = 3
+[CableSpecs]
 
-[CableDesign]
-sheetNumber = 1
+[Cables]
 cdbMachineDesignRoot = APS-U Facility Design - April 2023
 ```
 
@@ -64,12 +62,11 @@ cdbMachineDesignRoot = APS-U Facility Design - April 2023
 * cdbProjectId - default CDB project id for each item
 * cdbOwnerUserId - default cdb owner user id for each item
 * cdbOwnerGroupId - default cdb owner group id for each item
-* sheetNumber - index (1-based) of the workbook sheet that will be read by the script (3 for "CableType", 1 for "CableDesign" items)
 * cdbMachineDesignRoot - name of the root CDB machine item whose hierarchy will be searched for the rack and device names specified in input kabel workbook
  
 ## workbook-specific configuration files
 
-Running the script with --kabelWorkbookId "IT 90 PRUITT" means we look for the config file "IT 90 PRUITT.conf" in the configDir.  The workbook config file includes a "DEFAULT" section with values that apply to both data types, and sections "CableType" and "CableDesign" that include options specific to those types.  The kabelWorkbookId is just a symbolic name for the corresponding excel file and settings for reading that file.  The only requirement is that there is a config file whose base filename is the "kabelWorkbookId" command line parameter value.  When a new input workbook file is generated, you create a new workbook.conf file for it.
+Running the script with --kabelWorkbookId "IT 90 PRUITT" means we look for the config file "IT 90 PRUITT.conf" in the configDir.  The workbook config file includes the same three sections as described above for the master config file.  The kabelWorkbookId is just a symbolic name for the corresponding excel file and settings for reading that file.  The only requirement is that there is a config file whose base filename is the "kabelWorkbookId" command line parameter value.  When a new input workbook file is generated, you shoule create a new workbook.conf file for it.
 
 Here is a sample file group config file, "IT 90 PRUITT.conf":
 ```
@@ -78,19 +75,18 @@ inputExcelFile = Kabel Information_Tech 90 PRUITT.xlsx
 cdbTechSystemId = #IT
 validateOnly = False
 
-[CableType]
+[CableSpecs]
 kabelWorkbookTechGroup = Information_Tech
 
-[CableDesign]
+[Cables]
 ignorePortColumns = False
 ```
 
 * inputExcelFile - Excel workbook file containing the group's cable types and cables
 * cdbTechSystemId - default CDB tech system identifier for each item
 * validateOnly - if True, runs the script in a mode to validate the spreadsheet contents only, doesn't invoke any CDB API's to retrieve data
-* kabelWorkbookTechGroup - for type=CableType, specifies the name of the kabel workbook's technical system owner which is used to find the column of the workbook's "CableTypes" sheet that includes the cable types for the technical system (by searching the first row), and the section of the "CableSpecs" that includes details for those cables (by searching the first column).
-* ignorePortColumns - for type=CableDesign, specifies that values in the "from port" and "to port" columns of the kabel workbook's Cables tab should not be included in the cable design import tab of the output workbook.  This option is provided for use on a test system where the device ports may not yet be defined in CDB, but the port names are specified in the kabel workbook. Note that the output workbook now includes a "Catalog Port Import" tab for creating the catalog item ports used in the kabel workbook.
-
+* kabelWorkbookTechGroup - specifies the name of the kabel workbook's technical system owner which is used to find the column of the workbook's "CableTypes" sheet that includes the cable types for the technical system (by searching the first row), and the section of the "CableSpecs" that includes details for those cables (by searching the first column).
+* ignorePortColumns - specifies that values in the "from port" and "to port" columns of the kabel workbook's Cables tab should not be included in the cable design import tab of the output workbook.  This option is provided for use on a system where the device ports may not yet be defined in CDB, but the port names are specified in the kabel workbook. Note that the output workbook now includes a "Catalog Port Import" tab for creating the catalog item ports used in the kabel workbook.
 
 ## cdb-deployment-info.conf
 
