@@ -14,3 +14,19 @@ This wiki also contains a couple of documents intended for script users.  The fi
 
 * [running the preimport script](https://github.com/AdvancedPhotonSource/ComponentDB/wiki/running-the-preimport-script)
 * [setting up pycharm project for preimport script](https://github.com/AdvancedPhotonSource/ComponentDB/wiki/setting-up-pycharm-project-for-preimport-script)
+
+# Script Inputs, Processing, and Outputs
+
+Before we dive into the script, it is important to say a bit more about the kabel workbook input file, how it is processed by the script, and the contents of the output workbook.
+
+## Kabel Workbook Input File
+
+Before we dive into the script, it would be good to give a brief overview of the kabel workbook input file.  It is an Excel (xlsx) file that contains multiple sheets
+
+## Script Processing
+
+## Output Workbook Contents
+
+# Key Cable Import Script Concepts
+
+As mentioned already, the requirements for the script changed radically from its inception to its current incarnation.  I'm sure there are simplifications that could be made, but hopefully this section will help a developer understand the key parts of the script.
