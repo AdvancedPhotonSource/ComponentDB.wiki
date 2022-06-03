@@ -23,10 +23,14 @@ The wizard controller and import helper framework classes are in subdirectories 
 
 * _ItemDomainImportWizard.java_ - This is a simple view controller for the import wizard gui.  It provides models for the view components, and its primary responsibility is dispatching actions to its import helper object, described in more detail below.
 
-* ItemDomainExportWizard.java
-* ImportHelperBase.java
+* ItemDomainExportWizard.java - Similar to the import wizard controller, this is a simple view controller for the export wizard gui, providing models for view components and dispatching actions to its helper.
+
+* ImportHelperBase.java - This is the key class of the Java import framework.  It's a bit bloated, as the requirements have evolved, but it gets the job done.  It provides the "engine" for the import and export processes, reading/writing the Excel spreadsheet file and coordinating actions on the domain objects.
+
 * ColumnSpec.java
+
 * InputHandler.java
+
 * OutputHandler.java
 
 ### domain-specific Java requirements
