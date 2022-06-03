@@ -8,4 +8,4 @@ The main purpose of this document is not to give comprehensive documentation for
 
 # Script Location and Links
 
-The script is located in the [ComponentDB github repo](https://github.com/AdvancedPhotonSource/ComponentDB/tree/master/tools/developer_tools/utilities/cable_import) in tools/developer_tools/utilities/cable_import.
+The script is located in the [ComponentDB github repo](https://github.com/AdvancedPhotonSource/ComponentDB/tree/master/tools/developer_tools/utilities/cable_import) in the directory _tools/developer_tools/utilities/cable_import_
