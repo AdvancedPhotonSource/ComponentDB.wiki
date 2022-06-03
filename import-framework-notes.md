@@ -6,6 +6,16 @@ The framework includes generic view components for the import and export wizards
 
 ## Import/Export Wizard Views
 
+The import and export wizard views live in the following locations:
+views/item/private/importWizard/importWizard.xhtml
+views/item/private/exportWizard/exportWizard.xhtml
+
+Each wizard directory includes a "templates" subdirectory that includes the definition for of the wizard's tabs.  The tabs are pretty simple and self-explanatory.
+
+### domain-specific view requirements
+
+To use the import or export wizards for a particular domain, import.xhtml and export.xhtml files are created in the directory for the domains views.  For example, the cable design domain view directory views/itemDomainCableDesign contains those files for opening the corresponding wizard view for that domain.
+
 ## Import/Export Java Class Framework
 
 # Specific Import Framework Tasks
