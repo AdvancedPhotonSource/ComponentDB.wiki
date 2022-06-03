@@ -14,7 +14,7 @@ Each wizard directory includes a "templates" subdirectory that includes the defi
 
 ### domain-specific view requirements
 
-To use the import or export wizards for a particular domain, import.xhtml and export.xhtml files are created in the directory for the domains views.  For example, the cable design domain view directory views/itemDomainCableDesign contains those files for opening the corresponding wizard view for that domain.
+To use the import or export wizards for a particular domain, import.xhtml and export.xhtml files are created in the directory for the domains views.  For example, the cable design domain view directory views/itemDomainCableDesign contains those files for opening the corresponding wizard view for that domain.  This is covered in the task-oriented document link below [adding import support for a CDB domain](https://github.com/AdvancedPhotonSource/ComponentDB/wiki/adding-import-support-for-a-CDB-domain)
 
 ## Import/Export Java Class Framework
 
