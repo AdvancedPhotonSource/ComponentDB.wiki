@@ -45,7 +45,7 @@ The framework provides many classes, and hopefully most of them will not need to
 
 * _getEntityController()_ - returns the controller instance for use by the framework to retrieve, create, and update domain objects
 
-* _supportsMode[Create, Update, Delete, Export, Transfer]()_ - these methods specify the "modes" supported by the helper
+* _supportsMode-Create, Update, Delete, Export, Transfer()_ - these methods specify the "modes" supported by the helper
 
 * _getFilenameBase()_ - returns the base filename for exported items
 
