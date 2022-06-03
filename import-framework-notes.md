@@ -37,7 +37,7 @@ The wizard controller and import helper framework classes are in subdirectories 
 
 The framework provides many classes, and hopefully most of them will not need to change much (unless new requirements come along...).  To define a new spreadsheet import or export format, a new subclass of ImportHelperBase is created.  Some helper classes are very simple (e.g., ImportHelperSource) and simply specify columns that map the spreadsheet to the domain object, without defining any custom handling.  More complex helpers (ImportHelperMachineHierarchy) define custom handling in addition to specifying column mappings.  Here are descriptions of some of the key methods and features:
 
-* domain controller registration - A domain object controller overrides methods to specify the spreadsheet formats / helpers supported for the domain.  initializeDomainImportInfo() and initializeDomainExportInfo() return a DomainImportExportInfo object that contains a list of supported spreadsheet formats, each with a description and helper subclass.  The methods getEntityDisplayImportButton() and getEntityDisplayExportButton() tell the list view for the domain to display import/export buttons to initiate the appropriate wizard.
+* _domain controller registration_ - A domain object controller overrides methods to specify the spreadsheet formats / helpers supported for the domain.  initializeDomainImportInfo() and initializeDomainExportInfo() return a DomainImportExportInfo object that contains a list of supported spreadsheet formats, each with a description and helper subclass.  The methods getEntityDisplayImportButton() and getEntityDisplayExportButton() tell the list view for the domain to display import/export buttons to initiate the appropriate wizard.
 
 * _class definition_ - classes derive from ImportHelperBase, and specify template parameters for the domain object class to be manipulated by the helper and the controller for the domain class
 
@@ -64,6 +64,8 @@ In addition to the core requirement to create a subclass of ImportHelperBase to 
 * _hierarchical domain object helper_ - The intermediate helper base class ImportHelperTreeViewBase is intended for hierarchical imports (like for locations and machine design hierarchy) and adds a tree view widget to the validation tab of the import helper for viewing the hierarchy to be created by the import process.  The intermediate class ImportHelperHierarchyBase provides support for parsing Ned's hierarchical spreadsheet format which uses multiple columns to show the indented levels of a hierarchy and is used in the machine hierarchy and location import formats.
 
 # Specific Import Framework Tasks
+
+The links below provide examples of how to accomplish specific tasks in the import framework.
 
 [[adding import support for a CDB domain]]
 
