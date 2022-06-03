@@ -18,6 +18,18 @@ To use the import or export wizards for a particular domain, import.xhtml and ex
 
 ## Import/Export Java Class Framework
 
+The wizard controller and import helper framework classes are in subdirectories of the base package gov.anl.aps.cdb.portal.import_export.  Here is a brief description of important classes and hierarchies:
+
+* ItemDomainImportWizard.java
+* ItemDomainExportWizard.java
+* ImportHelperBase.java
+* ColumnSpec.java
+* InputHandler.java
+* OutputHandler.java
+
+### domain-specific Java requirements
+
+
 # Specific Import Framework Tasks
 
 [[adding import support for a CDB domain]]
