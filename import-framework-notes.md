@@ -21,6 +21,9 @@ To use the import or export wizards for a particular domain, import.xhtml and ex
 The wizard controller and import helper framework classes are in subdirectories of the base package gov.anl.aps.cdb.portal.import_export.  Here is a brief description of important classes and hierarchies:
 
 * ItemDomainImportWizard.java
+
+This is a simple view controller for the import wizard gui.  It provides models for the view components, and its primary responsibility is dispatching actions to its import helper object, described in more detail below.
+
 * ItemDomainExportWizard.java
 * ImportHelperBase.java
 * ColumnSpec.java
