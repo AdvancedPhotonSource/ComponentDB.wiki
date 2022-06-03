@@ -5,3 +5,7 @@ This page describes the Python script created to assist with importing cable pla
 The code is contained in a single Python file for simplicity.  As requirements have evolved, the number of classes has grown and it is fairly large.  It could be broken out into separate modules if we wanted to create other Python scripts with similar capabilities.
 
 The main purpose of this document is not to give comprehensive documentation for the script, but it is intended to identify the import classes in the script and point a developer in the right direction for making some change in functionality.
+
+# Script Location and Links
+
+The script is located in the [ComponentDB github repo](https://github.com/AdvancedPhotonSource/ComponentDB/tree/master/tools/developer_tools/utilities/cable_import) in tools/developer_tools/utilities/cable_import.
