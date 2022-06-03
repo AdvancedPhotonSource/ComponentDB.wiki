@@ -21,7 +21,22 @@ Before we dive into the script, it is important to say a bit more about the kabe
 
 ## Kabel Workbook Input File
 
-Before we dive into the script, it would be good to give a brief overview of the kabel workbook input file.  It is an Excel (xlsx) file that contains multiple sheets
+The kabel workbook is an Excel (xlsx) file that contains multiple sheets:
+
+* _Cables_ - contains one row per cable, including identifiers, cable type, and information about the endpoint devices
+
+* _CableTypes_ - contains a column for each technical system owner (e.g., Controls, Diagnostics, Information_Tech, etc) with a list of the valid cable type names for that technical system
+
+* _CableSpecs_ - provides a row for each cable type listed in the CableTypes tab with information about that cable type such as manufacturer, part number, and physical properties of the cables that are important for routing.  This sheet is currently very sparsely populated.
+
+* _Notes_ - used by Dam and the cable owner to capture relevant notes
+
+The remaining sheets define locations within the facility for endpoint racks and devices, and are used to provide constrained selection menus for locations in the Cables sheet.  These menus use the Excel "named range" mechanism.  The sheets include:
+
+* _SR_Mezzanine_
+* _SR_Room_
+* _SR_Tunnel_
+* _SR_Utility_
 
 ## Script Processing
 
