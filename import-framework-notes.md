@@ -59,6 +59,9 @@ The framework provides many classes, and hopefully most of them will not need to
 
 In addition to the core requirement to create a subclass of ImportHelperBase to define a spreadsheet format and map that format to domain operations, a developer might want to use other features of the import framework for customized behavior.  Some of these are described in more detail below.
 
+* _custom column specs and input/output handlers_ - Custom ColumnSpec and InputHandler/OutputHandler classes can be created to meet special requirements not covered by the existing hierarchies.  For example, MachineItemRefColumnSpec and MachineItemRefInputHandler were developed with special features for processing columns from the input spreadsheet that are references to machine design items and we want to constrain lookups to a specified machine hierarchy.  LocationHandler is a special RefInputHandler for handling input spreadsheet columns with locations where the value might include the word "parent" (which is ignored) or a reference to a location item by name or id.
+
+* _hierarchical domain object helper_ - The intermediate helper base class ImportHelperTreeViewBase is intended for hierarchical imports (like for locations and machine design hierarchy) and adds a tree view widget to the validation tab of the import helper for viewing the hierarchy to be created by the import process.  The intermediate class ImportHelperHierarchyBase provides support for parsing Ned's hierarchical spreadsheet format which uses multiple columns to show the indented levels of a hierarchy and is used in the machine hierarchy and location import formats.
 
 # Specific Import Framework Tasks
 
