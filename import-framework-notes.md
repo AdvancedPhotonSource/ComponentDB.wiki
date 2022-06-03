@@ -37,6 +37,8 @@ The wizard controller and import helper framework classes are in subdirectories 
 
 The framework provides many classes, and hopefully most of them will not need to change much (unless new requirements come along...).  To define a new spreadsheet import or export format, a new subclass of ImportHelperBase is created.  Some helper classes are very simple (e.g., ImportHelperSource) and simply specify columns that map the spreadsheet to the domain object, without defining any custom handling.  More complex helpers (ImportHelperMachineHierarchy) define custom handling in addition to specifying column mappings.  Here are descriptions of some of the key methods and features:
 
+* domain controller registration - A domain object controller overrides methods to specify the spreadsheet formats / helpers supported for the domain.  initializeDomainImportInfo() and initializeDomainExportInfo() return a DomainImportExportInfo object that contains a list of supported spreadsheet formats, each with a description and helper subclass.  The methods getEntityDisplayImportButton() and getEntityDisplayExportButton() tell the list view for the domain to display import/export buttons to initiate the appropriate wizard.
+
 * _class definition_ - classes derive from ImportHelperBase, and specify template parameters for the domain object class to be manipulated by the helper and the controller for the domain class
 
 * _initColumnSpecs()_ - the most important method, returns a list of ColumnSpecs which map the input spreadsheet columns to domain object methods
@@ -52,6 +54,10 @@ The framework provides many classes, and hopefully most of them will not need to
 * _updateEntityInstance()_ - like createEntityInstance(), this method performs custom updating of a domain item in update mode using the values read from a spreadsheet row.  Some updates happen automatically via the input handler.
 
 * _preImport()_ - defines a process to run before importing the spreadsheet.  For example, the cable domains use the "core metadata framework" to define standard metadata properties for the domain.  The import helpers preImport() call createOrMigrateCoreMetadataPropertyType() on the controller to migrate the metadata property definition in case there have been changes to the field definitions.
+
+### optional/useful framework extensions
+
+In addition to the core requirement to create a subclass of ImportHelperBase to define a spreadsheet format and map that format to domain operations, a developer might want to use other features of the import framework for customized behavior.  Some of these are described in more detail below.
 
 
 # Specific Import Framework Tasks
