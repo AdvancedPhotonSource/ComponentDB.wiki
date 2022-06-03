@@ -25,11 +25,11 @@ The wizard controller and import helper framework classes are in subdirectories 
 
 * ItemDomainExportWizard.java - Similar to the import wizard controller, this is a simple view controller for the export wizard gui, providing models for view components and dispatching actions to its helper.
 
-* ImportHelperBase.java - This is the key class of the Java import framework.  It's a bit bloated, as the requirements have evolved, but it gets the job done.  It provides the "engine" for the import and export processes, reading/writing the Excel spreadsheet file and coordinating actions on the domain objects.
+* ImportHelperBase.java - This is the key class of the Java import framework.  It's a bit bloated, as the requirements have evolved, but it gets the job done.  It provides the "engine" for the import and export processes, reading/writing the Excel spreadsheet file and coordinating actions on the domain objects.  To provide a new import or export spreadsheet format for a particular domain, a new subclass of ImportHelperBase is created.  The main responsibilities of that subclass are described in more detail below.
 
-* ColumnSpec.java
+* ColumnSpec.java - One of the primary responsibilities of the helper subclass is to specify the columns utilized in the spreadsheet format.  To do this, the method override initColumnSpecs() returns a list of ColumnSpec objects, one for each column in the spreadsheet.  The column spec maps a column in the spreadsheet to a bean property (method) on the domain object.  This is the base class of a hierarchy which specialized subclasses for handling different types like boolean, float, integer, and string values, as well as an IdRefColumnSpec hierarchy for referring to objects in other domains by id or name.  A CustomColumnSpec base class allows new column spec implementations to be developed for specific purposes.
 
-* InputHandler.java
+* InputHandler.java -
 
 * OutputHandler.java
 
