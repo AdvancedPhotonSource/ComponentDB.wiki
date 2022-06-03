@@ -10,6 +10,8 @@
 
 [[cdb framework notes]]
 
+[[cable import script developer notes]]
+
 [[database notes]]
 
 [[plugin notes]]
