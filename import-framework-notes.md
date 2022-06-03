@@ -7,8 +7,9 @@ The framework includes generic view components for the import and export wizards
 ## Import/Export Wizard Views
 
 The import and export wizard views live in the following locations:
-_views/item/private/importWizard/importWizard.xhtml_
-_views/item/private/exportWizard/exportWizard.xhtml_
+
+* _views/item/private/importWizard/importWizard.xhtml_
+* _views/item/private/exportWizard/exportWizard.xhtml_
 
 Each wizard directory includes a "templates" subdirectory that includes the definition for of the wizard's tabs.  The tabs are pretty simple and self-explanatory.
 
