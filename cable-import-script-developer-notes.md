@@ -1,3 +1,3 @@
 # Cable Import Script Overview
 
-This page describes the Python script created to assist with importing cable plant data to CDB.
+This page describes the Python script created to assist with importing cable plant data to CDB.  The script reads a "Kabel workbook", an Excel workbook created by the R&I team, performs validation, and generates an output workbook with multiple tabs for importing data to CDB (and comparing kabel workbook data to items that already exist in CDB).  The R&I team is creating many of these workbooks, each containing a subset of the cables for a particular technical system.  Dam Stasic is the kabel workbook expert.
