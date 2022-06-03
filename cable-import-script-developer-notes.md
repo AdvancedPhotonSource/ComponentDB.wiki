@@ -10,7 +10,7 @@ The main purpose of this document is not to give comprehensive documentation for
 
 The script is located in the [ComponentDB github repo](https://github.com/AdvancedPhotonSource/ComponentDB/tree/master/tools/developer_tools/utilities/cable_import) in the directory _tools/developer_tools/utilities/cable_import_
 
-This wiki also contains a couple of documents intended for script users:
+This wiki also contains a couple of documents intended for script users.  The first gives details about running the script including command line parameters and config file options.  The second was created for Ned to describe how to set up a pycharm project for running the script.
 
 * [running the preimport script](https://github.com/AdvancedPhotonSource/ComponentDB/wiki/running-the-preimport-script)
 * [setting up pycharm project for preimport script](https://github.com/AdvancedPhotonSource/ComponentDB/wiki/setting-up-pycharm-project-for-preimport-script)
