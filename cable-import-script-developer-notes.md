@@ -101,11 +101,28 @@ Some methods that might be overridden in subclasses include:
 
 ## InputHandler
 
+InputHandler subclasses assist the helper with processing rows from the input sheet.  An InputHandler reads the values for one or more columns and takes some action such as validating input values and organizing data for use in generating sheets in the output workbook.  The class defines methods that can be overridden in subclasses including _initialize()_ and _handle_input()_.  The subsequent section details some of the InputHandler subclasses used by CableSpecsSheetHelper and CablesSheetHelper in processing their input sheets.
+
 ## InputColumnModel
+
+Encapsulates a description of a column from an input sheet including a key for referring to the column value in a row dictionary, column label, and a flag indicating whether or not a value is required for the column in the input sheet.
+
 ## OutputColumnModel
+
+Contains description of a column in an output sheet, including a method name for accessing the column value in an OutputObject class, and a column label.
+
 ## OutputObject
+
+OutputObject subclasses are used to generate the values for CDB import sheets in the output workbook.  The subsequent section covers the OutputObject subclasses used by CableSpecsSheetHelper and CablesSheetHelper to create the output workbook.
+
 ## ItemInfoManager
+
+ItemInfoManager is a container for most of the data read, collected, and produced by the script.  It is a convenient way to share data between producers and consumers such as helper and handler subclasses.
+
 ## ConnectedMenuManager
+
+This is a utility class for managing and providing access to the Excel named ranges used in the kabel workbook to constrain one column's value based on the value in another column (e.g., for hierarchical locations of devices).  An instance of the ConnectedMenuManager is created by the ItemInfoManager during its initialization.
+
 ## IdManager
 ## NameVariantManager
 ## Rack Manager
