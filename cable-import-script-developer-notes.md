@@ -124,8 +124,12 @@ ItemInfoManager is a container for most of the data read, collected, and produce
 This is a utility class for managing and providing access to the Excel named ranges used in the kabel workbook to constrain one column's value based on the value in another column (e.g., for hierarchical locations of devices).  An instance of the ConnectedMenuManager is created by the ItemInfoManager during its initialization.
 
 ## IdManager
-## NameVariantManager
+
+This utility class provides a wrapper around a dictionary that is organized for managing information about the mapping of CDB item names to id's.  Instances are created by the ItemInfoManager for managing mappings of CDB name/id mappings for source and cable design items.
+
 ## Rack Manager
+
+This utility class is also a wrapper around a two-level dictionary for managing the CDB machine design item id's of endpoint devices contained within the racks specified in the input workbook.  It is created in ItemInfoManager initialization. 
 
 # Cable Import Script Implementation
 
