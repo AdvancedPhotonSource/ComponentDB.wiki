@@ -178,3 +178,44 @@ The following InputHandler subclasses are employed by the CableSpecsSheetHelper:
 Collects lists of CableTypeOutputObjects for existing and new CDB cable types, used in generating import sheets in output workbook.
 
 ### sheet level validation: input_is_valid()
+
+Checks that all cables for the technical system read from the CableTypes sheet are defined in the CableSpecs sheet.
+
+### summary information: get_summary_messages_custom(), get_summary_sheet_columns()
+
+Adds messages to summary tab with number of existing/new connector types, existing/new sources, and existing/new cable types with details columns containing the corresponding item names.
+
+### output workbook sheets: write_helper_sheets()
+
+Adds the following sheets to the output workbook:
+* connector type import - using ConnectorTypeOutputObjects collected in ItemInfoManager output_connector_types
+* source item import - using SourceOutputObjects collected in ItemInfoManager output_objects_source
+* cable catalog item compare - using CableTypeOutputObjects collected in ItemInfoManager output_objects_cable_type_compare
+* cable catalog item import - using CableTypeOutputObjects collected in helper's output_objects list
+* cable catalog connector import - using CableTypeConnector objects collected in ItemInfoManager output_cable_type_connectors
+
+### error summary information: get_error_messages_custom(), get_error_sheet_columns()
+
+Adds a message to error summary sheet with number of cable types specified in CableTypes tab but not defined in CableSpecs tab, with detail column showing corresponding cable type names.
+
+## CablesSheetHelper
+
+### initialization: pre_initialize_custom()
+
+### initialization: initialize_custom()
+
+### InputHandlers: generate_handler_list()
+
+The following InputHandler subclasses are employed by the CablesSheetHelper:
+
+### row handling: handle_valid_row()
+
+### sheet level validation: input_is_valid()
+
+### summary information: get_summary_messages_custom(), get_summary_sheet_columns()
+
+### output workbook sheets: write_helper_sheets()
+
+Adds the following sheets to the output workbook:
+
+### error summary information: get_error_messages_custom(), get_error_sheet_columns()
