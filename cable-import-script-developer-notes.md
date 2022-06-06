@@ -159,10 +159,22 @@ This method performs the following actions:
 * reads connector types utilized in the specified range of data in the CableSpecs sheet, retrieves information about existing CDB connector types via ItemInfoManager
 * reads cable types names used in the specified range of the CableSpecs sheet, retrieves information about existing CDB cable types via ItemInfoManager
 
-### InputHandlers
+### InputHandlers: generate_handler_list()
 
+The following InputHandler subclasses are employed by the CableSpecsSheetHelper:
 
+* TechnicalSystemCableTypeValidationHandler - validates that each cable type name read from the CableSpecs tab is defined for the technical system in the CableTypes tab
+
+* UniqueNameHandler - validates that each cable type name read from the CableSpecs tab for the technical system is unique
+
+* CableTypeConnectorHandler - six instances of this handler are used to collect information from the six cable connector columns in the CableSpecs sheet (e1-1, e2-1, ..., e2-3), used to create sheet for CDB connector type import in the output workbook
+
+* CableTypeExistenceHandler - maintains lists of cable types that exist in CDB and new cable types, for use in generating content in the output workbook such as the sheets for comparing existing CDB cable types and importing new ones 
+
+* SourceHandler - retrieves list of ids for existing CDB source items for list of manufacturer names from relevant range of CableSpecs tab, used to identify sources that already exist in CDB and those that need to be added for use in generating source item import sheet in output workbook
 
 ### row handling: handle_valid_row()
+
+Collects lists of CableTypeOutputObjects for existing and new CDB cable types, used in generating import sheets in output workbook.
 
 ### sheet level validation: input_is_valid()
