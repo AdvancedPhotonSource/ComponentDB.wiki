@@ -93,7 +93,7 @@ Some methods that might be overridden in subclasses include:
 
 * get_summary_messages_custom(), get_summary_sheet_columns(): used to generate content for the input sheet's processing summary
 
-* write_hel
+* write_helpe
 
 
 * InputHandler
