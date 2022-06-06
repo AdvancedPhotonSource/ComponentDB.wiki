@@ -142,7 +142,7 @@ This utility class is also a wrapper around a two-level dictionary for managing 
 
 # Cable Import Script Implementation
 
-This section describes how the classes introduced above are used in the script implementation by CableSpecsSheetHelper and CablesSheetHelper to facilitate processing data from the input sheet and generating content in the output workbook.
+This section describes how the classes introduced above are used in the script implementation by CableSpecsSheetHelper and CablesSheetHelper to facilitate processing data from the input sheet and generating content in the output workbook.  This might be helpful to a developer trying to add new functionality, or track down a problem.
 
 ## CableSpecsSheetHelper
 
@@ -163,15 +163,15 @@ This method performs the following actions:
 
 The following InputHandler subclasses are employed by the CableSpecsSheetHelper:
 
-* TechnicalSystemCableTypeValidationHandler - validates that each cable type name read from the CableSpecs tab is defined for the technical system in the CableTypes tab
+* _TechnicalSystemCableTypeValidationHandler_ - validates that each cable type name read from the CableSpecs tab is defined for the technical system in the CableTypes tab
 
-* UniqueNameHandler - validates that each cable type name read from the CableSpecs tab for the technical system is unique
+* _UniqueNameHandler_ - validates that each cable type name read from the CableSpecs tab for the technical system is unique
 
-* CableTypeConnectorHandler - six instances of this handler are used to collect information from the six cable connector columns in the CableSpecs sheet (e1-1, e2-1, ..., e2-3), used to create sheet for CDB connector type import in the output workbook
+* _CableTypeConnectorHandler_ - six instances of this handler are used to collect information from the six cable connector columns in the CableSpecs sheet (e1-1, e2-1, ..., e2-3), used to create sheet for CDB connector type import in the output workbook
 
-* CableTypeExistenceHandler - maintains lists of cable types that exist in CDB and new cable types, for use in generating content in the output workbook such as the sheets for comparing existing CDB cable types and importing new ones 
+* _CableTypeExistenceHandler_ - maintains lists of cable types that exist in CDB and new cable types, for use in generating content in the output workbook such as the sheets for comparing existing CDB cable types and importing new ones 
 
-* SourceHandler - retrieves list of ids for existing CDB source items for list of manufacturer names from relevant range of CableSpecs tab, used to identify sources that already exist in CDB and those that need to be added for use in generating source item import sheet in output workbook
+* _SourceHandler_ - retrieves list of ids for existing CDB source items for list of manufacturer names from relevant range of CableSpecs tab, used to identify sources that already exist in CDB and those that need to be added for use in generating source item import sheet in output workbook
 
 ### row handling: handle_valid_row()
 
@@ -189,11 +189,15 @@ Adds messages to summary tab with number of existing/new connector types, existi
 
 Adds the following sheets to the output workbook:
 
-* connector type import - using ConnectorTypeOutputObjects collected in ItemInfoManager output_connector_types
-* source item import - using SourceOutputObjects collected in ItemInfoManager output_objects_source
-* cable catalog item compare - using CableTypeOutputObjects collected in ItemInfoManager output_objects_cable_type_compare
-* cable catalog item import - using CableTypeOutputObjects collected in helper's output_objects list
-* cable catalog connector import - using CableTypeConnector objects collected in ItemInfoManager output_cable_type_connectors
+* _connector type import_ - using ConnectorTypeOutputObjects collected in ItemInfoManager output_connector_types
+
+* _source item import_ - using SourceOutputObjects collected in ItemInfoManager output_objects_source
+
+* _cable catalog item compare_ - using CableTypeOutputObjects collected in ItemInfoManager output_objects_cable_type_compare
+
+* _cable catalog item import_ - using CableTypeOutputObjects collected in helper's output_objects list
+
+* _cable catalog connector import_ - using CableTypeConnector objects collected in ItemInfoManager output_cable_type_connectors
 
 ### error summary information: get_error_messages_custom(), get_error_sheet_columns()
 
@@ -209,21 +213,21 @@ No special helper-level initialization is performed.  InputHandlers perform thei
 
 The following InputHandler subclasses are employed by the CablesSheetHelper:
 
-* UniqueNameHandler - Checks that names for cable design items to be included in output workbook's import sheet are not duplicated within cables tab
+* _UniqueNameHandler_ - Checks that names for cable design items to be included in output workbook's import sheet are not duplicated within cables tab
 
-* NamedRangeHandler - Used for laying, voltage, owner, and location columns that the specified column value is valid for the corresponding excel named range
+* _NamedRangeHandler_ - Used for laying, voltage, owner, and location columns that the specified column value is valid for the corresponding excel named range
 
-* CableTypeValidForTechnicalSystemHandler - Validates that cable type name used in Cables sheet is valid for specified technical system
+* _CableTypeValidForTechnicalSystemHandler_ - Validates that cable type name used in Cables sheet is valid for specified technical system
 
-* ConnectedMenuHandler - Uses ConnectedMenuManager and Excel named range data to validate that the values in the endpoint1 and endpoint2 A/N/S/U and E/T/P/M/C columns are valid (e.g., given the value in the preceding column)
+* _ConnectedMenuHandler_ - Uses ConnectedMenuManager and Excel named range data to validate that the values in the endpoint1 and endpoint2 A/N/S/U and E/T/P/M/C columns are valid (e.g., given the value in the preceding column)
 
-* DeviceAddressHandler - Validates that value in endpoint1 and endpoint2 address columns are valid given the location and E/T/P/M/C column values
+* _DeviceAddressHandler_ - Validates that value in endpoint1 and endpoint2 address columns are valid given the location and E/T/P/M/C column values
 
-* CableDesignExistenceHandler - Retrieves information in initialization about existing cable design items via CDB API, uses to tag each cable as new or existing
+* _CableDesignExistenceHandler_ - Retrieves information in initialization about existing cable design items via CDB API, uses to tag each cable as new or existing
 
-* EndpointHandler - Retrieves information in initialization about endpoint devices and rack/device relationships via CDB API, uses to validate that endpoint device names in End1 device and End2 device columns are valid and contained in the expected rack.
+* _EndpointHandler_ - Retrieves information in initialization about endpoint devices and rack/device relationships via CDB API, uses to validate that endpoint device names in End1 device and End2 device columns are valid and contained in the expected rack.
 
-* DevicePortHandler - Collects information from the End1 and End2 device and port columns for use in generating the catalog port import sheet in the output workbook
+* _DevicePortHandler_ - Collects information from the End1 and End2 device and port columns for use in generating the catalog port import sheet in the output workbook
 
 ### row handling: handle_valid_row()
 
@@ -243,10 +247,13 @@ Adds messages to summary sheet with number of existing/new cable designs, and va
 
 Adds the following sheets to the output workbook:
 
-* catalog port import - using CatalogPortOutputObjects collected in helper's list catalog_port_output_objects
-* cable inventory item import - using CableInventoryOutputObjects collected in ItemInfoManager output_objects_cable_inventory
-* cable design item compare - using CableDesignOutputObjects collected in ItemInfoManager output_objects_cable_design_compare
-* cable design item import - using CableDesignOutputObjects collected in helper's list of output_objects
+* _catalog port import_ - using CatalogPortOutputObjects collected in helper's list catalog_port_output_objects
+
+* _cable inventory item import_ - using CableInventoryOutputObjects collected in ItemInfoManager output_objects_cable_inventory
+
+* _cable design item compare_ - using CableDesignOutputObjects collected in ItemInfoManager output_objects_cable_design_compare
+
+* _cable design item import_ - using CableDesignOutputObjects collected in helper's list of output_objects
 
 ### error summary information: get_error_messages_custom(), get_error_sheet_columns()
 
