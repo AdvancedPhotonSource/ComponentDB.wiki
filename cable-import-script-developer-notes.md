@@ -79,6 +79,8 @@ Some methods that might be overridden in subclasses include:
 
 * item_name(): returns name of primary CDB domain handled by helper
 
+* get_header_row(), get_first_data_row(), get_last_data_row(): used to return row numbers for processing the input sheet
+
 * generate_input_column_list(): returns list of InputColumnModels for input sheet format (more details below)
 
 * generate_output_column_list(): returns list of OutputColumnModels comprising the output sheet format (more details below)
@@ -91,20 +93,22 @@ Some methods that might be overridden in subclasses include:
 
 * input_is_valid(): called after processing the input sheet to determine if processing of the sheet is valid
 
-* get_summary_messages_custom(), get_summary_sheet_columns(): used to generate content for the input sheet's processing summary
+* get_summary_messages_custom(), get_summary_sheet_columns(), get_processing_summary(): used to generate content for the input sheet's processing summary
 
-* write_helpe
+* write_helper_sheets(): used to generate sheets with CDB import data in the output workbook
 
+* get_error_messaages_custom(), get_error_sheet_columns(): used to generate content for the error sheet summary
 
-* InputHandler
-* InputColumnModel
-* OutputColumnModel
-* OutputObject
-* ItemInfoManager
-* ConnectedMenuManager
-* IdManager
-* NameVariantManager
-* Rack Manager
+## InputHandler
+
+## InputColumnModel
+## OutputColumnModel
+## OutputObject
+## ItemInfoManager
+## ConnectedMenuManager
+## IdManager
+## NameVariantManager
+## Rack Manager
 
 # Cable Import Script Implementation
 
