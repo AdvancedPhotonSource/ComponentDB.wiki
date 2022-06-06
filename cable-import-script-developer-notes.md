@@ -73,31 +73,31 @@ This is the most important class in the import script framework.  InputSheetHelp
 
 Some methods that might be overridden in subclasses include:
 
-* set_config_preimport(), set_config_workbook(): called to handle processing of config file options
+* _set_config_preimport(), set_config_workbook()_: called to handle processing of config file options
 
-* sheet_name(), sheet_number: return name and index of sheet in input workbook
+* _sheet_name(), sheet_number()_: return name and index of sheet in input workbook
 
-* item_name(): returns name of primary CDB domain handled by helper
+* _item_name()_: returns name of primary CDB domain handled by helper
 
-* get_header_row(), get_first_data_row(), get_last_data_row(): used to return row numbers for processing the input sheet
+* _get_header_row(), get_first_data_row(), get_last_data_row()_: used to return row numbers for processing the input sheet
 
-* generate_input_column_list(): returns list of InputColumnModels for input sheet format (more details below)
+* _generate_input_column_list()_: returns list of InputColumnModels for input sheet format (more details below)
 
-* generate_output_column_list(): returns list of OutputColumnModels comprising the output sheet format (more details below)
+* _generate_output_column_list()_: returns list of OutputColumnModels comprising the output sheet format (more details below)
 
-* generate_handler_list(): returns list of InputHandlers to assist with processing spreadhseet rows (more details below)
+* _generate_handler_list()_: returns list of InputHandlers to assist with processing spreadhseet rows (more details below)
 
-* pre_initialize_custom(), initialize_custom(): called before and after determining the first and last data rows in the sheet to perform initialization by reading data from input sheets or fetching data from CDB APIs
+* _pre_initialize_custom()_, initialize_custom(): called before and after determining the first and last data rows in the sheet to perform initialization by reading data from input sheets or fetching data from CDB APIs
 
-* handle_valid_row(): called after processing a row that is determined to be valid
+* _handle_valid_row()_: called after processing a row that is determined to be valid
 
-* input_is_valid(): called after processing the input sheet to determine if processing of the sheet is valid
+* _input_is_valid()_: called after processing the input sheet to determine if processing of the sheet is valid
 
-* get_summary_messages_custom(), get_summary_sheet_columns(), get_processing_summary(): used to generate content for the input sheet's processing summary
+* _get_summary_messages_custom(), get_summary_sheet_columns(), get_processing_summary()_: used to generate content for the input sheet's processing summary
 
-* write_helper_sheets(): used to generate sheets with CDB import data in the output workbook
+* _write_helper_sheets()_: used to generate sheets with CDB import data in the output workbook
 
-* get_error_messaages_custom(), get_error_sheet_columns(): used to generate content for the error sheet summary
+* _get_error_messaages_custom(), get_error_sheet_columns()_: used to generate content for the error sheet summary
 
 ## InputHandler
 
