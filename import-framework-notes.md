@@ -63,6 +63,70 @@ In addition to the core requirement to create a subclass of ImportHelperBase to 
 
 * _hierarchical domain object helper_ - The intermediate helper base class ImportHelperTreeViewBase is intended for hierarchical imports (like for locations and machine design hierarchy) and adds a tree view widget to the validation tab of the import helper for viewing the hierarchy to be created by the import process.  The intermediate class ImportHelperHierarchyBase provides support for parsing Ned's hierarchical spreadsheet format which uses multiple columns to show the indented levels of a hierarchy and is used in the machine hierarchy and location import formats.
 
+# Existing Import Helper Subclasses
+
+A list of import helper subclasses by domain is shown below.  One of these is probably a good starting point for adding a new import helper.
+
+## Technical System (Item Category)
+
+* _ImportHelperItemCategory_ - Core format for creating technical systems.
+
+## Function (Item Type)
+
+* _ImportHelperItemType_ - Core format for creating functions.
+
+## User
+
+* _ImportHelperUserInfo_ - Core format for creating user items.
+
+## User Group
+
+* _ImportHelperUserGroup_ - Core format for creating user groups.
+
+## Source
+
+* _ImportHelperSource_ - Core format for creating, updating, and deleting source items.
+
+## Location
+
+* _ImportHelperLocation_ - Hierarchical format for creating location items.
+
+## Connector Type
+
+* _ImportHelperConnectorType_ - Core format for creating connector type items.
+
+## Catalog
+
+* _ImportHelperCatalog_ - Core format for creating, updating, and deleting catalog items.
+* _ImportHelperCatalogAssembly_ - Format for creating assemblies of catalog items.
+* _ImportHelperCatalogPorts_ - Format for adding ports to catalog items.
+
+## Inventory
+
+* _ImportHelperInventory_ - Core format for creating, updating, and deleting inventory items.
+
+## Machine Design
+
+* _ImportHelperMachineHierarchy_ - Core hierarchical format for creating machine design items.
+* _ImportHelperMachineTemplateInstantiation_ - Format for creating machine items by instantiating templates.
+* _ImportHelperMachineAssignTemplate_ - Format for assigning templates to existing machine items.
+* _ImportHelperMachineItemUpdate_ - Format for updating machine items.
+
+## Cable Catalog
+
+* _ImportHelperCableCatalog_ - Core format for creating, updating, and deleting cable catalog items.
+* _ImportHelperCableCatalogConnectors_ - Format for adding, updating, or deleting connectors from cable catalog items.
+
+## Cable Inventory
+
+* _ImportHelperCableInventory_ - Core format for creating, updating, and deleting cable inventory items.
+
+## Cable Design
+
+* _ImportHelperCableDesign_ - Core format for creating, updating, and deleting cable design items.
+* _ImportHelperCableDesignConnections_ - Format for adding and editing cable design device connections.
+* _ImportHelperCableDesignPullList_ - Format for extracting pull list data.
+
 # Specific Import Framework Tasks
 
 The links below provide examples of how to accomplish specific tasks in the import framework.
