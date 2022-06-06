@@ -188,6 +188,7 @@ Adds messages to summary tab with number of existing/new connector types, existi
 ### output workbook sheets: write_helper_sheets()
 
 Adds the following sheets to the output workbook:
+
 * connector type import - using ConnectorTypeOutputObjects collected in ItemInfoManager output_connector_types
 * source item import - using SourceOutputObjects collected in ItemInfoManager output_objects_source
 * cable catalog item compare - using CableTypeOutputObjects collected in ItemInfoManager output_objects_cable_type_compare
@@ -226,14 +227,27 @@ The following InputHandler subclasses are employed by the CablesSheetHelper:
 
 ### row handling: handle_valid_row()
 
-
+* collects CableDesignOutputObjects for existing cable design items for generating sheet for comparing existing cable design items in output workbook
+* collects CableInventoryOutputObjects, one for each cable in the input sheet, for use in generating cable inventory import sheet in output workbook
+* collects CableDesignOutputObjects, one for each cable in the input sheet, for use in generating the cable design import sheet in the output workbook
 
 ### sheet level validation: input_is_valid()
 
+No sheet level validation is performed.
+
 ### summary information: get_summary_messages_custom(), get_summary_sheet_columns()
+
+Adds messages to summary sheet with number of existing/new cable designs, and values ignored in the End1/End2 port columns if the ignorePorts flag is set to true, along with a details column for each including the corresponding item names.
 
 ### output workbook sheets: write_helper_sheets()
 
 Adds the following sheets to the output workbook:
 
+* catalog port import - using CatalogPortOutputObjects collected in helper's list catalog_port_output_objects
+* cable inventory item import - using CableInventoryOutputObjects collected in ItemInfoManager output_objects_cable_inventory
+* cable design item compare - using CableDesignOutputObjects collected in ItemInfoManager output_objects_cable_design_compare
+* cable design item import - using CableDesignOutputObjects collected in helper's list of output_objects
+
 ### error summary information: get_error_messages_custom(), get_error_sheet_columns()
+
+Adds messages to error summary with number of missing and nonunique endpoint device names, along with details columns with corresponding item names.
