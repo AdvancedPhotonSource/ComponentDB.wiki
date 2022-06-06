@@ -200,15 +200,33 @@ Adds a message to error summary sheet with number of cable types specified in Ca
 
 ## CablesSheetHelper
 
-### initialization: pre_initialize_custom()
+### initialization: pre_initialize_custom(), initialize_custom()
 
-### initialization: initialize_custom()
+No special helper-level initialization is performed.  InputHandlers perform their own-specific initialization as described below.
 
 ### InputHandlers: generate_handler_list()
 
 The following InputHandler subclasses are employed by the CablesSheetHelper:
 
+* UniqueNameHandler - Checks that names for cable design items to be included in output workbook's import sheet are not duplicated within cables tab
+
+* NamedRangeHandler - Used for laying, voltage, owner, and location columns that the specified column value is valid for the corresponding excel named range
+
+* CableTypeValidForTechnicalSystemHandler - Validates that cable type name used in Cables sheet is valid for specified technical system
+
+* ConnectedMenuHandler - Uses ConnectedMenuManager and Excel named range data to validate that the values in the endpoint1 and endpoint2 A/N/S/U and E/T/P/M/C columns are valid (e.g., given the value in the preceding column)
+
+* DeviceAddressHandler - Validates that value in endpoint1 and endpoint2 address columns are valid given the location and E/T/P/M/C column values
+
+* CableDesignExistenceHandler - Retrieves information in initialization about existing cable design items via CDB API, uses to tag each cable as new or existing
+
+* EndpointHandler - Retrieves information in initialization about endpoint devices and rack/device relationships via CDB API, uses to validate that endpoint device names in End1 device and End2 device columns are valid and contained in the expected rack.
+
+* DevicePortHandler - Collects information from the End1 and End2 device and port columns for use in generating the catalog port import sheet in the output workbook
+
 ### row handling: handle_valid_row()
+
+
 
 ### sheet level validation: input_is_valid()
 
