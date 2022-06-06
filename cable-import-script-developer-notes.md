@@ -142,4 +142,27 @@ This utility class is also a wrapper around a two-level dictionary for managing 
 
 # Cable Import Script Implementation
 
-This section describes how the script uses the classes described above to process the input kabel workbook and generate the output workbook.
+This section describes how the classes introduced above are used in the script implementation by CableSpecsSheetHelper and CablesSheetHelper to facilitate processing data from the input sheet and generating content in the output workbook.
+
+## CableSpecsSheetHelper
+
+### initialization: pre_initialize_custom()
+
+This method performs the following actions:
+
+* determines technical system owner for invocation of script
+* finds column for specified technical system in CableTypes sheet, reads corresponding cable type names
+* finds header row for specified technical system in CableSpecs sheet, sets values for header, first, and last data rows accordingly
+
+### initialization: initialize_custom()
+
+* reads connector types utilized in the specified range of data in the CableSpecs sheet, retrieves information about existing CDB connector types via ItemInfoManager
+* reads cable types names used in the specified range of the CableSpecs sheet, retrieves information about existing CDB cable types via ItemInfoManager
+
+### InputHandlers
+
+
+
+### row handling: handle_valid_row()
+
+### sheet level validation: input_is_valid()
