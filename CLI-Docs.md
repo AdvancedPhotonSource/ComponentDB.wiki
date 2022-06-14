@@ -74,8 +74,8 @@ $ cdb-cli cdb-info # Equivalent to cdbInfo desribed above
 ```
 ### Using a specific command 
 ```sh
-cdb-cli --help # This will list all commands. 
-cdb-cli [command-name] --help 
+$ cdb-cli --help # This will list all commands. 
+$ cdb-cli [command-name] --help 
 ```
 
 ### Options
