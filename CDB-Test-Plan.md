@@ -61,3 +61,42 @@ The following tests are executed during the API Test.
 - Get cable design connections
 
 ## Selenium Test
+The script relies on chrome to perform the Selenium tests. Before the tests begin the `make test` attempts to download appropriate chromedriver to match with installed chrome browser on the system. 
+
+The following tests are executed during selenium test run: 
+- Create property type
+- Create catalog item
+- Machine design
+- Machine design export
+- Machine design import
+- Machine design details page
+- Machine pages
+- Browse by function pages
+- Browse by owner
+- Browse by location
+- Catalog pages
+- Catalog export
+- Catalog import
+- Cable catalog pages
+- Cable catalog detail page
+- Cable catalog export
+- Cable catalog import
+- Inventory pages
+- Inventory detail page
+- Inventory import
+- Cable inventory pages
+- Cable inventory detail page
+- Cable inventory import
+- Cable design pages
+- Cable design detail page
+- Cable design export
+- Cable design import
+- Source pages
+- Source export
+- Source import pages
+- User info pages
+- User info export
+- Connector type pages
+- Connector type export
+- Location pages
+
