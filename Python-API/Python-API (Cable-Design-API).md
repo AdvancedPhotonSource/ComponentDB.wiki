@@ -6,7 +6,7 @@ factory = CdbApiFactory(cdb_url)
 cable_design_api = factory.getCableDesignItemApi()
 ```
 
-## Fetch all cables (Optionally with connections)
+# Fetch all cables (Optionally with connections)
 
 Fetching all cables can be achieved by running `cable_design_api.get_cable_design_item_list()`. An optional argument `include_connections` can also be specified.
 
@@ -17,7 +17,7 @@ cables = cable_design_api.get_cable_design_item_list(include_connections=True)
 print(cables[-1].connection_list)
 ```
 
-### Sample Output
+## Sample Output
 ```
 [{'item_connector_name': '1',
  'md_connector_name': 'LB61_TO_A',
@@ -29,14 +29,14 @@ print(cables[-1].connection_list)
  'md_item_name': 'S05A:P2:BPP'}]
 ```
 
-## Add or update cable design with endpoints 
+# Add or update cable design with endpoints 
 
 Inteface and all arguments. 
 ```python
 cable_design_api.add_or_update_cable_design(**kwargs)
 ```
 
-### Arguments
+## Arguments
 - `id` (int): DB ID of the cable. When none specified, item will be created.
 - `name` (str): Cable design name.
 - `alternate_name` (str): Cable design alternate name.
@@ -51,7 +51,7 @@ cable_design_api.add_or_update_cable_design(**kwargs)
 - `end2_device_port_name` (str): Endpoint 2 device port name.
 - `end2_connector_name` (str): Endpoint 2 connector name.
 
-### Create a cable design 
+## Create a cable design 
 To create a cable design no `id` should be specified. All the required aruments must be provided such as name, technical system, project, and endpoints. 
 
 All commented out arguments are optional. 
@@ -74,7 +74,7 @@ cable_design = cable_design_api.add_or_update_cable_design(
     )
 ```
 
-### Update cable design
+## Update cable design
 
 To update a cable an ID must be provided. When updating only the provided variables will be used for update. With exception of endpoints, if new endpoint is provided new connector and port names must also be provided. 
 
@@ -85,13 +85,13 @@ cable_design = cable_design_api.add_or_update_cable_design(
 ```
 
 
-## Update cable design metadata 
+# Update cable design metadata 
 
 Cable design metadata could be updated using an object ItemDomainCableDesignMetadata. 
 
 This object includes cable design metadata fields. 
 
-### `ItemDomainCableDesignMetadata` Fields
+## `ItemDomainCableDesignMetadata` Fields
 
 - `cable_design_id`: int - ID of the cable design to update. 
 
@@ -120,7 +120,7 @@ Metadata fields:
 - `endpoint2_notes`: str
 - `endpoint2_drawing`: str
 
-### Usage
+## Usage
 
 ```python
 from cdbApi import ItemDomainCableDesignMetadata
