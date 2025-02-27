@@ -8,7 +8,7 @@ cable_design_api = factory.getCableDesignItemApi()
 
 ## Fetch all cables (Optionally with connections)
 
-Fetching all cables can be achieved by running `cable_design_api.get_cable_design_item_list()`. An optional argument to include connectors can also be specified.
+Fetching all cables can be achieved by running `cable_design_api.get_cable_design_item_list()`. An optional argument `include_connections` can also be specified.
 
 ```python
 cables = cable_design_api.get_cable_design_item_list(include_connections=True)
@@ -18,11 +18,12 @@ print(cables[-1].connection_list)
 ```
 
 ### Sample Output
-```json
+```
 [{'item_connector_name': '1',
  'md_connector_name': 'LB61_TO_A',
  'md_item_id': 177276,
- 'md_item_name': 'S04-DIAG:RR00:PP1'}, {'item_connector_name': '2',
+ 'md_item_name': 'S04-DIAG:RR00:PP1'}, 
+ {'item_connector_name': '2',
  'md_connector_name': 'TO_A',
  'md_item_id': 184709,
  'md_item_name': 'S05A:P2:BPP'}]
@@ -90,7 +91,7 @@ Cable design metadata could be updated using an object ItemDomainCableDesignMeta
 
 This object includes cable design metadata fields. 
 
-### ItemDomainCableDesignMetadata Fields
+### `ItemDomainCableDesignMetadata` Fields
 
 - `cable_design_id`: int - ID of the cable design to update. 
 
