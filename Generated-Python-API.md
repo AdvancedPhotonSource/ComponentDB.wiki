@@ -1,4 +1,4 @@
-Below is the full documentation with updates. In each update API call, any field whose name is exactly "id" is omitted for new items. For update objects (or fields whose names include "id" as a suffix such as cableDesignId, cdItemId, etc.), a random value is generated (using Python’s random module) to illustrate how one might provide a unique identifier. For new items, do not include any "id" field.
+Below is the complete updated documentation. In each example that updates an item (or uses fields ending in "Id"), we provide a literal random number (for example, 4321, 9876, 42, or 8765) rather than generating it with code. For new items, no field named exactly "id" is provided.
 
 ---
 
@@ -17,29 +17,29 @@ The Component Database API provides access to various types of data such as comp
 
 ## Table of Contents
 
-1. [Getting Started with CdbApiFactory](#getting-started-with-cdbapifactory)
-2. [Installation and Setup](#installation-and-setup)
-3. [Using the API Endpoints](#using-the-api-endpoints)
-   - [3.1 AppItemsApi](#31-appitemsapi)
-   - [3.2 CableCatalogItemsApi](#32-cablecatalogitemsapi)
-   - [3.3 CableDesignItemsApi](#33-cabledesignitemsapi)
-   - [3.4 ComponentCatalogItemsApi](#34-componentcatalogitemsapi)
-   - [3.5 ComponentInventoryItemsApi](#35-componentinventoryitemsapi)
-   - [3.6 ConnectorTypesApi](#36-connectortypesapi)
-   - [3.7 DomainApi](#37-domainapi)
-   - [3.8 DownloadsApi](#38-downloadsapi)
-   - [3.9 ItemApi](#39-itemapi)
-   - [3.10 LocationItemsApi](#310-locationitemsapi)
-   - [3.11 LogApi](#311-logapi)
-   - [3.12 MAARCItemsApi](#312-maarcitemsapi)
-   - [3.13 MachineDesignItemsApi](#313-machinedesignitemsapi)
-   - [3.14 PropertyTypeApi](#314-propertytypeapi)
-   - [3.15 PropertyValueApi](#315-propertyvalueapi)
-   - [3.16 SearchApi](#316-searchapi)
-   - [3.17 SourcesApi](#317-sourcesapi)
-   - [3.18 TestApi](#318-testapi)
-   - [3.19 UsersApi](#319-usersapi)
-4. [Error Handling](#error-handling)
+1. [Getting Started with CdbApiFactory](#getting-started-with-cdbapifactory)  
+2. [Installation and Setup](#installation-and-setup)  
+3. [Using the API Endpoints](#using-the-api-endpoints)  
+   - [3.1 AppItemsApi](#31-appitemsapi)  
+   - [3.2 CableCatalogItemsApi](#32-cablecatalogitemsapi)  
+   - [3.3 CableDesignItemsApi](#33-cabledesignitemsapi)  
+   - [3.4 ComponentCatalogItemsApi](#34-componentcatalogitemsapi)  
+   - [3.5 ComponentInventoryItemsApi](#35-componentinventoryitemsapi)  
+   - [3.6 ConnectorTypesApi](#36-connectortypesapi)  
+   - [3.7 DomainApi](#37-domainapi)  
+   - [3.8 DownloadsApi](#38-downloadsapi)  
+   - [3.9 ItemApi](#39-itemapi)  
+   - [3.10 LocationItemsApi](#310-locationitemsapi)  
+   - [3.11 LogApi](#311-logapi)  
+   - [3.12 MAARCItemsApi](#312-maarcitemsapi)  
+   - [3.13 MachineDesignItemsApi](#313-machinedesignitemsapi)  
+   - [3.14 PropertyTypeApi](#314-propertytypeapi)  
+   - [3.15 PropertyValueApi](#315-propertyvalueapi)  
+   - [3.16 SearchApi](#316-searchapi)  
+   - [3.17 SourcesApi](#317-sourcesapi)  
+   - [3.18 TestApi](#318-testapi)  
+   - [3.19 UsersApi](#319-usersapi)  
+4. [Error Handling](#error-handling)  
 5. [Additional Notes](#additional-notes)
 
 ---
@@ -68,7 +68,7 @@ else:
 cdb_api_factory.logOutUser()
 ```
 
-After authentication, retrieve each API interface using one‑line calls. For example:
+After authentication, retrieve each API interface with one‑line calls. For example:
 
 ```python
 app_api = cdb_api_factory.get_app_items_api()
@@ -93,7 +93,7 @@ Since authentication is performed via the factory’s interface, simply supply y
 
 ## 3. Using the API Endpoints
 
-Below are examples for each API class. In each section, the first code block stores the API instance in a variable, and subsequent examples create the input object and immediately pass it to the API call. When creating new items, do not provide a field named exactly "id". For update calls, fields with names ending in "Id" (such as cableDesignId, cdItemId, etc.) are given random sample values using Python’s random.randint.
+Below are examples for each API class. In each section, the first code block stores the API instance in a variable. For API calls that require an input object, the object is created and immediately passed to the API call within the same code block. When creating new items, do not provide a field named exactly "id". For update calls, fields ending with "Id" are assigned literal random values (for example, 4321, 9876, 42, or 8765).
 
 ### 3.1 AppItemsApi
 
@@ -251,16 +251,14 @@ except OpenAPIException as e:
 ```
 
 **Update Cable Design Metadata** (POST /api/CableDesignItems/CableDesignMetadataUpdate)  
-*Input: ItemDomainCableDesignMetadata*  
-Fields such as `cableDesignId` are update fields; here we generate a random id.
+*Input: ItemDomainCableDesignMetadata*
 
 ```python
 from cdbApi import ItemDomainCableDesignMetadata
-import random
 
 try:
     metadata_instance = ItemDomainCableDesignMetadata(
-        cableDesignId=random.randint(1000, 9999),
+        cableDesignId=4321,
         externalCableName="External Cable Name",
         importCableId="Import123",
         alternateCableId="Alt123",
@@ -296,14 +294,13 @@ except OpenAPIException as e:
 
 ```python
 from cdbApi import UpdateCableDesignAssignedItemInformation
-import random
 
 try:
     update_info = UpdateCableDesignAssignedItemInformation(
-        cdItemId=random.randint(1000, 9999),
-        cableTypeId=random.randint(1, 100),
+        cdItemId=4321,
+        cableTypeId=42,
         cableTypeName="New Cable Type",
-        inventoryId=random.randint(1000, 9999),
+        inventoryId=8765,
         inventoryTag="INV-5678",
         isInstalled=True
     )
@@ -317,14 +314,13 @@ except OpenAPIException as e:
 
 ```python
 from cdbApi import UpdateCableDesignAssignedItemInformation
-import random
 
 try:
     update_info = UpdateCableDesignAssignedItemInformation(
-        cdItemId=random.randint(1000, 9999),
-        cableTypeId=random.randint(1, 100),
+        cdItemId=4321,
+        cableTypeId=42,
         cableTypeName="",
-        inventoryId=random.randint(1000, 9999),
+        inventoryId=8765,
         inventoryTag="",
         isInstalled=False
     )
@@ -338,14 +334,13 @@ except OpenAPIException as e:
 
 ```python
 from cdbApi import UpdateCableDesignAssignedItemInformation
-import random
 
 try:
     update_info = UpdateCableDesignAssignedItemInformation(
-        cdItemId=random.randint(1000, 9999),
-        cableTypeId=random.randint(1, 100),
+        cdItemId=4321,
+        cableTypeId=42,
         cableTypeName="",
-        inventoryId=random.randint(1000, 9999),
+        inventoryId=8765,
         inventoryTag="New Inventory Tag",
         isInstalled=True
     )
@@ -359,14 +354,13 @@ except OpenAPIException as e:
 
 ```python
 from cdbApi import UpdateCableDesignAssignedItemInformation
-import random
 
 try:
     update_info = UpdateCableDesignAssignedItemInformation(
-        cdItemId=random.randint(1000, 9999),
-        cableTypeId=random.randint(1, 100),
+        cdItemId=4321,
+        cableTypeId=42,
         cableTypeName="",
-        inventoryId=random.randint(1000, 9999),
+        inventoryId=8765,
         inventoryTag="",
         isInstalled=True
     )
@@ -380,14 +374,13 @@ except OpenAPIException as e:
 
 ```python
 from cdbApi import UpdateCableDesignAssignedItemInformation
-import random
 
 try:
     update_info = UpdateCableDesignAssignedItemInformation(
-        cdItemId=random.randint(1000, 9999),
-        cableTypeId=random.randint(1, 100),
+        cdItemId=4321,
+        cableTypeId=42,
         cableTypeName="",
-        inventoryId=random.randint(1000, 9999),
+        inventoryId=8765,
         inventoryTag="",
         isInstalled=False
     )
@@ -401,14 +394,13 @@ except OpenAPIException as e:
 
 ```python
 from cdbApi import UpdateCableDesignAssignedItemInformation
-import random
 
 try:
     update_info = UpdateCableDesignAssignedItemInformation(
-        cdItemId=random.randint(1000, 9999),
-        cableTypeId=random.randint(1, 100),
+        cdItemId=4321,
+        cableTypeId=42,
         cableTypeName="",
-        inventoryId=random.randint(1000, 9999),
+        inventoryId=8765,
         inventoryTag="",
         isInstalled=True
     )
@@ -418,7 +410,8 @@ except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**Get Cable Design ID List** (POST /api/CableDesignItems/IdList)
+**Get Cable Design ID List** (POST /api/CableDesignItems/IdList)  
+*Input: ItemDomainCableDesignIdListRequest*
 
 ```python
 from cdbApi import ItemDomainCableDesignIdListRequest
@@ -435,14 +428,13 @@ except OpenAPIException as e:
 
 ```python
 from cdbApi import UpdateCableDesignAssignedItemInformation
-import random
 
 try:
     update_info = UpdateCableDesignAssignedItemInformation(
-        cdItemId=random.randint(1000, 9999),
-        cableTypeId=random.randint(1, 100),
+        cdItemId=4321,
+        cableTypeId=42,
         cableTypeName="Updated Cable Type Name",
-        inventoryId=random.randint(1000, 9999),
+        inventoryId=8765,
         inventoryTag="",
         isInstalled=True
     )
@@ -747,9 +739,7 @@ except OpenAPIException as e:
 ```
 
 **Update Item Status** (POST /api/Items/UpdateStatus/{itemId})  
-*Input: ItemStatusBasicObject*  
-- **status (str):** The new status.  
-- **effectiveFromDate (str):** ISO 8601 date-time string when the status becomes effective.
+*Input: ItemStatusBasicObject*
 
 ```python
 from cdbApi import ItemStatusBasicObject
@@ -937,7 +927,7 @@ except OpenAPIException as e:
 
 **Create MAARC Item** (PUT /api/MAARCItems/create)  
 *Input: NewMAARCInformation*  
-For new items, omit the field exactly named "id" (here, parentItemId is provided if needed).
+For new items, no field exactly named "id" is provided.
 
 ```python
 from cdbApi import NewMAARCInformation
@@ -950,7 +940,7 @@ try:
         itemProjectsList=[],        # List of project objects
         ownerUser=None,             # UserInfo object
         ownerGroup=None,            # UserGroup object
-        parentItemId=123,           # Provided since this is a related field
+        parentItemId=123,           # Provided as a relation
         parentElementName="Parent Element",
         experimentFilePath="/path/to/experiment",
         experimentName="Experiment X"
@@ -1091,16 +1081,15 @@ except OpenAPIException as e:
 
 **Promote Assembly Element to Machine** (POST /api/MachineDesignItems/PromoteMachineElement)  
 *Input: PromoteMachineElementInformation*  
-Generate random values for update fields.
+For example, we use literal numbers: parentMdItemId = 4321, assemblyElementId = 9876.
 
 ```python
 from cdbApi import PromoteMachineElementInformation
-import random
 
 try:
     promote_info = PromoteMachineElementInformation(
-        parentMdItemId=random.randint(1000, 9999),
-        assemblyElementId=random.randint(1000, 9999),
+        parentMdItemId=4321,
+        assemblyElementId=9876,
         newName="Promoted Element"
     )
     result = machine_design_api.promote_assembly_element_to_machine(promote_info)
@@ -1110,16 +1099,16 @@ except OpenAPIException as e:
 ```
 
 **Update Representing Assembly Element for Machine** (POST /api/MachineDesignItems/UpdateRepresentingAssemblyElementForMachine)  
-*Input: RepresentingAssemblyElementForMachineInformation*
+*Input: RepresentingAssemblyElementForMachineInformation*  
+For example, machineId = 4321, assemblyElementId = 9876.
 
 ```python
 from cdbApi import RepresentingAssemblyElementForMachineInformation
-import random
 
 try:
     update_info = RepresentingAssemblyElementForMachineInformation(
-        machineId=random.randint(1000, 9999),
-        assemblyElementId=random.randint(1000, 9999),
+        machineId=4321,
+        assemblyElementId=9876,
         templateMatchByNameForCustomBuild=True
     )
     result = machine_design_api.update_representing_assembly_element_for_machine(update_info)
@@ -1139,16 +1128,15 @@ except OpenAPIException as e:
 ```
 
 **Update Assigned Item** (POST /api/MachineDesignItems/UpdateAssignedItem)  
-Reuse the update_info from the previous update call if applicable.
+Here, reuse update_info with literal numbers.
 
 ```python
 from cdbApi import RepresentingAssemblyElementForMachineInformation
-import random
 
 try:
     update_info = RepresentingAssemblyElementForMachineInformation(
-        machineId=random.randint(1000, 9999),
-        assemblyElementId=random.randint(1000, 9999),
+        machineId=4321,
+        assemblyElementId=9876,
         templateMatchByNameForCustomBuild=True
     )
     result = machine_design_api.update_assigned_item(update_info)
@@ -1238,11 +1226,10 @@ except OpenAPIException as e:
 ```
 
 **Add Allowed Value** (PUT /api/PropertyTypes/ById/{id}/AllowedValue)  
-*Input: AllowedPropertyValue (do not pass a field exactly named "id")*
+*Input: AllowedPropertyValue* (do not pass a field named exactly "id")
 
 ```python
 from cdbApi import AllowedPropertyValue
-import random
 
 try:
     allowed_value = AllowedPropertyValue(
