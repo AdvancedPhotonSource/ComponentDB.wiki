@@ -1,7 +1,3 @@
-Below is the **complete, updated** documentation for the Python client. In addition to the previously requested changes (using the date format `%a %b %d 00:00:00 CDT %Y`, providing a code block for generating that format, and clarifying the allowed values for image scaling), this version **adds references for how to fetch and use supporting classes** (e.g., domains, categories, item types) needed by certain API calls.
-
----
-
 # Component Database API Python Client Documentation
 
 **Package Name:** ComponentDB-API  
@@ -39,7 +35,7 @@ The Component Database API provides access to various types of data such as comp
    - [3.17 SourcesApi](#317-sourcesapi)  
    - [3.18 TestApi](#318-testapi)  
    - [3.19 UsersApi](#319-usersapi)  
-4. [Fetching Supporting Classes](#fetching-supporting-classes)  
+4. [Fetching Supporting Classes (Technical Systems & Functions)](#fetching-supporting-classes)  
 5. [Error Handling](#error-handling)  
 6. [Additional Notes](#additional-notes)
 
@@ -108,8 +104,8 @@ app_api = cdb_api_factory.get_app_items_api()
 *Input: NewAppInformation*  
 - **name (str):** The name of the application.  
 - **description (str):** A brief description.  
-- **technicalSystemList (list):** List of associated technical system objects (see Section [4](#fetching-supporting-classes) on how to fetch these).  
-- **typeList (list):** List of associated type objects (also in Section [4](#fetching-supporting-classes)).
+- **technicalSystemList (list):** One or more **item category** objects (also known as **technical systems**).  
+- **typeList (list):** One or more **item type** objects (also known as **functions**).
 
 ```python
 from cdbApi import NewAppInformation
@@ -226,7 +222,7 @@ except OpenAPIException as e:
 **Add or Update Cable Design** (POST /api/CableDesignItems/CableDesignAddUpdate)  
 *Input: Cable design parameters.*  
 - For new items, do not pass any field named exactly `"id"`.  
-- If you need a cable type, itemProjectIds, or technical system references, see Section [4](#fetching-supporting-classes).
+- If you need a cable type or other references (e.g. technical systems), see [Section 4](#fetching-supporting-classes).
 
 ```python
 try:
@@ -309,8 +305,7 @@ except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**...**  
-*(Other update calls such as `clear_cable_type`, `update_assigned_inventory_name`, etc. follow the same pattern—see earlier documentation for code examples.)*
+*(Other update calls like `clear_cable_type`, `update_assigned_inventory_name`, `update_installation_status`, etc. follow a similar pattern. Refer to the preceding examples.)*
 
 ---
 
@@ -350,11 +345,9 @@ try:
         modelNumber="Model 001",
         alternateName="Alt X",
         description="Description for Catalog Item X",
-        # See Section [4](#fetching-supporting-classes) to learn
-        # how to fetch the items for technicalSystemList, functionList, etc.
-        technicalSystemList=[],  
-        functionList=[],         
-        itemProjectsList=[]      
+        technicalSystemList=[],  # item categories (technical systems)
+        functionList=[],         # item types (functions)
+        itemProjectsList=[]
     )
     catalog = catalog_items_api.create_catalog(new_catalog_info)
     print("Catalog Item Created:", catalog)
@@ -456,18 +449,27 @@ except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**Get Item Category by ID** (GET /api/Domains/Category/ById/{id})
+**Get Item Category by ID** (GET /api/Domains/Category/ById/{id})  
+*(Remember that item categories are also known as **technical systems**.)*
 
 ```python
 try:
     category = domain_api.get_item_category_by_id(10)
-    print("Item Category by ID:", category)
+    print("Item Category (Tech System) by ID:", category)
 except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**...**  
-*(Other domain operations such as `get_item_category_allowed_types`, `get_item_type_by_id`, `get_domain_category_list`, etc. are similar.)*
+**Get Item Type by ID** (GET /api/Domains/Type/ById/{id})  
+*(Item types are also known as **functions**.)*
+
+```python
+try:
+    item_type = domain_api.get_item_type_by_id(20)
+    print("Item Type (Function) by ID:", item_type)
+except OpenAPIException as e:
+    print(cdb_api_factory.parseApiException(e))
+```
 
 ---
 
@@ -518,7 +520,7 @@ except OpenAPIException as e:
 
 **Update Item Status** (POST /api/Items/UpdateStatus/{itemId})  
 *Input: ItemStatusBasicObject*  
-The date format for `effectiveFromDate` should be `%a %b %d 00:00:00 CDT %Y`.
+Dates should be in the format `%a %b %d 00:00:00 CDT %Y`.
 
 ```python
 from cdbApi import ItemStatusBasicObject
@@ -680,7 +682,7 @@ except OpenAPIException as e:
 
 **Create MAARC Item** (PUT /api/MAARCItems/create)  
 *Input: NewMAARCInformation*  
-For new items, do not pass a field exactly named `"id"`.
+For new items, do not pass a field named exactly `"id"`.
 
 ```python
 from cdbApi import NewMAARCInformation
@@ -753,7 +755,7 @@ try:
         name="Control Element",
         alternateName="Ctrl-01",
         description="Control element description",
-        projectId=202  # e.g. from item_project references
+        projectId=202
     )
     control_element = machine_design_api.create_control_element(new_control)
     print("Created Control Element:", control_element)
@@ -780,8 +782,7 @@ except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**...**  
-*(Other calls like `promote_assembly_element_to_machine`, `unassign_template_from_machine_element`, etc. follow similar patterns.)*
+*(Other advanced calls like `promote_assembly_element_to_machine`, `unassign_template_from_machine_element`, etc. follow a similar pattern.)*
 
 ---
 
@@ -867,7 +868,7 @@ except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**Add or Update Property Value Metadata by Map** (POST /api/PropertyValues/ById/{id}/AddUpdateMetadata)**
+**Add or Update Property Value Metadata by Map** (POST /api/PropertyValues/ById/{id}/AddUpdateMetadata)
 
 ```python
 try:
@@ -1033,36 +1034,33 @@ except OpenAPIException as e:
 
 ---
 
-## 4. Fetching Supporting Classes
+## 4. Fetching Supporting Classes (Technical Systems & Functions)
 
-Many endpoints require references to **existing objects**, such as domain categories, item projects, item types, or user info. Below are some common ways to fetch them:
+Many endpoints require references to **item categories** (technical systems) or **item types** (functions). Below are some common ways to fetch them:
 
-1. **Item Categories and Item Types**  
-   - Use the **DomainApi** to fetch item categories or types.  
-   - For example, `domain_api.get_item_category_by_id(10)` or `domain_api.get_domain_type_list(1)`.  
-   - Then include these objects in the list passed to your new item.
+1. **Item Categories / Technical Systems**  
+   - Use **DomainApi** to fetch categories:  
+     ```python
+     domain_api.get_item_category_by_id(10)
+     domain_api.get_domain_category_list(domain_id)
+     ```  
+   - These can be included in calls such as `technicalSystemList=[...]` or `technicalSystemIds=[...]`.
 
-2. **Entity Types**  
-   - Use `domain_api.get_allowed_entity_type_list(domain_id)` to retrieve possible entity types for a given domain.  
-   - Use these objects in calls such as creating new MAARC items or setting entity types for a domain object.
+2. **Item Types / Functions**  
+   - Use **DomainApi** to fetch item types:  
+     ```python
+     domain_api.get_item_type_by_id(20)
+     domain_api.get_domain_type_list(domain_id)
+     ```  
+   - These can be included in calls such as `functionList=[...]` or `typeList=[...]`.
 
-3. **Users and Groups**  
-   - Use **UsersApi** to fetch user info (e.g. `users_api.get_user_by_username("john_doe")`) or a group (e.g. `users_api.get_group_by_name("Admins")`).  
-   - Pass these as `ownerUser` or `ownerGroup` in advanced item creation (e.g. MAARC items).
+3. **Other references**  
+   - **Projects** can be found via `SearchApi` or by scanning items in `ItemApi`.
+   - **Users** or **Groups** can be found via `UsersApi`.
+   - **Connector types** can be found via `ConnectorTypesApi`.
+   - **Property types** can be found via `PropertyTypeApi`.
 
-4. **Projects**  
-   - Use **ItemApi** or **DomainApi** to find items that represent projects (or `search_api.search_entities(...)` if your CDB is configured that way).  
-   - The results can then be included in a `projectId` list (e.g. `itemProjectIds=[...]`).
-
-5. **Connector Types**  
-   - Use **ConnectorTypesApi** to fetch all connector types: `get_connector_type_list()`.  
-   - This is useful if you need to specify a connector in a cable or machine design.
-
-6. **Property Types**  
-   - Use **PropertyTypeApi** to fetch property types: `property_type_api.get_all()`, or by ID with `get_property_type_by_id(...)`.  
-   - Also, you can add allowed values with `add_allowed_value(...)`.
-
-These references allow you to supply the correct IDs or object references when creating or modifying items through the various endpoints. In short, if an endpoint requires something like “list of category objects,” you can retrieve them first via DomainApi or SearchApi.
+Once retrieved, you pass the resulting object(s) or IDs into the relevant request body or parameter.  
 
 ---
 
@@ -1099,11 +1097,11 @@ print(date_string)
 # Example output: Sat Mar 01 00:00:00 CDT 2025
 ```
 
-- **Image Scaling Values:** When calling endpoints like `get_image(imageName, scaling)`, the allowed scaling values are `"scaled"`, `"thumbnail"`, or `"original"`.  
 - **Method and Model Naming:** Method names (e.g., `create_app`, `get_item_by_id`) and model class names (e.g., `NewInventoryInformation`, `ItemDomainMachineDesign`) are generated from the OpenAPI definition, providing an abstraction over raw HTTP calls.  
+- **Image Scaling Values:** When calling `get_image(imageName, scaling)`, the allowed scaling values are `"scaled"`, `"thumbnail"`, or `"original"`.  
 - **Customization:** The generated client is fully customizable. You can extend models, add request interceptors, or modify the configuration as needed.  
 - **Reference:** For a full list of endpoints and model details, refer to your local OpenAPI document or the compiled specification for **version 3.16.1.dev1**.
 
 ---
 
-This **complete guide** reflects the newest updates: it uses the date format `%a %b %d 00:00:00 CDT %Y`, includes a snippet on generating that string, clarifies the allowed values for image scaling, and **explains how to fetch supporting classes** (domains, categories, item types, etc.) needed in various endpoints.
+This documentation fully covers usage for **version 3.16.1.dev1** of the Python client, clarifies how item types are also known as **functions**, item categories are also known as **technical systems**, and includes references for fetching the supporting classes needed for these fields.
