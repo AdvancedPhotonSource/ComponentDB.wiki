@@ -1,4 +1,4 @@
-Below is the full documentation for the Component Database API Python Client. This documentation shows how to instantiate the factory, authenticate, and then use each API (with each API section starting by storing its instance in a variable). All endpoints are shown in separate code blocks for clarity.
+Below is the full documentation with the Table of Contents updated to reference only local sections.
 
 ---
 
@@ -46,18 +46,19 @@ The Component Database API provides access to various types of data such as comp
 
 ## 1. Getting Started with CdbApiFactory
 
-Before using any API endpoints, you must create a factory instance and authenticate your user.
+Before using any API endpoints, you must create a factory instance, authenticate your user, and import the exception type. Add the following to your initialization code:
 
 ```python
 from CdbApiFactory import CdbApiFactory
+from cdbApi import OpenAPIException
 
 # Create the factory instance with your API's base URL.
 cdb_api_factory = CdbApiFactory('https://cdb-url')
 
-# Authenticate the user. This call will raise an exception if authentication fails.
+# Authenticate the user. This call will raise an OpenAPIException if authentication fails.
 cdb_api_factory.authenticateUser(username="your_username", password="your_password")
 
-# For long-running processes, you can verify that the token remains valid.
+# For long-running processes, verify that the token remains valid.
 if cdb_api_factory.testAuthenticated():
     print("Authentication is valid!")
 else:
@@ -67,7 +68,7 @@ else:
 cdb_api_factory.logOutUser()
 ```
 
-After authentication, you can retrieve each API interface using simple one‑line calls. For example:
+After authentication, retrieve each API interface using simple one‑line calls. For example:
 
 ```python
 app_api = cdb_api_factory.get_app_items_api()
@@ -92,9 +93,7 @@ Since authentication is performed via the factory’s interface, you only need t
 
 ## 3. Using the API Endpoints
 
-Below are examples for each API class. In each section, the first code block stores the API instance in a variable, and subsequent code blocks use that variable.
-
----
+Below are examples for each API class. In each section, the first code block stores the API instance into a variable, and subsequent code blocks use that variable. All exceptions are caught as OpenAPIException.
 
 ### 3.1 AppItemsApi
 
@@ -119,7 +118,7 @@ new_app = NewAppInformation(
 try:
     created_app = app_api.create_app(new_app)
     print("Created App Item:", created_app)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -139,7 +138,7 @@ catalog_api = cdb_api_factory.get_cable_catalog_items_api()
 try:
     catalog_list = catalog_api.get_cable_catalog_item_list()
     print("Cable Catalog Item List:", catalog_list)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -149,7 +148,7 @@ except Exception as e:
 try:
     catalog_item = catalog_api.get_cable_catalog_item_by_id(100)
     print("Cable Catalog Item by ID:", catalog_item)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -159,7 +158,7 @@ except Exception as e:
 try:
     catalog_item = catalog_api.get_cable_catalog_item_by_name("CableName")
     print("Cable Catalog Item by Name:", catalog_item)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -179,7 +178,7 @@ cable_design_api = cdb_api_factory.get_cable_design_items_api()
 try:
     metadata = cable_design_api.get_cable_design_metadata(10)
     print("Cable Design Metadata:", metadata)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -189,7 +188,7 @@ except Exception as e:
 try:
     connection_list = cable_design_api.get_cable_design_connection_list(10)
     print("Cable Design Connection List:", connection_list)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -199,7 +198,7 @@ except Exception as e:
 try:
     design_list = cable_design_api.get_cable_design_item_list(includeConnections=False)
     print("Cable Design Item List:", design_list)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -209,7 +208,7 @@ except Exception as e:
 try:
     design_item = cable_design_api.get_cable_design_item_by_id(20)
     print("Cable Design Item by ID:", design_item)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -219,7 +218,7 @@ except Exception as e:
 try:
     design_item = cable_design_api.get_cable_design_item_by_name("DesignName")
     print("Cable Design Item by Name:", design_item)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -234,7 +233,7 @@ try:
         end2MachineDesignId=302, end2DevicePortName="DP2", end2ConnectorName="C2"
     )
     print("Cable Design:", cable_design)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -245,7 +244,7 @@ try:
     # Assume metadata_instance is an instance of the metadata model.
     updated_metadata = cable_design_api.update_cable_design_metadata(metadata_instance)
     print("Updated Cable Design Metadata:", updated_metadata)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -255,7 +254,7 @@ except Exception as e:
 try:
     result = cable_design_api.update_cable_type_id(cable_design_assigned_item_info)
     print("Updated Cable Type ID:", result)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -265,7 +264,7 @@ except Exception as e:
 try:
     result = cable_design_api.clear_cable_type(cable_design_assigned_item_info)
     print("Cleared Cable Type:", result)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -275,7 +274,7 @@ except Exception as e:
 try:
     result = cable_design_api.update_assigned_inventory_name(cable_design_assigned_item_info)
     print("Updated Assigned Inventory Name:", result)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -285,7 +284,7 @@ except Exception as e:
 try:
     result = cable_design_api.update_assigned_inventory_id(cable_design_assigned_item_info)
     print("Updated Assigned Inventory ID:", result)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -295,7 +294,7 @@ except Exception as e:
 try:
     result = cable_design_api.clear_assigned_inventory(cable_design_assigned_item_info)
     print("Cleared Assigned Inventory:", result)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -305,7 +304,7 @@ except Exception as e:
 try:
     result = cable_design_api.update_installation_status(cable_design_assigned_item_info)
     print("Updated Installation Status:", result)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -315,7 +314,7 @@ except Exception as e:
 try:
     id_list = cable_design_api.get_cable_design_id_list(request_obj)
     print("Cable Design ID List:", id_list)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -325,7 +324,7 @@ except Exception as e:
 try:
     result = cable_design_api.update_cable_type_name(cable_design_assigned_item_info)
     print("Updated Cable Type Name:", result)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -345,7 +344,7 @@ catalog_items_api = cdb_api_factory.get_component_catalog_items_api()
 try:
     element = catalog_items_api.add_catalog_element(123, new_catalog_element_info)
     print("Catalog Element Added:", element)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -355,7 +354,7 @@ except Exception as e:
 try:
     catalog = catalog_items_api.create_catalog(new_catalog_info)
     print("Catalog Item Created:", catalog)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -385,7 +384,7 @@ new_inventory = NewInventoryInformation(
 try:
     created_inventory = inventory_api.create_inventory(new_inventory)
     print("Created Inventory Item:", created_inventory)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -405,7 +404,7 @@ connector_api = cdb_api_factory.get_connector_types_api()
 try:
     connector_types = connector_api.get_connector_type_list()
     print("Connector Types:", connector_types)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -415,7 +414,7 @@ except Exception as e:
 try:
     connector = connector_api.get_connector_type_by_id(5)
     print("Connector Type by ID:", connector)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -425,7 +424,7 @@ except Exception as e:
 try:
     connector = connector_api.get_connector_type_by_name("TypeName")
     print("Connector Type by Name:", connector)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -435,7 +434,7 @@ except Exception as e:
 try:
     id_list = connector_api.get_connector_type_id_list(request_obj)
     print("Connector Type ID List:", id_list)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -455,7 +454,7 @@ domain_api = cdb_api_factory.get_domain_api()
 try:
     allowed_types = domain_api.get_allowed_entity_type_list(1)
     print("Allowed Entity Types:", allowed_types)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -465,7 +464,7 @@ except Exception as e:
 try:
     domain_types = domain_api.get_domain_type_list(1)
     print("Domain Types:", domain_types)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -475,7 +474,7 @@ except Exception as e:
 try:
     category = domain_api.get_item_category_by_id(10)
     print("Item Category by ID:", category)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -485,7 +484,7 @@ except Exception as e:
 try:
     allowed_categories = domain_api.get_item_category_allowed_types(10)
     print("Allowed Categories for Item Category:", allowed_categories)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -495,7 +494,7 @@ except Exception as e:
 try:
     item_type = domain_api.get_item_type_by_id(20)
     print("Item Type by ID:", item_type)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -505,7 +504,7 @@ except Exception as e:
 try:
     allowed_item_types = domain_api.get_item_type_allowed_types(20)
     print("Allowed Categories for Item Type:", allowed_item_types)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -515,7 +514,7 @@ except Exception as e:
 try:
     domains = domain_api.get_domain_list()
     print("Domain List:", domains)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -525,7 +524,7 @@ except Exception as e:
 try:
     domain = domain_api.get_domain_by_id(1)
     print("Domain by ID:", domain)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -535,7 +534,7 @@ except Exception as e:
 try:
     domain = domain_api.get_domain_by_name("DomainName")
     print("Domain by Name:", domain)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -545,7 +544,7 @@ except Exception as e:
 try:
     domain_categories = domain_api.get_domain_category_list(1)
     print("Domain Category List:", domain_categories)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -565,7 +564,7 @@ downloads_api = cdb_api_factory.get_downloads_api()
 try:
     image_data = downloads_api.get_image("sample_image.png", "medium")
     print("Downloaded image data.")
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -575,7 +574,7 @@ except Exception as e:
 try:
     file_data = downloads_api.get_download_by_property_value_id(50)
     print("Downloaded File Data:", file_data)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -595,7 +594,7 @@ item_api = cdb_api_factory.get_item_api()
 try:
     item = item_api.get_item_by_id(123)
     print("Item Details:", item)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -611,7 +610,7 @@ status_update = ItemStatusBasicObject(
 try:
     updated_status = item_api.update_item_status(123, status_update)
     print("Updated Status:", updated_status)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -621,7 +620,7 @@ except Exception as e:
 try:
     result = item_api.upload_document(123, file_upload_obj)
     print("Document Uploaded:", result)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -631,7 +630,7 @@ except Exception as e:
 try:
     result = item_api.upload_image(123, file_upload_obj)
     print("Image Uploaded:", result)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -641,7 +640,7 @@ except Exception as e:
 try:
     item_api.delete_item_by_id(123)
     print("Item deleted successfully.")
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -661,7 +660,7 @@ location_api = cdb_api_factory.get_location_items_api()
 try:
     locations = location_api.get_location_items_by_name("Warehouse")
     print("Location Items:", locations)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -671,7 +670,7 @@ except Exception as e:
 try:
     loc_list = location_api.get_location_item_list()
     print("Location Item List:", loc_list)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -681,7 +680,7 @@ except Exception as e:
 try:
     inventory_here = location_api.get_inventory_located_here(5)
     print("Inventory Located Here:", inventory_here)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -691,7 +690,7 @@ except Exception as e:
 try:
     updated_location = location_api.update_location_parent(10, 20)
     print("Updated Location Parent:", updated_location)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -711,7 +710,7 @@ log_api = cdb_api_factory.get_log_api()
 try:
     logs = log_api.get_successful_login_log()
     print("Successful Login Logs:", logs)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -721,7 +720,7 @@ except Exception as e:
 try:
     warnings = log_api.get_unsuccessful_login_log()
     print("Unsuccessful Login Logs:", warnings)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -741,7 +740,7 @@ maarc_api = cdb_api_factory.get_maarc_items_api()
 try:
     item = maarc_api.get_maarc_item_by_name("UniqueItemName")
     print("MAARC Item:", item)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -751,7 +750,7 @@ except Exception as e:
 try:
     relationships = maarc_api.get_maarc_connection_relationship_list(100)
     print("MAARC Connection Relationship List:", relationships)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -761,7 +760,7 @@ except Exception as e:
 try:
     item = maarc_api.get_maarc_item_by_unique_attributes("Name", "ExpName", "/path/to/file")
     print("MAARC Item by Unique Attributes:", item)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -771,7 +770,7 @@ except Exception as e:
 try:
     item = maarc_api.get_maarc_item_by_id(100)
     print("MAARC Item by ID:", item)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -781,7 +780,7 @@ except Exception as e:
 try:
     relationship = maarc_api.create_maarc_relationship(100, 200)
     print("MAARC Relationship Created:", relationship)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -791,7 +790,7 @@ except Exception as e:
 try:
     created_maarc = maarc_api.create(new_maarc_info)
     print("Created MAARC Item:", created_maarc)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -811,7 +810,7 @@ machine_design_api = cdb_api_factory.get_machine_design_items_api()
 try:
     connectors = machine_design_api.get_machine_design_connector_list(10)
     print("Machine Design Connector List:", connectors)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -821,7 +820,7 @@ except Exception as e:
 try:
     design_list = machine_design_api.get_machine_design_item_list()
     print("Machine Design Item List:", design_list)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -831,7 +830,7 @@ except Exception as e:
 try:
     design_item = machine_design_api.get_machine_design_item_by_id(10)
     print("Machine Design Item by ID:", design_item)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -841,7 +840,7 @@ except Exception as e:
 try:
     hierarchy = machine_design_api.get_control_hierarchy_for_machine_element(10)
     print("Control Hierarchy:", hierarchy)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -851,7 +850,7 @@ except Exception as e:
 try:
     items = machine_design_api.get_machine_design_items_by_name("MachineName")
     print("Machine Design Items by Name:", items)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -861,7 +860,7 @@ except Exception as e:
 try:
     items = machine_design_api.get_machine_design_items_by_name_pattern("Pattern")
     print("Machine Design Items by Name Pattern:", items)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -871,7 +870,7 @@ except Exception as e:
 try:
     hierarchy = machine_design_api.get_housing_hierarchy_by_id(10)
     print("Housing Hierarchy:", hierarchy)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -881,7 +880,7 @@ except Exception as e:
 try:
     results = machine_design_api.get_detailed_md_search_results("search text")
     print("Detailed MD Search Results:", results)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -899,7 +898,7 @@ new_control = NewMachinePlaceholderOptions(
 try:
     control_element = machine_design_api.create_control_element(new_control)
     print("Created Control Element:", control_element)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -909,7 +908,7 @@ except Exception as e:
 try:
     relationship = machine_design_api.create_control_relationship(new_control_relationship_info)
     print("Created Control Relationship:", relationship)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -919,7 +918,7 @@ except Exception as e:
 try:
     result = machine_design_api.move_machine(10, 20)
     print("Moved Machine:", result)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -929,7 +928,7 @@ except Exception as e:
 try:
     result = machine_design_api.promote_assembly_element_to_machine(promote_info)
     print("Promoted Assembly Element:", result)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -939,7 +938,7 @@ except Exception as e:
 try:
     result = machine_design_api.update_representing_assembly_element_for_machine(update_info)
     print("Updated Representing Assembly Element:", result)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -949,7 +948,7 @@ except Exception as e:
 try:
     result = machine_design_api.unassign_template_from_machine_element(10)
     print("Unassigned Template from Machine Element:", result)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -959,7 +958,7 @@ except Exception as e:
 try:
     result = machine_design_api.update_assigned_item(update_info)
     print("Updated Assigned Item:", result)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -969,7 +968,7 @@ except Exception as e:
 try:
     result = machine_design_api.clear_assigned_item(10)
     print("Cleared Assigned Item:", result)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -983,73 +982,73 @@ _First, obtain the PropertyType API instance:_
 property_type_api = cdb_api_factory.get_property_type_api()
 ```
 
-**Get All Property Types** (GET /api/PropertyTypes/all)
+**Example: Get All Property Types** (GET /api/PropertyTypes/all)
 
 ```python
 try:
     types = property_type_api.get_all()
     print("All Property Types:", types)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**Get Inventory Status Property Type** (GET /api/PropertyTypes/inventoryStatusPropertyType)
+**Example: Get Inventory Status Property Type** (GET /api/PropertyTypes/inventoryStatusPropertyType)
 
 ```python
 try:
     inv_status = property_type_api.get_inventory_status_property_type()
     print("Inventory Status Property Type:", inv_status)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**Get Property Type by ID** (GET /api/PropertyTypes/ById/{id})
+**Example: Get Property Type by ID** (GET /api/PropertyTypes/ById/{id})
 
 ```python
 try:
     prop_type = property_type_api.get_property_type_by_id(1)
     print("Property Type by ID:", prop_type)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**Get Cable Inventory Status Property Type** (GET /api/PropertyTypes/cableInventoryStatusPropertyType)
+**Example: Get Cable Inventory Status Property Type** (GET /api/PropertyTypes/cableInventoryStatusPropertyType)
 
 ```python
 try:
     cable_status = property_type_api.get_cable_inventory_status_property_type()
     print("Cable Inventory Status Property Type:", cable_status)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**Get Control Interface to Parent Property Type** (GET /api/PropertyTypes/controlInterfaceToParentPropertyType)
+**Example: Get Control Interface to Parent Property Type** (GET /api/PropertyTypes/controlInterfaceToParentPropertyType)
 
 ```python
 try:
     control_prop = property_type_api.get_control_interface_to_parent_property_type()
     print("Control Interface to Parent Property Type:", control_prop)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**Get Property Type by Name** (GET /api/PropertyTypes/ByName/{name})
+**Example: Get Property Type by Name** (GET /api/PropertyTypes/ByName/{name})
 
 ```python
 try:
     prop_type = property_type_api.get_property_type_by_name("Status")
     print("Property Type by Name:", prop_type)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**Add Allowed Value** (PUT /api/PropertyTypes/ById/{id}/AllowedValue)
+**Example: Add Allowed Value** (PUT /api/PropertyTypes/ById/{id}/AllowedValue)
 
 ```python
 try:
     result = property_type_api.add_allowed_value(1, allowed_value)
     print("Added Allowed Value:", result)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -1063,73 +1062,73 @@ _First, obtain the PropertyValue API instance:_
 property_value_api = cdb_api_factory.get_property_value_api()
 ```
 
-**Get Property Values by Property Type ID** (GET /api/PropertyValues/ByPropertyTypeId/{propertyTypeId})
+**Example: Get Property Values by Property Type ID** (GET /api/PropertyValues/ByPropertyTypeId/{propertyTypeId})
 
 ```python
 try:
     values = property_value_api.get_property_values_by_property_type_id(1)
     print("Property Values by Type ID:", values)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**Get Property Values by Type ID and Value** (GET /api/PropertyValues/ByPropertyTypeId/{propertyTypeId}/AndValue/{propertyValue})
+**Example: Get Property Values by Type ID and Value** (GET /api/PropertyValues/ByPropertyTypeId/{propertyTypeId}/AndValue/{propertyValue})
 
 ```python
 try:
     values = property_value_api.get_property_values_by_property_type_id_and_value(1, "Active")
     print("Property Values by Type ID and Value:", values)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**Get Property Value History** (GET /api/PropertyValues/ById/{id}/History)
+**Example: Get Property Value History** (GET /api/PropertyValues/ById/{id}/History)
 
 ```python
 try:
     history = property_value_api.get_property_value_history(5)
     print("Property Value History:", history)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**Get Property Value Metadata** (GET /api/PropertyValues/ById/{id}/Metadata)
+**Example: Get Property Value Metadata** (GET /api/PropertyValues/ById/{id}/Metadata)
 
 ```python
 try:
     metadata = property_value_api.get_property_value_metadata(5)
     print("Property Value Metadata:", metadata)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**Get a Property Value** (GET /api/PropertyValues/ById/{id})
+**Example: Get a Property Value** (GET /api/PropertyValues/ById/{id})
 
 ```python
 try:
     prop_val = property_value_api.get_property_value(5)
     print("Property Value:", prop_val)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**Delete a Property Value** (DELETE /api/PropertyValues/DeleteById/{propertyValueId})
+**Example: Delete a Property Value** (DELETE /api/PropertyValues/DeleteById/{propertyValueId})
 
 ```python
 try:
     property_value_api.delete_property_by_id(5)
     print("Property Value deleted successfully.")
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**Add or Update Property Value Metadata by Map** (POST /api/PropertyValues/ById/{id}/AddUpdateMetadata)
+**Example: Add or Update Property Value Metadata by Map** (POST /api/PropertyValues/ById/{id}/AddUpdateMetadata)
 
 ```python
 try:
     metadata_list = property_value_api.add_or_update_property_value_metadata_by_map(5, {"key": "value"})
     print("Updated Metadata:", metadata_list)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -1143,7 +1142,7 @@ _First, obtain the Search API instance:_
 search_api = cdb_api_factory.get_search_api()
 ```
 
-**Search Entities** (POST /api/Search/Entities)
+**Example: Search Entities** (POST /api/Search/Entities)
 
 ```python
 from cdbApi import SearchEntitiesOptions
@@ -1165,11 +1164,10 @@ search_options = SearchEntitiesOptions(
     includeUser=True,
     includeUserGroup=True
 )
-
 try:
     results = search_api.search_entities(search_options)
     print("Search Results:", results)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -1183,43 +1181,43 @@ _First, obtain the Sources API instance:_
 sources_api = cdb_api_factory.get_sources_api()
 ```
 
-**Get Source List** (GET /api/Sources/all)
+**Example: Get Source List** (GET /api/Sources/all)
 
 ```python
 try:
     sources = sources_api.get_source_list()
     print("Sources:", sources)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**Get Source by ID** (GET /api/Sources/ById/{id})
+**Example: Get Source by ID** (GET /api/Sources/ById/{id})
 
 ```python
 try:
     source = sources_api.get_source_by_id(1)
     print("Source by ID:", source)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**Get Source by Name** (GET /api/Sources/ByName/{name})
+**Example: Get Source by Name** (GET /api/Sources/ByName/{name})
 
 ```python
 try:
     source = sources_api.get_source_by_name("SourceName")
     print("Source by Name:", source)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**Get Source ID List** (POST /api/Sources/IdList)
+**Example: Get Source ID List** (POST /api/Sources/IdList)
 
 ```python
 try:
     id_list = sources_api.get_source_id_list(request_obj)
     print("Source ID List:", id_list)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -1233,33 +1231,33 @@ _First, obtain the Test API instance:_
 test_api = cdb_api_factory.get_test_api()
 ```
 
-**Verify Authentication** (GET /api/Test/Auth)
+**Example: Verify Authentication** (GET /api/Test/Auth)
 
 ```python
 try:
     auth_status = test_api.verify_authenticated_1()
     print("Authenticated Test:", auth_status)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**Verify Connection (No-Auth)** (GET /api/Test/NoAuth)
+**Example: Verify Connection (No-Auth)** (GET /api/Test/NoAuth)
 
 ```python
 try:
     connection_status = test_api.verify_connection()
     print("No-Auth Test:", connection_status)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**Get Sample Error Message** (GET /api/Test/SampleErrorMessage)
+**Example: Get Sample Error Message** (GET /api/Test/SampleErrorMessage)
 
 ```python
 try:
     error_message = test_api.get_sample_error_message()
     print("Sample Error Message:", error_message)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -1273,43 +1271,43 @@ _First, obtain the Users API instance:_
 users_api = cdb_api_factory.get_users_api()
 ```
 
-**Get All Users** (GET /api/Users/all)
+**Example: Get All Users** (GET /api/Users/all)
 
 ```python
 try:
     users = users_api.get_all_1()
     print("All Users:", users)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**Get User by Username** (GET /api/Users/ByUsername/{username})
+**Example: Get User by Username** (GET /api/Users/ByUsername/{username})
 
 ```python
 try:
     user = users_api.get_user_by_username("john_doe")
     print("User Info:", user)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**Get All Groups** (GET /api/Users/allGroups)
+**Example: Get All Groups** (GET /api/Users/allGroups)
 
 ```python
 try:
     groups = users_api.get_all_groups()
     print("All Groups:", groups)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-**Get Group by Name** (GET /api/Users/ByGroupName/{groupName})
+**Example: Get Group by Name** (GET /api/Users/ByGroupName/{groupName})
 
 ```python
 try:
     group = users_api.get_group_by_name("Admins")
     print("Group Info:", group)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -1317,12 +1315,14 @@ except Exception as e:
 
 ## 4. Error Handling
 
-All API methods raise exceptions that can be parsed using the factory’s utility function. Use the following pattern for error handling:
+All API methods raise exceptions of type OpenAPIException. Use the factory’s utility function to parse these exceptions. For example:
 
 ```python
+from cdbApi import OpenAPIException
+
 try:
     result = cdb_api_factory.get_item_api().some_method(...)
-except Exception as e:
+except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
@@ -1334,7 +1334,7 @@ This approach standardizes error messages and facilitates easier debugging.
 
 - **Method and Model Naming:** Method names (e.g., `create_app`, `get_item_by_id`) and model class names (e.g., `NewInventoryInformation`, `ItemDomainMachineDesign`) are generated from the OpenAPI definition, providing an abstraction over raw HTTP calls.
 - **Customization:** The generated client is fully customizable. You can extend models, add request interceptors, or modify the configuration as needed.
-- **Reference:** For a full list of endpoints and model details, refer to the OpenAPI document (cdb-openapi-def.yaml citeturn1file0).
+- **Reference:** For a full list of endpoints and model details, refer to the local OpenAPI document.
 
 ---
 
