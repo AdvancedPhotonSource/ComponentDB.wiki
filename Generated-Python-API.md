@@ -1,4 +1,4 @@
-Below is the full documentation with updated examples for new items. For API calls that create new objects, no id is passed in (using 0 is not valid). In the examples below, input objects are instantiated and immediately passed to the API call in the same code block.
+Below is the updated documentation with each input object created within its corresponding code block. For example, the "Update Cable Design Metadata" section now creates a new metadata object using the appropriate model (ItemDomainCableDesignMetadata) rather than assuming it exists.
 
 ---
 
@@ -7,9 +7,9 @@ Below is the full documentation with updated examples for new items. For API cal
 **Package Name:** ComponentDB-API  
 **API Version:** 3.15.8  
 **Specification:** OpenAPI 3.0.1  
-**Contact:** [djarosz@anl.gov](mailto:djarosz@anl.gov)  
+**Contact:** djarosz@anl.gov  
 **License:** Copyright (c) UChicago Argonne, LLC. All rights reserved.  
-([[License Details](https://raw.githubusercontent.com/AdvancedPhotonSource/ComponentDB/master/LICENSE)](https://raw.githubusercontent.com/AdvancedPhotonSource/ComponentDB/master/LICENSE))
+([License Details](https://raw.githubusercontent.com/AdvancedPhotonSource/ComponentDB/master/LICENSE))
 
 The Component Database API provides access to various types of data such as components, cables, machine designs, locations, logs, and more. The Python client—generated from the OpenAPI definition—allows you to interact with the API via high-level methods and model classes rather than dealing with raw REST calls.
 
@@ -17,36 +17,36 @@ The Component Database API provides access to various types of data such as comp
 
 ## Table of Contents
 
-1. [[Getting Started with CdbApiFactory](https://chatgpt.com/c/67c1d911-af54-8010-8079-112863dba95b#getting-started-with-cdbapifactory)](#getting-started-with-cdbapifactory)
-2. [[Installation and Setup](https://chatgpt.com/c/67c1d911-af54-8010-8079-112863dba95b#installation-and-setup)](#installation-and-setup)
-3. [[Using the API Endpoints](https://chatgpt.com/c/67c1d911-af54-8010-8079-112863dba95b#using-the-api-endpoints)](#using-the-api-endpoints)
-   - [[3.1 AppItemsApi](https://chatgpt.com/c/67c1d911-af54-8010-8079-112863dba95b#31-appitemsapi)](#31-appitemsapi)
-   - [[3.2 CableCatalogItemsApi](https://chatgpt.com/c/67c1d911-af54-8010-8079-112863dba95b#32-cablecatalogitemsapi)](#32-cablecatalogitemsapi)
-   - [[3.3 CableDesignItemsApi](https://chatgpt.com/c/67c1d911-af54-8010-8079-112863dba95b#33-cabledesignitemsapi)](#33-cabledesignitemsapi)
-   - [[3.4 ComponentCatalogItemsApi](https://chatgpt.com/c/67c1d911-af54-8010-8079-112863dba95b#34-componentcatalogitemsapi)](#34-componentcatalogitemsapi)
-   - [[3.5 ComponentInventoryItemsApi](https://chatgpt.com/c/67c1d911-af54-8010-8079-112863dba95b#35-componentinventoryitemsapi)](#35-componentinventoryitemsapi)
-   - [[3.6 ConnectorTypesApi](https://chatgpt.com/c/67c1d911-af54-8010-8079-112863dba95b#36-connectortypesapi)](#36-connectortypesapi)
-   - [[3.7 DomainApi](https://chatgpt.com/c/67c1d911-af54-8010-8079-112863dba95b#37-domainapi)](#37-domainapi)
-   - [[3.8 DownloadsApi](https://chatgpt.com/c/67c1d911-af54-8010-8079-112863dba95b#38-downloadsapi)](#38-downloadsapi)
-   - [[3.9 ItemApi](https://chatgpt.com/c/67c1d911-af54-8010-8079-112863dba95b#39-itemapi)](#39-itemapi)
-   - [[3.10 LocationItemsApi](https://chatgpt.com/c/67c1d911-af54-8010-8079-112863dba95b#310-locationitemsapi)](#310-locationitemsapi)
-   - [[3.11 LogApi](https://chatgpt.com/c/67c1d911-af54-8010-8079-112863dba95b#311-logapi)](#311-logapi)
-   - [[3.12 MAARCItemsApi](https://chatgpt.com/c/67c1d911-af54-8010-8079-112863dba95b#312-maarcitemsapi)](#312-maarcitemsapi)
-   - [[3.13 MachineDesignItemsApi](https://chatgpt.com/c/67c1d911-af54-8010-8079-112863dba95b#313-machinedesignitemsapi)](#313-machinedesignitemsapi)
-   - [[3.14 PropertyTypeApi](https://chatgpt.com/c/67c1d911-af54-8010-8079-112863dba95b#314-propertytypeapi)](#314-propertytypeapi)
-   - [[3.15 PropertyValueApi](https://chatgpt.com/c/67c1d911-af54-8010-8079-112863dba95b#315-propertyvalueapi)](#315-propertyvalueapi)
-   - [[3.16 SearchApi](https://chatgpt.com/c/67c1d911-af54-8010-8079-112863dba95b#316-searchapi)](#316-searchapi)
-   - [[3.17 SourcesApi](https://chatgpt.com/c/67c1d911-af54-8010-8079-112863dba95b#317-sourcesapi)](#317-sourcesapi)
-   - [[3.18 TestApi](https://chatgpt.com/c/67c1d911-af54-8010-8079-112863dba95b#318-testapi)](#318-testapi)
-   - [[3.19 UsersApi](https://chatgpt.com/c/67c1d911-af54-8010-8079-112863dba95b#319-usersapi)](#319-usersapi)
-4. [[Error Handling](https://chatgpt.com/c/67c1d911-af54-8010-8079-112863dba95b#error-handling)](#error-handling)
-5. [[Additional Notes](https://chatgpt.com/c/67c1d911-af54-8010-8079-112863dba95b#additional-notes)](#additional-notes)
+1. [Getting Started with CdbApiFactory](#getting-started-with-cdbapifactory)
+2. [Installation and Setup](#installation-and-setup)
+3. [Using the API Endpoints](#using-the-api-endpoints)
+   - [3.1 AppItemsApi](#31-appitemsapi)
+   - [3.2 CableCatalogItemsApi](#32-cablecatalogitemsapi)
+   - [3.3 CableDesignItemsApi](#33-cabledesignitemsapi)
+   - [3.4 ComponentCatalogItemsApi](#34-componentcatalogitemsapi)
+   - [3.5 ComponentInventoryItemsApi](#35-componentinventoryitemsapi)
+   - [3.6 ConnectorTypesApi](#36-connectortypesapi)
+   - [3.7 DomainApi](#37-domainapi)
+   - [3.8 DownloadsApi](#38-downloadsapi)
+   - [3.9 ItemApi](#39-itemapi)
+   - [3.10 LocationItemsApi](#310-locationitemsapi)
+   - [3.11 LogApi](#311-logapi)
+   - [3.12 MAARCItemsApi](#312-maarcitemsapi)
+   - [3.13 MachineDesignItemsApi](#313-machinedesignitemsapi)
+   - [3.14 PropertyTypeApi](#314-propertytypeapi)
+   - [3.15 PropertyValueApi](#315-propertyvalueapi)
+   - [3.16 SearchApi](#316-searchapi)
+   - [3.17 SourcesApi](#317-sourcesapi)
+   - [3.18 TestApi](#318-testapi)
+   - [3.19 UsersApi](#319-usersapi)
+4. [Error Handling](#error-handling)
+5. [Additional Notes](#additional-notes)
 
 ---
 
 ## 1. Getting Started with CdbApiFactory
 
-Before using any API endpoints, create a factory instance, authenticate your user, and import the exception type.
+Before using any API endpoints, create a factory instance, authenticate your user, and import the OpenAPIException class.
 
 ```python
 from CdbApiFactory import CdbApiFactory
@@ -68,7 +68,7 @@ else:
 cdb_api_factory.logOutUser()
 ```
 
-After authentication, you can retrieve each API interface using simple one‑line calls. For example:
+After authentication, retrieve each API interface using simple one‑line calls:
 
 ```python
 app_api = cdb_api_factory.get_app_items_api()
@@ -87,15 +87,13 @@ Install the client package from PyPI using pip:
 pip install ComponentDB-API
 ```
 
-Since authentication is performed via the factory’s interface, you only need to supply your API's base URL when creating the factory instance.
+Since authentication is performed via the factory’s interface, simply supply your API's base URL when creating the factory instance.
 
 ---
 
 ## 3. Using the API Endpoints
 
-Below are examples for each API class. In each section, the first code block stores the API instance in a variable, and subsequent examples use that variable. For API calls that require an input object, the object is instantiated and immediately passed to the API call in the same code block. Note that for new items, no id is passed in.
-
----
+Below are examples for each API class. In each section, the first code block stores the API instance in a variable, and subsequent examples use that variable. For API calls that require an input object, the object is created and immediately passed to the API call within the same code block.
 
 ### 3.1 AppItemsApi
 
@@ -229,12 +227,12 @@ except OpenAPIException as e:
 ```
 
 **Add or Update Cable Design** (POST /api/CableDesignItems/CableDesignAddUpdate)  
-*Input: Cable design parameters (for a new item, omit the id)*
+*Input: Cable design parameters (for a new item, do not pass an id)*
 
 ```python
 try:
     cable_design = cable_design_api.add_or_update_cable_design(
-        # Do not pass an id when adding a new cable design.
+        # For new items, omit the id parameter.
         name="Design A",
         alternateName="Alt A",
         description="Sample cable design",
@@ -254,11 +252,38 @@ except OpenAPIException as e:
 ```
 
 **Update Cable Design Metadata** (POST /api/CableDesignItems/CableDesignMetadataUpdate)  
-*Input: metadata_instance (object of type ItemDomainCableDesignMetadata)*
+*Input: ItemDomainCableDesignMetadata*
 
 ```python
+from cdbApi import ItemDomainCableDesignMetadata
+
 try:
-    # Assume metadata_instance is created using the appropriate model class.
+    metadata_instance = ItemDomainCableDesignMetadata(
+        cableDesignId=20,
+        externalCableName="External Cable Name",
+        importCableId="Import123",
+        alternateCableId="Alt123",
+        laying="Overhead",
+        voltage="110V",
+        routedLength="15m",
+        route="Route A",
+        totalReqLength="20m",
+        notes="Some notes",
+        endpoint1Description="Endpoint 1 desc",
+        endpoint1Route="Route 1",
+        endpoint1EndLength="5m",
+        endpoint1Termination="Termination1",
+        endpoint1Pinlist="Pinlist1",
+        endpoint1Notes="Endpoint 1 notes",
+        endpoint1Drawing="Drawing1.png",
+        endpoint2Description="Endpoint 2 desc",
+        endpoint2Route="Route 2",
+        endpoint2EndLength="5m",
+        endpoint2Termination="Termination2",
+        endpoint2Pinlist="Pinlist2",
+        endpoint2Notes="Endpoint 2 notes",
+        endpoint2Drawing="Drawing2.png"
+    )
     updated_metadata = cable_design_api.update_cable_design_metadata(metadata_instance)
     print("Updated Cable Design Metadata:", updated_metadata)
 except OpenAPIException as e:
@@ -846,7 +871,7 @@ try:
         itemProjectsList=[],        # List of project objects
         ownerUser=None,             # UserInfo object
         ownerGroup=None,            # UserGroup object
-        parentItemId=0,
+        parentItemId=None,          # Omit id for new items
         parentElementName="",
         experimentFilePath="/path/to/experiment",
         experimentName="Experiment X"
@@ -976,7 +1001,7 @@ try:
     new_control_relationship_info = NewControlRelationshipInformation(
         controlledMachineId=101,
         controllingMachineId=102,
-        linkedParentMachineRelationshipId=0,
+        linkedParentMachineRelationshipId=None,  # For new relationships, omit the id.
         controlInterfaceToParent="Interface A"
     )
     relationship = machine_design_api.create_control_relationship(new_control_relationship_info)
