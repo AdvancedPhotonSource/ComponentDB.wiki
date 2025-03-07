@@ -162,7 +162,7 @@ except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-#### Notes
+#### Cable Catalog API Notes
 
 Cable catalog items fetched from this API endpoint will include a connector_list.
 
@@ -232,7 +232,7 @@ except OpenAPIException as e:
 _Input: Cable design parameters._  
 
 - For new items, do not pass any field named exactly `"id"`.  
-- If you need a cable type or other references (e.g. technical systems), see [Section 4](#fetching-supporting-classes).
+- If you need a cable type or other references (e.g. technical systems), see [Section 4](#4-fetching-supporting-classes-technical-systems--functions).
 
 ```python
 try:
@@ -315,7 +315,7 @@ except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-#### Notes
+#### Cable Design API Notes
 
 Cable design items fetched from this API endpoint by id, by name, or list (with includeConnections=True) will include a connection_list.
 
