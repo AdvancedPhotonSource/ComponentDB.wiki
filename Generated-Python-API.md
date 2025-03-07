@@ -35,9 +35,9 @@ The Component Database API provides access to various types of data such as comp
    - [3.17 SourcesApi](#317-sourcesapi)  
    - [3.18 TestApi](#318-testapi)  
    - [3.19 UsersApi](#319-usersapi)  
-4. [Fetching Supporting Classes (Technical Systems & Functions)](#4-fetching-supporting-classes)  
-5. [Error Handling](#error-handling)  
-6. [Additional Notes](#additional-notes)
+4. [Fetching Supporting Classes (Technical Systems & Functions)](#4-fetching-supporting-classes-technical-systems--functions)  
+5. [Error Handling](#5-error-handling)  
+6. [Additional Notes](#6-additional-notes)
 
 ---
 
@@ -128,14 +128,14 @@ except OpenAPIException as e:
 ### 3.2 CableCatalogItemsApi
 
 ```python
-catalog_api = cdb_api_factory.get_cable_catalog_items_api()
+cable_catalog_api = cdb_api_factory.get_cable_catalog_items_api()
 ```
 
 **Get Cable Catalog Item List** (GET /api/CableCatalogItems/all)
 
 ```python
 try:
-    catalog_list = catalog_api.get_cable_catalog_item_list()
+    cable_catalog_item = cable_catalog_api.get_cable_catalog_item_list()
     print("Cable Catalog Item List:", catalog_list)
 except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
@@ -145,7 +145,7 @@ except OpenAPIException as e:
 
 ```python
 try:
-    catalog_item = catalog_api.get_cable_catalog_item_by_id(100)
+    cable_catalog_item = cable_catalog_api.get_cable_catalog_item_by_id(100)
     print("Cable Catalog Item by ID:", catalog_item)
 except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
@@ -155,10 +155,17 @@ except OpenAPIException as e:
 
 ```python
 try:
-    catalog_item = catalog_api.get_cable_catalog_item_by_name("CableName")
+    cable_catalog_item = cable_catalog_api.get_cable_catalog_item_by_name("CableName")
     print("Cable Catalog Item by Name:", catalog_item)
 except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
+```
+
+#### Notes
+
+Cable catalog items fetched from this API endpoint will include a connector_list. 
+```python
+connector_list = cable_catalog_item.catalog_item 
 ```
 
 ---
@@ -303,6 +310,13 @@ try:
     print("Updated Cable Type ID:", result)
 except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
+```
+
+#### Notes
+
+Cable design items fetched from this API endpoint by id, by name, or list (with includeConnections=True) will include a connection_list. 
+```python
+connection_list = cable_design_item.connection_list 
 ```
 
 *(Other update calls like `clear_cable_type`, `update_assigned_inventory_name`, `update_installation_status`, etc. follow a similar pattern. Refer to the preceding examples.)*
