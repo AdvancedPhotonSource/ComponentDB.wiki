@@ -13,9 +13,9 @@ The Component Database API provides access to various types of data such as comp
 
 ## Table of Contents
 
-1. [Getting Started with CdbApiFactory](#getting-started-with-cdbapifactory)  
-2. [Installation and Setup](#installation-and-setup)  
-3. [Using the API Endpoints](#using-the-api-endpoints)  
+1. [Getting Started with CdbApiFactory](#1-getting-started-with-cdbapifactory)  
+2. [Installation and Setup](#2-installation-and-setup)  
+3. [Using the API Endpoints](#3-using-the-api-endpoints)  
    - [3.1 AppItemsApi](#31-appitemsapi)  
    - [3.2 CableCatalogItemsApi](#32-cablecatalogitemsapi)  
    - [3.3 CableDesignItemsApi](#33-cabledesignitemsapi)  
@@ -35,7 +35,7 @@ The Component Database API provides access to various types of data such as comp
    - [3.17 SourcesApi](#317-sourcesapi)  
    - [3.18 TestApi](#318-testapi)  
    - [3.19 UsersApi](#319-usersapi)  
-4. [Fetching Supporting Classes (Technical Systems & Functions)](#fetching-supporting-classes)  
+4. [Fetching Supporting Classes (Technical Systems & Functions)](#4-fetching-supporting-classes)  
 5. [Error Handling](#error-handling)  
 6. [Additional Notes](#additional-notes)
 
