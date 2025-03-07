@@ -3,7 +3,7 @@
 **Package Name:** ComponentDB-API  
 **API Version:** 3.16.1.dev1  
 **Specification:** OpenAPI 3.0.1  
-**Contact:** djarosz@anl.gov  
+**Contact:** <djarosz@anl.gov>  
 **License:** Copyright (c) UChicago Argonne, LLC. All rights reserved.  
 ([License Details](https://raw.githubusercontent.com/AdvancedPhotonSource/ComponentDB/master/LICENSE))
 
@@ -101,7 +101,8 @@ app_api = cdb_api_factory.get_app_items_api()
 ```
 
 **Create App Item** (PUT /api/AppItems/create)  
-*Input: NewAppInformation*  
+_Input: NewAppInformation_  
+
 - **name (str):** The name of the application.  
 - **description (str):** A brief description.  
 - **technicalSystemList (list):** One or more **item category** objects (also known as **technical systems**).  
@@ -163,7 +164,8 @@ except OpenAPIException as e:
 
 #### Notes
 
-Cable catalog items fetched from this API endpoint will include a connector_list. 
+Cable catalog items fetched from this API endpoint will include a connector_list.
+
 ```python
 connector_list = cable_catalog_item.catalog_item 
 ```
@@ -227,7 +229,8 @@ except OpenAPIException as e:
 ```
 
 **Add or Update Cable Design** (POST /api/CableDesignItems/CableDesignAddUpdate)  
-*Input: Cable design parameters.*  
+_Input: Cable design parameters._  
+
 - For new items, do not pass any field named exactly `"id"`.  
 - If you need a cable type or other references (e.g. technical systems), see [Section 4](#fetching-supporting-classes).
 
@@ -253,7 +256,7 @@ except OpenAPIException as e:
 ```
 
 **Update Cable Design Metadata** (POST /api/CableDesignItems/CableDesignMetadataUpdate)  
-*Input: ItemDomainCableDesignMetadata*
+_Input: ItemDomainCableDesignMetadata_
 
 ```python
 from cdbApi import ItemDomainCableDesignMetadata
@@ -292,7 +295,7 @@ except OpenAPIException as e:
 ```
 
 **Update Cable Type ID** (POST /api/CableDesignItems/UpdateCableTypeId)  
-*Input: UpdateCableDesignAssignedItemInformation*
+_Input: UpdateCableDesignAssignedItemInformation_
 
 ```python
 from cdbApi import UpdateCableDesignAssignedItemInformation
@@ -314,12 +317,13 @@ except OpenAPIException as e:
 
 #### Notes
 
-Cable design items fetched from this API endpoint by id, by name, or list (with includeConnections=True) will include a connection_list. 
+Cable design items fetched from this API endpoint by id, by name, or list (with includeConnections=True) will include a connection_list.
+
 ```python
 connection_list = cable_design_item.connection_list 
 ```
 
-*(Other update calls like `clear_cable_type`, `update_assigned_inventory_name`, `update_installation_status`, etc. follow a similar pattern. Refer to the preceding examples.)*
+_(Other update calls like `clear_cable_type`, `update_assigned_inventory_name`, `update_installation_status`, etc. follow a similar pattern. Refer to the preceding examples.)_
 
 ---
 
@@ -330,7 +334,7 @@ catalog_items_api = cdb_api_factory.get_component_catalog_items_api()
 ```
 
 **Add Catalog Element** (PUT /api/ComponentCatalogItems/createElement/{catalogItemId})  
-*Input: NewCatalogElementInformation*
+_Input: NewCatalogElementInformation_
 
 ```python
 from cdbApi import NewCatalogElementInformation
@@ -348,7 +352,7 @@ except OpenAPIException as e:
 ```
 
 **Create Catalog Item** (PUT /api/ComponentCatalogItems/create)  
-*Input: NewCatalogInformation*
+_Input: NewCatalogInformation_
 
 ```python
 from cdbApi import NewCatalogInformation
@@ -378,7 +382,7 @@ inventory_api = cdb_api_factory.get_component_inventory_items_api()
 ```
 
 **Create Inventory Item** (PUT /api/ComponentInventoryItems/create)  
-*Input: NewInventoryInformation*
+_Input: NewInventoryInformation_
 
 ```python
 from cdbApi import NewInventoryInformation
@@ -464,7 +468,7 @@ except OpenAPIException as e:
 ```
 
 **Get Item Category by ID** (GET /api/Domains/Category/ById/{id})  
-*(Remember that item categories are also known as **technical systems**.)*
+_(Remember that item categories are also known as **technical systems**.)_
 
 ```python
 try:
@@ -475,7 +479,7 @@ except OpenAPIException as e:
 ```
 
 **Get Item Type by ID** (GET /api/Domains/Type/ById/{id})  
-*(Item types are also known as **functions**.)*
+_(Item types are also known as **functions**.)_
 
 ```python
 try:
@@ -533,7 +537,7 @@ except OpenAPIException as e:
 ```
 
 **Update Item Status** (POST /api/Items/UpdateStatus/{itemId})  
-*Input: ItemStatusBasicObject*  
+_Input: ItemStatusBasicObject_  
 Dates should be in the format `%a %b %d 00:00:00 CDT %Y`.
 
 ```python
@@ -695,7 +699,7 @@ except OpenAPIException as e:
 ```
 
 **Create MAARC Item** (PUT /api/MAARCItems/create)  
-*Input: NewMAARCInformation*  
+_Input: NewMAARCInformation_  
 For new items, do not pass a field named exactly `"id"`.
 
 ```python
@@ -759,7 +763,7 @@ except OpenAPIException as e:
 ```
 
 **Create Control Element** (PUT /api/MachineDesignItems/createControlElement)  
-*Input: NewMachinePlaceholderOptions*
+_Input: NewMachinePlaceholderOptions_
 
 ```python
 from cdbApi import NewMachinePlaceholderOptions
@@ -778,7 +782,7 @@ except OpenAPIException as e:
 ```
 
 **Create Control Relationship** (PUT /api/MachineDesignItems/createControlRelationship)  
-*Input: NewControlRelationshipInformation*
+_Input: NewControlRelationshipInformation_
 
 ```python
 from cdbApi import NewControlRelationshipInformation
@@ -796,7 +800,7 @@ except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
-*(Other advanced calls like `promote_assembly_element_to_machine`, `unassign_template_from_machine_element`, etc. follow a similar pattern.)*
+_(Other advanced calls like `promote_assembly_element_to_machine`, `unassign_template_from_machine_element`, etc. follow a similar pattern.)_
 
 ---
 
@@ -903,7 +907,7 @@ search_api = cdb_api_factory.get_search_api()
 ```
 
 **Search Entities** (POST /api/Search/Entities)  
-*Input: SearchEntitiesOptions*
+_Input: SearchEntitiesOptions_
 
 ```python
 from cdbApi import SearchEntitiesOptions
@@ -1054,18 +1058,22 @@ Many endpoints require references to **item categories** (technical systems) or 
 
 1. **Item Categories / Technical Systems**  
    - Use **DomainApi** to fetch categories:  
+
      ```python
      domain_api.get_item_category_by_id(10)
      domain_api.get_domain_category_list(domain_id)
      ```  
+
    - These can be included in calls such as `technicalSystemList=[...]` or `technicalSystemIds=[...]`.
 
 2. **Item Types / Functions**  
    - Use **DomainApi** to fetch item types:  
+
      ```python
      domain_api.get_item_type_by_id(20)
      domain_api.get_domain_type_list(domain_id)
      ```  
+
    - These can be included in calls such as `functionList=[...]` or `typeList=[...]`.
 
 3. **Other references**  
