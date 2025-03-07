@@ -1,7 +1,7 @@
 # Component Database API Python Client Documentation
 
 **Package Name:** ComponentDB-API  
-**API Version:** 3.16.1.dev1  
+**API Version:** 3.16.1.dev3  
 **Specification:** OpenAPI 3.0.1  
 **Contact:** <djarosz@anl.gov>  
 **License:** Copyright (c) UChicago Argonne, LLC. All rights reserved.  
@@ -19,25 +19,26 @@ The Component Database API provides access to various types of data such as comp
    - [3.1 AppItemsApi](#31-appitemsapi)  
    - [3.2 CableCatalogItemsApi](#32-cablecatalogitemsapi)  
    - [3.3 CableDesignItemsApi](#33-cabledesignitemsapi)  
-   - [3.4 ComponentCatalogItemsApi](#34-componentcatalogitemsapi)  
-   - [3.5 ComponentInventoryItemsApi](#35-componentinventoryitemsapi)  
-   - [3.6 ConnectorTypesApi](#36-connectortypesapi)  
-   - [3.7 DomainApi](#37-domainapi)  
-   - [3.8 DownloadsApi](#38-downloadsapi)  
-   - [3.9 ItemApi](#39-itemapi)  
-   - [3.10 LocationItemsApi](#310-locationitemsapi)  
-   - [3.11 LogApi](#311-logapi)  
-   - [3.12 MAARCItemsApi](#312-maarcitemsapi)  
-   - [3.13 MachineDesignItemsApi](#313-machinedesignitemsapi)  
-   - [3.14 PropertyTypeApi](#314-propertytypeapi)  
-   - [3.15 PropertyValueApi](#315-propertyvalueapi)  
-   - [3.16 SearchApi](#316-searchapi)  
-   - [3.17 SourcesApi](#317-sourcesapi)  
-   - [3.18 TestApi](#318-testapi)  
-   - [3.19 UsersApi](#319-usersapi)  
+   - [3.4 CableImportApi](#34-cableimportapi)  
+   - [3.5 ComponentCatalogItemsApi](#35-componentcatalogitemsapi)  
+   - [3.6 ComponentInventoryItemsApi](#36-componentinventoryitemsapi)  
+   - [3.7 ConnectorTypesApi](#37-connectortypesapi)  
+   - [3.8 DomainApi](#38-domainapi)  
+   - [3.9 DownloadsApi](#39-downloadsapi)  
+   - [3.10 ItemApi](#310-itemapi)  
+   - [3.11 LocationItemsApi](#311-locationitemsapi)  
+   - [3.12 LogApi](#312-logapi)  
+   - [3.13 MAARCItemsApi](#313-maarcitemsapi)  
+   - [3.14 MachineDesignItemsApi](#314-machinedesignitemsapi)  
+   - [3.15 PropertyTypeApi](#315-propertytypeapi)  
+   - [3.16 PropertyValueApi](#316-propertyvalueapi)  
+   - [3.17 SearchApi](#317-searchapi)  
+   - [3.18 SourcesApi](#318-sourcesapi)  
+   - [3.19 TestApi](#319-testapi)  
+   - [3.20 UsersApi](#320-usersapi)  
 4. [Fetching Supporting Classes (Technical Systems & Functions)](#4-fetching-supporting-classes-technical-systems--functions)  
 5. [Error Handling](#5-error-handling)  
-6. [Additional Notes](#6-additional-notes)
+6. [Additional Notes](#6-additional-notes)  
 
 ---
 
@@ -78,13 +79,11 @@ domain_api = cdb_api_factory.get_domain_api()
 
 ## 2. Installation and Setup
 
-Install the client package (version **3.16.1.dev1** or later) from PyPI using pip:
+Install the client package from PyPI using pip:
 
 ```bash
 pip install ComponentDB-API
 ```
-
-Since authentication is performed via the factory’s interface, simply supply your API's base URL when creating the factory instance.
 
 ---
 
@@ -327,7 +326,35 @@ _(Other update calls like `clear_cable_type`, `update_assigned_inventory_name`, 
 
 ---
 
-### 3.4 ComponentCatalogItemsApi
+### 3.4 CableImportApi
+
+The new `CableImportApi` allows users to import cable data into the Component Database. This functionality simplifies batch uploads and integrations with external systems.
+
+```python
+cable_import_api = cdb_api_factory.get_cable_import_api()
+```
+
+**Import Cable Data** (POST /api/CableImport/upload)
+
+```python
+try:
+    result = cable_import_api.upload_cable_data(file_upload_object)
+    print("Cable Data Import Successful:", result)
+except OpenAPIException as e:
+    print(cdb_api_factory.parseApiException(e))
+```
+
+**Validate Cable Import File** (POST /api/CableImport/validate)
+
+```python
+try:
+    validation_result = cable_import_api.validate_cable_import(file_upload_object)
+    print("Validation Result:", validation_result)
+except OpenAPIException as e:
+    print(cdb_api_factory.parseApiException(e))
+```
+
+### 3.5 ComponentCatalogItemsApi
 
 ```python
 catalog_items_api = cdb_api_factory.get_component_catalog_items_api()
@@ -375,7 +402,7 @@ except OpenAPIException as e:
 
 ---
 
-### 3.5 ComponentInventoryItemsApi
+### 3.6 ComponentInventoryItemsApi
 
 ```python
 inventory_api = cdb_api_factory.get_component_inventory_items_api()
@@ -403,7 +430,7 @@ except OpenAPIException as e:
 
 ---
 
-### 3.6 ConnectorTypesApi
+### 3.7 ConnectorTypesApi
 
 ```python
 connector_api = cdb_api_factory.get_connector_types_api()
@@ -441,7 +468,7 @@ except OpenAPIException as e:
 
 ---
 
-### 3.7 DomainApi
+### 3.8 DomainApi
 
 ```python
 domain_api = cdb_api_factory.get_domain_api()
@@ -491,7 +518,7 @@ except OpenAPIException as e:
 
 ---
 
-### 3.8 DownloadsApi
+### 3.9 DownloadsApi
 
 ```python
 downloads_api = cdb_api_factory.get_downloads_api()
@@ -520,7 +547,7 @@ except OpenAPIException as e:
 
 ---
 
-### 3.9 ItemApi
+### 3.10 ItemApi
 
 ```python
 item_api = cdb_api_factory.get_item_api()
@@ -586,7 +613,7 @@ except OpenAPIException as e:
 
 ---
 
-### 3.10 LocationItemsApi
+### 3.11 LocationItemsApi
 
 ```python
 location_api = cdb_api_factory.get_location_items_api()
@@ -634,7 +661,7 @@ except OpenAPIException as e:
 
 ---
 
-### 3.11 LogApi
+### 3.12 LogApi
 
 ```python
 log_api = cdb_api_factory.get_log_api()
@@ -662,7 +689,7 @@ except OpenAPIException as e:
 
 ---
 
-### 3.12 MAARCItemsApi
+### 3.13 MAARCItemsApi
 
 ```python
 maarc_api = cdb_api_factory.get_maarc_items_api()
@@ -726,7 +753,7 @@ except OpenAPIException as e:
 
 ---
 
-### 3.13 MachineDesignItemsApi
+### 3.14 MachineDesignItemsApi
 
 ```python
 machine_design_api = cdb_api_factory.get_machine_design_items_api()
@@ -804,7 +831,7 @@ _(Other advanced calls like `promote_assembly_element_to_machine`, `unassign_tem
 
 ---
 
-### 3.14 PropertyTypeApi
+### 3.15 PropertyTypeApi
 
 ```python
 property_type_api = cdb_api_factory.get_property_type_api()
@@ -850,7 +877,7 @@ except OpenAPIException as e:
 
 ---
 
-### 3.15 PropertyValueApi
+### 3.16 PropertyValueApi
 
 ```python
 property_value_api = cdb_api_factory.get_property_value_api()
@@ -900,7 +927,7 @@ except OpenAPIException as e:
 
 ---
 
-### 3.16 SearchApi
+### 3.17 SearchApi
 
 ```python
 search_api = cdb_api_factory.get_search_api()
@@ -938,7 +965,7 @@ except OpenAPIException as e:
 
 ---
 
-### 3.17 SourcesApi
+### 3.18 SourcesApi
 
 ```python
 sources_api = cdb_api_factory.get_sources_api()
@@ -976,7 +1003,7 @@ except OpenAPIException as e:
 
 ---
 
-### 3.18 TestApi
+### 3.19 TestApi
 
 ```python
 test_api = cdb_api_factory.get_test_api()
@@ -1014,7 +1041,7 @@ except OpenAPIException as e:
 
 ---
 
-### 3.19 UsersApi
+### 3.20 UsersApi
 
 ```python
 users_api = cdb_api_factory.get_users_api()
