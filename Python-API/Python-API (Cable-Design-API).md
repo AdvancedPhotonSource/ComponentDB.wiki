@@ -129,6 +129,25 @@ cable_design = cable_design_api.add_or_update_cable_design_endpoint(
 )
 ```
 
+## Delete cable design endpoint
+
+This function is used to delete a cable design endpoint. It requires the cable design ID and the endpoint relationship ID to identify the specific endpoint to be deleted.
+
+### delete_cable_design_endpoint arguments
+
+- `cable_design_id` (int): DB ID of the cable design.
+- `endpoint_relationship_id` (int): DB ID of the cable relationship.
+
+### Usage
+
+To delete a cable design endpoint, provide the necessary IDs:
+
+```python
+deleted_endpoint = cable_design_api.delete_cable_design_endpoint(
+    cable_design_id=1234,
+    endpoint_relationship_id=166355
+)
+
 ## Update cable design metadata
 
 Cable design metadata could be updated using an object ItemDomainCableDesignMetadata.
