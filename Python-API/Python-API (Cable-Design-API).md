@@ -1,6 +1,7 @@
-# Cable Design API 
+# Cable Design API
 
-Getting the API 
+Getting the API
+
 ```python
 factory = CdbApiFactory(cdb_url)
 cable_design_api = factory.getCableDesignItemApi()
@@ -18,6 +19,7 @@ print(cables[-1].connection_list)
 ```
 
 ## Sample Output
+
 ```
 [{'item_connector_name': '1',
  'md_connector_name': 'LB61_TO_A',
@@ -29,14 +31,16 @@ print(cables[-1].connection_list)
  'md_item_name': 'S05A:P2:BPP'}]
 ```
 
-# Add or update cable design with endpoints 
+# Add or update cable design with endpoints
 
-Inteface and all arguments. 
+Inteface and all arguments.
+
 ```python
 cable_design_api.add_or_update_cable_design(**kwargs)
 ```
 
 ## Arguments
+
 - `id` (int): DB ID of the cable. When none specified, item will be created.
 - `name` (str): Cable design name.
 - `alternate_name` (str): Cable design alternate name.
@@ -51,12 +55,13 @@ cable_design_api.add_or_update_cable_design(**kwargs)
 - `end2_device_port_name` (str): Endpoint 2 device port name.
 - `end2_connector_name` (str): Endpoint 2 connector name.
 
-## Create a cable design 
-To create a cable design no `id` should be specified. All the required aruments must be provided such as name, technical system, project, and endpoints. 
+## Create a cable design
 
-All commented out arguments are optional. 
+To create a cable design no `id` should be specified. All the required aruments must be provided such as name, technical system, project, and endpoints.
 
-```python 
+All commented out arguments are optional.
+
+```python
 cable_design = cable_design_api.add_or_update_cable_design(        
     name="API TEST Cable",    
     #description="A cable created from API for test",
@@ -76,26 +81,64 @@ cable_design = cable_design_api.add_or_update_cable_design(
 
 ## Update cable design
 
-To update a cable an ID must be provided. When updating only the provided variables will be used for update. With exception of endpoints, if new endpoint is provided new connector and port names must also be provided. 
+To update a cable an ID must be provided. When updating only the provided variables will be used for update. With exception of endpoints, if new endpoint is provided new connector and port names must also be provided.
 
-```python 
+```python
 cable_design = cable_design_api.add_or_update_cable_design(        
     id=1234
     name="API TEST Cable New Name")
 ```
 
+# Add or update cable design endpoint
 
-# Update cable design metadata 
+Function used to add or update cable endpoints. Certain arguments are not needed based on which operation is performed.
 
-Cable design metadata could be updated using an object ItemDomainCableDesignMetadata. 
+## Arguments
 
-This object includes cable design metadata fields. 
+- `cable_design_id` (int): DB ID of the cable.
+- `endpoint_relationship_id` (int): DB ID of the cable relationship. Update when provided or create.
+- `cable_end` (int): Cable End - 1 or 2. Required for new endpoints.
+- `machine_design_id` (int): Endpoint Machine design ID.
+- `device_port_name` (str): Device port name.
+- `connector_name` (str): Connector name.
+
+Example to create a new cable design endpoint
+
+```python
+    cable_design = cable_design_api.add_or_update_cable_design_endpoint(
+        cable_design_id=cable_design.id,
+        # endpoint_relationship_id=166355,
+        cable_end=1, # Only required for new endpoints. Can be supplied to update later
+        machine_design_id=7570,
+        # device_port_name="port 3",
+        # connector_name="e1-1",
+    )
+```
+
+Update existing cable endpoint.
+
+```python
+cable_design = cable_design_api.add_or_update_cable_design_endpoint(
+    cable_design_id=1234,
+    endpoint_relationship_id=166355,
+    machine_design_id=7570,
+    device_port_name="port 3",
+    connector_name="e1-1"
+)
+```
+
+# Update cable design metadata
+
+Cable design metadata could be updated using an object ItemDomainCableDesignMetadata.
+
+This object includes cable design metadata fields.
 
 ## `ItemDomainCableDesignMetadata` Fields
 
-- `cable_design_id`: int - ID of the cable design to update. 
+- `cable_design_id`: int - ID of the cable design to update.
 
-Metadata fields: 
+Metadata fields:
+
 - `external_cable_name`: str
 - `import_cable_id`: str
 - `alternate_cable_id`: str
@@ -132,6 +175,7 @@ updated_metadata = cable_design_api.update_cable_design_metadata(metadata_to_upd
 ```
 
 Full metadata can also be fetched and passed into the update function:
+
 ```python
 fetched_metadata = cable_design_api.get_cable_design_metadata(347891)
 fetched_metadata.voltage = "120V"
@@ -139,6 +183,7 @@ updated_metadata = cable_design_api.update_cable_design_metadata(fetched_metadat
 ```
 
 Example with all of the fields:
+
 ```python
 metadata_to_update = ItemDomainCableDesignMetadata(
     cable_design_id=347891,
