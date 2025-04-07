@@ -44,6 +44,7 @@ cable_design_api.add_or_update_cable_design(**kwargs)
 ### add_or_update_cable_design arguments
 
 - `id` (int): DB ID of the cable. When none specified, item will be created.
+- `qr_id` (int): Cable design qrId (-1 to clear)
 - `name` (str): Cable design name.
 - `alternate_name` (str): Cable design alternate name.
 - `description` (str): Description of the cable design.
@@ -66,18 +67,19 @@ All commented out arguments are optional.
 ```python
 cable_design = cable_design_api.add_or_update_cable_design(        
     name="API TEST Cable",    
-    #description="A cable created from API for test",
+    # qr_id=1234
+    # description="A cable created from API for test",
     item_project_ids=[3],
     technical_system_ids=[44],    
     # Clear cable type with -1
     # cable_type_id=-1,
     # cable_type_id=305012,
     end1_machine_design_id=177276,    
-    #end1_device_port_name="LB61_TO_A",
-    #end1_connector_name="e1-1",         
+    # end1_device_port_name="LB61_TO_A",
+    # end1_connector_name="e1-1",
     end2_machine_design_id=184709,
-    #end2_device_port_name="TO_A", 
-    #end2_connector_name="e1-1"
+    # end2_device_port_name="TO_A", 
+    # end2_connector_name="e2-1"
     )
 ```
 
