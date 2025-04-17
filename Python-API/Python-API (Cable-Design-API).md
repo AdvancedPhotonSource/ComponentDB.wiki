@@ -11,10 +11,10 @@ cable_design_api = factory.getCableDesignItemApi()
 
 ## Fetch all cables (Optionally with connections)
 
-Fetching all cables can be achieved by running `cable_design_api.get_cable_design_item_list()`. An optional argument `include_connections` can also be specified.
+Fetching all cables can be achieved by running `cable_design_api.get_cable_design_item_list()`. An optional argument `include_connections` or `include_md_locations=True` can also be specified.
 
 ```python
-cables = cable_design_api.get_cable_design_item_list(include_connections=True)
+cables = cable_design_api.get_cable_design_item_list(include_connections=True, include_md_locations=True)
 
 # Print connection list of last cable. 
 print(cables[-1].connection_list)
