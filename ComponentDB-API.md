@@ -199,15 +199,19 @@ except OpenAPIException as e:
 
 **Get Cable Design Item List** (GET /api/CableDesignItems/all)
 
+- This call optionally populates the `connection_list` and loads machine design endpoint location reference.
+
 ```python
 try:
-    design_list = cable_design_api.get_cable_design_item_list(includeConnections=False)
+    design_list = cable_design_api.get_cable_design_item_list(includeConnections=False, include_md_locations=False)
     print("Cable Design Item List:", design_list)
 except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
 
 **Get Cable Design Item by ID** (GET /api/CableDesignItems/ById/{id})
+
+- This call also populates the `connection_list` and loads machine design endpoint location reference.
 
 ```python
 try:
@@ -218,6 +222,8 @@ except OpenAPIException as e:
 ```
 
 **Get Cable Design Item by Name** (GET /api/CableDesignItems/ByName/{name})
+
+- This call also populates the `connection_list` and loads machine design endpoint location reference.
 
 ```python
 try:
@@ -781,10 +787,24 @@ except OpenAPIException as e:
 
 **Get Machine Design Item by ID** (GET /api/MachineDesignItems/ById/{id})
 
+- This call optionally populates `machine_design.location_item` when provided optional argument `include_location=True`.
+
 ```python
 try:
-    design_item = machine_design_api.get_machine_design_item_by_id(10)
+    design_item = machine_design_api.get_machine_design_item_by_id(10, include_location=False)
     print("Machine Design Item by ID:", design_item)
+except OpenAPIException as e:
+    print(cdb_api_factory.parseApiException(e))
+```
+
+**Get Machine Design Items by Name** (GET /api/MachineDesignItems/ByName/{name})
+
+- This call optionally populates `machine_design.location_item` when provided optional argument `include_location=True`.
+
+```python
+try:
+    design_items = machine_design_api.get_machine_design_items_by_name("MD:ITEM", include_location=False)
+    print("Machine Design Items by Name:", design_items)
 except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
