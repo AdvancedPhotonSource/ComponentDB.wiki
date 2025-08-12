@@ -26,16 +26,17 @@ The Component Database API provides access to various types of data such as comp
    - [3.8 DomainApi](#38-domainapi)  
    - [3.9 DownloadsApi](#39-downloadsapi)  
    - [3.10 ItemApi](#310-itemapi)  
-   - [3.11 LocationItemsApi](#311-locationitemsapi)  
-   - [3.12 LogApi](#312-logapi)  
-   - [3.13 MAARCItemsApi](#313-maarcitemsapi)  
-   - [3.14 MachineDesignItemsApi](#314-machinedesignitemsapi)  
-   - [3.15 PropertyTypeApi](#315-propertytypeapi)  
-   - [3.16 PropertyValueApi](#316-propertyvalueapi)  
-   - [3.17 SearchApi](#317-searchapi)  
-   - [3.18 SourcesApi](#318-sourcesapi)  
-   - [3.19 TestApi](#319-testapi)  
-   - [3.20 UsersApi](#320-usersapi)  
+   - [3.11 IOCItemsApi](#311-iocitemsapi)
+   - [3.12 LocationItemsApi](#312-locationitemsapi)
+   - [3.13 LogApi](#313-logapi)
+   - [3.14 MAARCItemsApi](#314-maarcitemsapi)
+   - [3.15 MachineDesignItemsApi](#315-machinedesignitemsapi)
+   - [3.16 PropertyTypeApi](#316-propertytypeapi)
+   - [3.17 PropertyValueApi](#317-propertyvalueapi)
+   - [3.18 SearchApi](#318-searchapi)
+   - [3.19 SourcesApi](#319-sourcesapi)
+   - [3.20 TestApi](#320-testapi)
+   - [3.21 UsersApi](#321-usersapi)
 4. [Fetching Supporting Classes (Technical Systems & Functions)](#4-fetching-supporting-classes-technical-systems--functions)  
 5. [Error Handling](#5-error-handling)  
 6. [Additional Notes](#6-additional-notes)  
@@ -613,6 +614,101 @@ except OpenAPIException as e:
 try:
     item_api.delete_item_by_id(123)
     print("Item deleted successfully.")
+except OpenAPIException as e:
+    print(cdb_api_factory.parseApiException(e))
+```
+
+---
+
+### 3.11 IOCItemsApi
+
+```python
+ioc_api = cdb_api_factory.get_ioc_items_api()
+```
+
+**Add or Update IOC** (POST /api/IOCItems/IOCAddUpdate)
+
+```python
+try:
+    ioc_item = ioc_api.add_or_update_ioc(
+        name="IOC-001",
+        description="Sample IOC",
+        item_project_ids=[101, 102],
+        parent_machine_id=301,
+        machine_tag="MACH01",
+        function_tag="FUNC01",
+        deployment_status="Development",
+        preboot_instructions="Preboot instructions here",
+        postboot_instructions="Postboot instructions here",
+        power_cycle_instructions="Power cycle instructions here",
+        additional_instructions="Additional instructions here"
+    )
+    print("IOC Item:", ioc_item)
+except OpenAPIException as e:
+    print(cdb_api_factory.parseApiException(e))
+```
+
+**Convert Machine to IOC** (POST /api/IOCItems/convertToIOC/{mdId})
+
+```python
+try:
+    converted_ioc = ioc_api.convert_machine_to_ioc(
+        123,
+        machine_tag="MACH02",
+        function_tag="FUNC02",
+        deployment_status="Production"
+    )
+    print("Converted to IOC:", converted_ioc)
+except OpenAPIException as e:
+    print(cdb_api_factory.parseApiException(e))
+```
+
+**Get Allowed Deployment Statuses** (GET /api/IOCItems/allowedValues/deploymentStatus)
+
+```python
+try:
+    deployment_statuses = ioc_api.get_allowed_deployment_statuses()
+    print("Allowed Deployment Statuses:", deployment_statuses)
+except OpenAPIException as e:
+    print(cdb_api_factory.parseApiException(e))
+```
+
+**Get Allowed Function Tags** (GET /api/IOCItems/allowedValues/functionTag)
+
+```python
+try:
+    function_tags = ioc_api.get_allowed_function_tags()
+    print("Allowed Function Tags:", function_tags)
+except OpenAPIException as e:
+    print(cdb_api_factory.parseApiException(e))
+```
+
+**Get Allowed Machine Tags** (GET /api/IOCItems/allowedValues/machineTag)
+
+```python
+try:
+    machine_tags = ioc_api.get_allowed_machine_tags()
+    print("Allowed Machine Tags:", machine_tags)
+except OpenAPIException as e:
+    print(cdb_api_factory.parseApiException(e))
+```
+
+**Get IOC Item Core Property Type** (GET /api/IOCItems/coreMetadataPropertyType)
+
+```python
+try:
+    property_type = ioc_api.get_ioc_item_core_property_type()
+    print("IOC Core Property Type:", property_type)
+except OpenAPIException as e:
+    print(cdb_api_factory.parseApiException(e))
+```
+
+**Get IOC Item List** (GET /api/IOCItems/all)
+
+```python
+try:
+    ioc_list = ioc_api.get_ioc_item_list()
+    print("IOC Item List:", ioc_list)
 except OpenAPIException as e:
     print(cdb_api_factory.parseApiException(e))
 ```
